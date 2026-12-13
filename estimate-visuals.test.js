@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {estimateSketch,fitRect} from './estimate-visuals.js';
+import {decking,wallpaper,fence,concrete} from './index.js';
+test('proportional fit preserves physical aspect ratio',()=>{const r=fitRect(6,3,400,120);assert.equal(r.width,240);assert.equal(r.height,120);assert.equal(r.scale,40)});
+test('concrete section shows real length and thickness',()=>{const d={length:6,width:3,thickness:.2};let m=estimateSketch('concrete',d,concrete(d));assert.equal(m.panels[1].height,.2);assert.equal(m.panels[0].width,6)});
+test('decking sketch clips final board at edge',()=>{const d={deckLengthM:3,deckWidthM:1,boardLengthM:3.6,boardWidthMm:145,gapMm:5};const p=estimateSketch('decking',d,decking(d)).panels[0];assert.equal(p.segments.length,7);assert.equal(p.segments.at(-1).end,1)});
+test('wallpaper sketch places only interior joints',()=>{const d={wallLengthM:5,wallHeightM:2.5,rollLengthM:10.05,rollWidthM:.53};assert.equal(estimateSketch('wallpaper',d,wallpaper(d)).panels[0].lines.length,9)});
+test('fence shows no invented physical height',()=>{const d={lengthM:10,maxPanelWidthM:2,gateWidthM:1};const p=estimateSketch('fence',d,fence(d)).panels[0];assert.equal(p.height,null);assert.equal(p.gate,1);assert.equal(p.panelRun,9)});
+test('excessive segment count suppresses repeated lines',()=>{const d={wallLengthM:100,wallHeightM:2.5,rollLengthM:10.05,rollWidthM:.53};assert.equal(estimateSketch('wallpaper',d,wallpaper(d)).panels[0].lines,null)});
+test('missing dimensions do not create a drawing',()=>assert.equal(estimateSketch('concrete',{length:1,width:0,thickness:1},{}),null));

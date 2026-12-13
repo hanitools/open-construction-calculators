@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-13
+
+- Dimensioned schematic SVG previews for concrete, excavation, decking, wallpaper and straight fence.
+- Seven new geometry regression tests.
+- Normalize zero percent display when comparing identical U-value variants.
+
 ## 0.2.0 — 2026-12-13
 
 - 27 free account-independent calculators in a searchable directory.

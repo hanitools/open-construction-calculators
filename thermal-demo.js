@@ -31,7 +31,7 @@ function renderResult(){
  const r=compareAssemblies(draft);$('error').textContent='';$('result').replaceChildren();
  const metrics=el('div',undefined,'metrics');
  for(const a of [r.a,r.b]){const metric=el('div',undefined,'metric');metric.append(el('span',a.name+' · U (W/m²K)'),el('strong',format(a.uValue,4)),el('span','R = '+format(a.totalResistance)+' m²K/W'));metrics.append(metric)}
- const diff=el('div',undefined,'metric');diff.append(el('span',tr('U-Wert-Änderung B vs. A','U-value change B vs. A')),el('strong',format(-r.relativeReductionPercent,1)+' %'),el('span',tr('bezogen auf Variante A','relative to variant A')));metrics.append(diff);$('result').append(metrics);
+ const diff=el('div',undefined,'metric');diff.append(el('span',tr('U-Wert-Änderung B vs. A','U-value change B vs. A')),el('strong',format(r.relativeReductionPercent===0?0:-r.relativeReductionPercent,1)+' %'),el('span',tr('bezogen auf Variante A','relative to variant A')));metrics.append(diff);$('result').append(metrics);
  // Use one length scale for both variant bars. This illustrates thickness only.
  const max=Math.max(r.a.thicknessMm,r.b.thicknessMm);
  const bars=el('div',undefined,'bars');

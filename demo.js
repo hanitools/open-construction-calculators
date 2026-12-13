@@ -1,4 +1,5 @@
 import * as f from './index.js';
+import {estimateSketch,renderEstimateSketch} from './estimate-visuals.js';
 const $=id=>document.getElementById(id);
 const common=['reservePercent','Reserve (%)','Reserve (%)',5];
 const configs={
@@ -55,7 +56,7 @@ const originals=[
  ['fliesen-rechner','interior','Fliesenbedarf','Tile quantities','Verschnitt, Kleber und Fugen','Waste, adhesive and joints'],
  ['fliesen-schnittplan','interior','Fliesen-Schnittplan','Tile cut plan','Verlegung und Zuschnitt','Layout and cutting']
 ];
-let lng=0;
+let lng=0,currentSketch=null;
 function renderDirectory(){
  const group=$('group').value,term=$('search').value.trim().toLocaleLowerCase(),list=$('directory');list.replaceChildren();
  const entries=[...originals.map(([route,g,de,en,descDe,descEn])=>({route,g,name:tr(de,en),desc:tr(descDe,descEn),keywords:[de,en,descDe,descEn].join(' ')})),{href:'./schichten-uwert.html',g:'roof',name:tr('U-Wert-Schichtenvergleich','Multilayer U-value comparison'),desc:tr('Zwei Bauteilaufbauten mit einzelnen Schichten','Two assemblies with individual layers'),keywords:'U-Wert Schichtenvergleich Dämmstärke Wärme Widerstand thermal insulation multilayer assembly'}, {href:'./kostenvergleich.html',g:'material',name:tr('Lieferantenvergleich','Supplier comparison'),desc:tr('Mehrere Preise, Rabatte und Fracht','Multiple prices, discounts and shipping'),keywords:'Lieferantenvergleich Materialkosten Preisvergleich Angebot Rabatt Fracht supplier comparison price shipping discount'},...Object.entries(configs).map(([key,c])=>({key,g:meta[key][0],name:c[lng],desc:meta[key][lng+1],keywords:[c[0],c[1],meta[key][1],meta[key][2]].join(' ')}))];
@@ -129,6 +130,7 @@ function render(values){
  $('calc').textContent=tr('Berechnen','Calculate');$('original').textContent=tr('Die sieben Originalrechner öffnen','Open the seven original calculators');
  $('status').textContent=tr('Diese Seite enthält 18 ergänzende Rechner sowie Links zum Lieferanten- und Schichtenvergleich. Alle Berechnungen und Dateien bleiben auf deinem Gerät.','This page contains 18 supplemental calculators and links to the supplier and multilayer comparisons. All calculations and files stay on your device.');
  $('projectTitle').textContent=tr('Projekt & Ergebnisse','Project & results');
+ $('diagramTitle').textContent=tr('Maßstäbliche Skizze','Dimensioned sketch');$('diagramNote').textContent=tr('Schematische Geometrie aus den Eingaben. Ansichten jeweils separat skaliert.','Schematic geometry derived from the inputs. Each view is scaled independently.');$('downloadSvg').textContent=tr('Skizze als SVG sichern','Download sketch as SVG');
  $('privacy').textContent=tr('Keine Registrierung. Entwürfe bleiben in diesem Browser. Projektdateien kannst du auf anderen Geräten laden.','No sign-up. Drafts stay in this browser. Import project files on other devices.');
  buttonIds.forEach((id,i)=>$(id).textContent=buttonLabels[i][lng]);
  setupDirectory();
@@ -136,12 +138,16 @@ function render(values){
 }
 function calculate(){
  try{
- const key=$('chooser').value,result=compute(key,getData());
+ const key=$('chooser').value,data=getData(),result=compute(key,data);
  const format=new Intl.NumberFormat(lng?'en':'de',{maximumFractionDigits:4});
  $('result').textContent=Object.entries(result).filter(([k,v])=>labels[k]&&typeof v==='number').map(([k,v])=>labels[k][lng]+': '+format.format(v)).join('\n');
+ const model=estimateSketch(key,data,result);
+ $('diagramPanel').hidden=!model;
+ currentSketch=renderEstimateSketch($('diagram'),model,langCode());
  return result;
- }catch(err){$('result').textContent=tr('Ungültige Eingabe: ','Invalid input: ')+err.message;return null}
+ }catch(err){$('result').textContent=tr('Ungültige Eingabe: ','Invalid input: ')+err.message;$('diagramPanel').hidden=true;currentSketch=null;$('diagram').replaceChildren();return null}
 }
+function langCode(){return lng?'en':'de'}
 function inform(message){$('message').textContent=message}
 function safely(action){try{action()}catch(e){inform(tr('Nicht möglich: ','Unable to complete: ')+e.message)}}
 function download(content,mime,name){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -158,5 +164,6 @@ $('exportJson').addEventListener('click',()=>safely(()=>{const p=createProject()
 $('importJson').addEventListener('click',()=>$('projectFile').click());
 $('projectFile').addEventListener('change',async()=>{const file=$('projectFile').files?.[0];if(!file)return;try{if(file.size>100000)throw new Error('File too large');restore(await file.text())}catch(e){inform(tr('Projektdatei ungültig: ','Invalid project file: ')+e.message)}finally{$('projectFile').value=''}});
 $('exportCsv').addEventListener('click',()=>safely(()=>{const project=createProject(),result=compute(project.calculator,project.inputs);const rows=[[tr('Position','Item'),tr('Wert','Value')],...Object.entries(result).filter(([k,v])=>labels[k]&&typeof v==='number').map(([k,v])=>[labels[k][lng],String(v)])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(lng?',':';')).join('\r\n');download('\ufeff'+csv,'text/csv;charset=utf-8',project.calculator+'.csv')}));
+$('downloadSvg').addEventListener('click',()=>safely(()=>{createProject();calculate();if(currentSketch)download(new XMLSerializer().serializeToString(currentSketch),'image/svg+xml',$('chooser').value+'-skizze.svg')}));
 $('print').addEventListener('click',()=>safely(()=>{createProject();calculate();window.print()}));
 render();

@@ -46,7 +46,7 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 ## Free and account-free
 
-All 27 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 27 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 27 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 27 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Developer resources
 
