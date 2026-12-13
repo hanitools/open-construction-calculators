@@ -30,6 +30,8 @@ const thermal=await bundle('thermal-layers','thermal-layers.js');
 const cut=await bundle('timber-cut','timber-cut.js');
 const material=await bundle('material-list','material-list.js');
 const visuals=await bundle('estimate-visuals','estimate-visuals.js');
+const plan=await bundle('hani-plan-model','hani-plan-model.js');
+await html('hani-plan-flaechen.html',await bundle('hani-plan-areas-demo','hani-plan-areas-demo.js',{'./hani-plan-model.js':'./'+plan,'./supplier-costs.js':'./'+supplier}));
 await html('index.html',await bundle('demo','demo.js',{"./index.js":"./"+library,"./estimate-visuals.js":"./"+visuals,"./material-list.js":"./"+material}));
 await html('kostenvergleich.html',await bundle('supplier-demo','supplier-demo.js',{"./supplier-costs.js":"./"+supplier,"./material-list.js":"./"+material}));
 await html('schichten-uwert.html',await bundle('thermal-demo','thermal-demo.js',{"./thermal-layers.js":"./"+thermal,"./supplier-costs.js":"./"+supplier}));

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Hani Plan living-area and simplified area schedule with a versioned room model, bilingual independent page, local draft, JSON and CSV, print and anonymized share links.
+
 - Add WDVS board dimensions, piece and optional whole-pack estimates while retaining the original surface-based quantity.
 
 - Original drywall calculator: add single-sided freestanding lining with one or two layers, use W111 as the default for new projects, preserve older project files, and add regression and acceptance fixtures.

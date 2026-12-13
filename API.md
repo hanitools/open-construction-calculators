@@ -29,3 +29,7 @@ console.log(result.uValue); // W/(m²·K)
 ```
 
 See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.ts` and the regression tests for parameter units, return fields and error behavior.
+
+## Hani Plan room model
+
+`hani-plan-model.js` exports `normalizePlan`, `calculateAreas`, `readPlan`, `anonymizePlan` and a public `PLAN_STORAGE_KEY`. The version-1 model uses metres and room coordinates from a rectangular planar origin. `kategorie` is independent of `wohnart`; outdoor areas are excluded from the simplified indoor area schedule. The input geometry is retained in JSON so other planning tools can reuse it. No official measurements, legal assessment or standards verification are provided.

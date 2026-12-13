@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateAreas,examplePlan,normalizePlan,readPlan,anonymizePlan,decimal} from './hani-plan-model.js';
+const plan=()=>examplePlan();
+test('acceptance: living 20 + attic 6 + balcony 1.5 = 27.5 m²',()=>{const r=calculateAreas(plan());assert.deepEqual(r.rows.map(x=>x.livingArea),[20,6,1.5]);assert.equal(r.livingArea,27.5)});
+test('DIN-mode fields distinguish NUF, TF and VF; outdoor separate',()=>{const p=plan();p.raeume[1].kategorie='verkehrsflaeche';p.raeume[1].wohnart='included';p.raeume.push({...p.raeume[0],id:'tech',kategorie:'technikflaeche',wohnart:'excluded',breite:2,tiefe:2});p.konstruktionsProzent=10;const r=calculateAreas(p);assert.deepEqual([r.nuf,r.vf,r.tf,r.nrf,r.kgf,r.bgf,r.outdoorArea],[20,12,4,36,3.6,39.6,6]);assert.equal(r.livingArea,27.5)});
+test('comma inputs, point inputs, no blanks or ambiguous grouping',()=>{for(const a of ['2,5','2.5',2.5])assert.equal(decimal(a,.1,100),2.5);for(const a of ['', '1.000,5','NaN','1e3',null,Infinity,-1,101])assert.throws(()=>decimal(a,.1,100),RangeError)});
+test('reject overlapping allocated height areas and invalid balcony factor',()=>{const p=plan();p.raeume[1].unter1=9;assert.throws(()=>calculateAreas(p),e=>e.code==='subareas');const q=plan();q.raeume[2].balkonProzent=51;assert.throws(()=>calculateAreas(q),RangeError)});
+test('unheated room half and excluded rooms zero',()=>{const p=plan();p.raeume[0].wohnart='unheated';p.raeume[1].wohnart='excluded';assert.deepEqual(calculateAreas(p).rows.map(r=>r.livingArea),[10,0,1.5])});
+test('JSON roundtrip retains geometry and project name',()=>{const p=plan();p.raeume[1].x=-3.5;p.projekt='Test project';assert.deepEqual(readPlan(JSON.stringify(p)),normalizePlan(p))});
+test('legacy phase 1 JSON accepts omitted optional room parameters',()=>{const p={version:1,projekt:'Beispiel',raeume:[{id:'r1',name:'Wohnen',kategorie:'wohnflaeche',x:0,y:0,breite:5,tiefe:4,hoehe:2.5}]};assert.equal(calculateAreas(p).livingArea,20)});
+test('share anonymizes project, room names and custom IDs but preserves calculations',()=>{const p=plan();p.projekt='private name';p.raeume[0].name='private room';p.raeume[0].id='private ID';const q=anonymizePlan(p);assert.ok(!JSON.stringify(q).includes('private'));assert.equal(calculateAreas(q).livingArea,27.5)});
+test('reject unsupported versions and oversized or duplicated rooms',()=>{const p=plan();assert.throws(()=>readPlan(JSON.stringify({...p,version:2})));assert.throws(()=>readPlan(' '.repeat(150001)));p.raeume[1].id=p.raeume[0].id;assert.throws(()=>calculateAreas(p),e=>e.code==='duplicate')});
+test('plan sketch fixture: 20 + 12 m² and gross perimeters 18 + 14 m',()=>{const p=plan();p.raeume.pop();const r=calculateAreas(p);assert.equal(r.totalArea,32);assert.equal(r.perimeter,32)});
