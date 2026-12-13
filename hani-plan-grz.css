@@ -1,0 +1,7 @@
+
+.toggle{flex-direction:row;align-items:center;gap:.6rem;margin:.85rem 0}
+.toggle input{width:20px;min-height:20px;height:20px;flex:0 0 20px}
+.grid[hidden]{display:none}
+.metric.pass{border-left:4px solid #24795e}.metric.fail{border-left:4px solid #ba3e3a;background:#fff2ef}.metric.fail strong{color:#a33230}
+.plan-diagram svg{display:block;width:100%;max-width:720px;height:auto;border-radius:8px;border:1px solid #d3dfe3;background:#fcfdfd;margin:auto}.plan-diagram{overflow-x:auto}
+@media print{.metric.pass,.metric.fail{border-left-width:3px}.plan-diagram svg{max-height:13cm;max-width:100%}}
