@@ -1,5 +1,5 @@
 // URL matching shared by the deterministic service worker build and unit tests.
-export const HTML_ENTRIES=['index.html','original.html','kostenvergleich.html','schichten-uwert.html','materialliste.html','holz-zuschnitt.html','hani-plan-flaechen.html','hani-plan-grz.html','hani-plan-treppe.html','hani-plan-kosten.html','hani-plan-hoai.html','hani-plan-grundriss.html','hani-plan-holzrahmen.html','hani-plan-dachstudio.html'];
+export const HTML_ENTRIES=['index.html','original.html','kostenvergleich.html','schichten-uwert.html','materialliste.html','holz-zuschnitt.html','hani-plan-flaechen.html','hani-plan-grz.html','hani-plan-treppe.html','hani-plan-kosten.html','hani-plan-hoai.html','hani-plan-grundriss.html','hani-plan-holzrahmen.html','hani-plan-dachstudio.html','hani-plan-carport.html'];
 export function localAssetNames(content){
  const pattern=/["'](?:\.\/)?([\w.-]+\.(?:js|css|svg|webmanifest))["']/g;
  return [...new Set(Array.from(content.matchAll(pattern),m=>m[1]))].sort();

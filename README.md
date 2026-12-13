@@ -2,7 +2,7 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 38 free calculators. The thirty-one supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 39 free calculators. The thirty-two supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
 
 - [Open the calculator directory](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
@@ -57,6 +57,8 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 [Open Hani Plan Studio – roof planner](https://hanitools.github.io/open-construction-calculators/hani-plan-dachstudio.html). Symmetric gable and mono-pitch geometry, horizontal overhangs, equalized rafter and batten grids, net roof area, theoretical member lengths and volume, plan/section/spatial views, local exports and material/cut handoff. Rafter axis lengths are not final shop-cut dimensions; no structural assessment, support or connection design.
 
+[Open Hani Plan Studio – carport planner](https://hanitools.github.io/open-construction-calculators/hani-plan-carport.html). Open rectangular carport model using the shared roof geometry, equalized post axes, two longitudinal beam axes, geometric post heights, separated timber sections and net quantities. Spatial/plan/section views, optional roof cover, local exports, compatible roof project JSON, material list and single-section cut handoffs. No structural or foundation design.
+
 ## Shared material list
 
 [Open material list](https://hanitools.github.io/open-construction-calculators/materialliste.html). Collect estimated order quantities from the supplemental calculators, edit additional material items locally and transfer the list directly into supplier comparison. Quantity rounding for price comparison is explicit. This is a public calculator utility, not the commercial order or customer management system.
@@ -75,7 +77,7 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 ## Free and account-free
 
-All 38 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import and browser print/PDF; calculation tools provide CSV results and the floor plan sketch provides SVG exports. The directory groups all 38 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 39 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import and browser print/PDF; calculation tools provide CSV results and the floor plan sketch provides SVG exports. The directory groups all 39 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Developer resources
 
