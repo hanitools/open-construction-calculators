@@ -41,7 +41,7 @@ const spec={
 export function estimateMaterialRows(key,data,result,lang='de'){
  const fields=Object.hasOwn(spec,key)?spec[key]:[];const en=lang==='en';
  return fields.filter(([k])=>typeof result?.[k]==='number'&&Number.isFinite(result[k])&&result[k]>0)
- .map(([field,deName,enName,unit,detail,detailUnit])=>({name:en?enName:deName,quantity:quantity(result[field]),unit:en&&unit==='Stk'?'pcs':unit,note:detail&&typeof data[detail]==='number'?String(data[detail])+' '+detailUnit+(en?' each':' je Einheit'):'',source:key}));
+ .map(([field,deName,enName,unit,detail,detailUnit])=>({name:en?enName:deName,quantity:quantity(Number(result[field].toPrecision(12))),unit:en&&unit==='Stk'?'pcs':unit,note:detail&&typeof data[detail]==='number'?String(data[detail])+' '+detailUnit+(en?' each':' je Einheit'):'',source:key}));
 }
 export function loadStoredMaterialList(storage){
  const raw=storage.getItem(MATERIAL_LIST_KEY);

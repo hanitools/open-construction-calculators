@@ -2,14 +2,14 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 27 free calculators. The twenty supplemental estimators (including the supplier and multilayer comparisons) and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 28 free calculators. The twenty-one supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
 
 - [Open the calculator directory](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
 - [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
 - [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
 
-The original calculators use React/Vite. Their editable source is in [original-source/](original-source/) with all files, tests, license and build instructions. A matching ZIP is also available. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the supplier comparison and multilayer U-value comparison have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
+The original calculators use React/Vite. Their editable source is in [original-source/](original-source/) with all files, tests, license and build instructions. A matching ZIP is also available. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the advanced supplier, multilayer and timber-cut tools have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -35,6 +35,7 @@ The original calculators use React/Vite. Their editable source is in [original-s
 | Straight fence panels | fence |
 | Multi-position supplier comparison | compareSuppliers (supplier-costs.js) |
 | Multilayer U-value comparison | compareAssemblies (thermal-layers.js) |
+| Timber cutting plan | planTimberCuts (timber-cut.js) |
 
 ## Shared material list
 
@@ -48,9 +49,13 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 [Open multilayer comparison](https://hanitools.github.io/open-construction-calculators/schichten-uwert.html). Compare two assemblies with up to 20 homogeneous layers each. Set individual thicknesses, conductivity and surface resistances. Results show the layer and total resistances, U-values, relative difference and thickness visualization at a common scale. Local project drafts, JSON, CSV and print are included. It is a simplified series-resistance model, not a compliance, moisture or thermal-bridge verification.
 
+## Timber cutting plan
+
+[Open timber cutting plan](https://hanitools.github.io/open-construction-calculators/holz-zuschnitt.html). Plan up to 200 mixed pieces on stock lengths with tenths-of-a-millimetre arithmetic, saw kerf and end trimming. The first-fit decreasing heuristic produces cut sequences, stock count, offcuts and utilization; it is not guaranteed globally optimal. Transfer stock quantities to the shared material list, export local projects and CSV, or print. No structural or occupational safety design.
+
 ## Free and account-free
 
-All 27 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 27 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 28 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 28 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Developer resources
 

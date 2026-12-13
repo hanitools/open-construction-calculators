@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-12-13
+
+- Add a mixed-length timber cutting plan with saw kerf, end trim, offcuts and material-list transfer.
+- Normalize floating-point display artifacts in transferred estimated quantities.
+- Add nine regression cases.
+
 ## 0.2.3 — 2026-12-13
 
 - Add a shared local material list with order quantity transfer from supplemental calculators.

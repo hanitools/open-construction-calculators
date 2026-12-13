@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {planTimberCuts,cutProject,readCutProject,MAX_CUT_PIECES} from './timber-cut.js';
+const input=(pieces,stockMm=3000,kerfMm=3,trimMm=0)=>({stockMm,kerfMm,trimMm,pieces});
+test('exactly fitting last piece requires no additional saw kerf',()=>{const r=planTimberCuts(input([{name:'A',lengthMm:1497,quantity:1},{name:'B',lengthMm:1500,quantity:1}]));assert.equal(r.stockCount,1);assert.equal(r.kerfLossMm,3);assert.equal(r.leftoverMm,0)});
+test('first fit decreasing uses fewer boards for typical mixed lengths',()=>{const r=planTimberCuts(input([{name:'A',lengthMm:1900,quantity:2},{name:'B',lengthMm:1000,quantity:2},{name:'C',lengthMm:500,quantity:3}],3000,3,5));assert.equal(r.stockCount,3);assert.equal(r.cutCount,7);assert.equal(r.netMm+r.trimLossMm+r.kerfLossMm+r.leftoverMm,r.purchasedMm)});
+test('fractional kerf is exact in tenths of millimetre',()=>{const r=planTimberCuts(input([{name:'A',lengthMm:499.5,quantity:2}],1000,.5));assert.equal(r.stockCount,1);assert.equal(r.kerfLossMm,1);assert.equal(r.leftoverMm,0)});
+test('end trimming is applied twice per board',()=>{const r=planTimberCuts(input([{name:'A',lengthMm:980,quantity:1}],1000,3,10));assert.equal(r.trimLossMm,20);assert.equal(r.leftoverMm,0);assert.equal(r.kerfLossMm,0)});
+test('piece plus saw kerf must physically fit',()=>{assert.throws(()=>planTimberCuts(input([{name:'A',lengthMm:999,quantity:1}],1000,3)),RangeError)});
+test('reject piece too long and excessive total pieces',()=>{assert.throws(()=>planTimberCuts(input([{name:'A',lengthMm:3100,quantity:1}])),RangeError);assert.throws(()=>planTimberCuts(input([{name:'A',lengthMm:10,quantity:MAX_CUT_PIECES+1}])),RangeError)});
+test('project restore reproduces plan',()=>{const d=input([{name:'A',lengthMm:'600,5',quantity:5}],2400,2.5,5);const x=readCutProject(JSON.stringify(cutProject(d)));assert.deepEqual(planTimberCuts(x),planTimberCuts(d))});
+test('reject invalid precision, schema and oversized input',()=>{assert.throws(()=>planTimberCuts(input([{name:'A',lengthMm:'100.05',quantity:1}])),RangeError);assert.throws(()=>readCutProject('{}'));assert.throws(()=>readCutProject('x'.repeat(150001)),RangeError)});
