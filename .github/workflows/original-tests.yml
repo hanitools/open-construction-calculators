@@ -1,0 +1,19 @@
+name: Original calculator tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: unzip -q HaniTools-Bedarfsrechner-Quellcode.zip -d original-source
+      - working-directory: original-source/hanitools-bedarfsrechner
+        run: npm test
+      - working-directory: original-source/hanitools-bedarfsrechner
+        run: npm ci --ignore-scripts
+      - working-directory: original-source/hanitools-bedarfsrechner
+        run: npm run build:pages
