@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {compareSuppliers,comparisonProject,readComparisonProject,csvCell,MAX_COMPARISON_ROWS} from './supplier-costs.js';
+const sample=()=>({items:[{name:'Material',unit:'m²',quantity:'12,5',priceA:'2,40',priceB:'2.50'},{name:'Kleber',unit:'Stk',quantity:'3',priceA:'10',priceB:'9'}],vendorA:{name:'Anbieter A',discount:'5',shipping:'4.50'},vendorB:{name:'Anbieter B',discount:'0',shipping:'7'}});
+test('compare identical quantities and discounts plus shipping',()=>{const r=compareSuppliers(sample());assert.equal(r.a.subtotalCents,6000);assert.equal(r.a.discountCents,300);assert.equal(r.a.totalCents,6150);assert.equal(r.b.totalCents,6525);assert.equal(r.cheaper,'A');assert.equal(r.differenceCents,375)});
+test('fractional unit price rounds at line boundary',()=>{const d=sample();d.items=[{name:'X',unit:'m',quantity:'1',priceA:'1.0050',priceB:'1.0049'}];const r=compareSuppliers(d);assert.equal(r.lines[0].amountACents,101);assert.equal(r.lines[0].amountBCents,100)});
+test('missing price never treated as comparable zero',()=>{const d=sample();d.items[1].priceA='';const r=compareSuppliers(d);assert.equal(r.a.totalCents,null);assert.equal(r.cheaper,null);assert.equal(r.a.missing,1)});
+test('explicit zero price is valid',()=>{const d=sample();d.items[0].priceA='0';assert.equal(compareSuppliers(d).a.missing,0)});
+test('100% product discount preserves freight',()=>{const d=sample();d.vendorA.discount='100';assert.equal(compareSuppliers(d).a.totalCents,450)});
+test('reject discount above 100 percent',()=>{const d=sample();d.vendorA.discount='100.01';assert.throws(()=>compareSuppliers(d),RangeError)});
+test('negative prices rejected',()=>{const d=sample();d.items[0].priceB='-1';assert.throws(()=>compareSuppliers(d),RangeError)});
+test('overprecision rejected',()=>{const d=sample();d.items[0].quantity='1.2345';assert.throws(()=>compareSuppliers(d),RangeError)});
+test('project files round-trip and preserve decimal input',()=>{const d=sample();assert.deepEqual(readComparisonProject(JSON.stringify(comparisonProject(d))),d)});
+test('reject wrong project format and oversized payload',()=>{assert.throws(()=>readComparisonProject('{}'));assert.throws(()=>readComparisonProject('x'.repeat(100001)),RangeError)});
+test('bound material rows',()=>{const d=sample();d.items=Array(MAX_COMPARISON_ROWS+1).fill(d.items[0]);assert.throws(()=>compareSuppliers(d),RangeError)});
+test('CSV formula injection neutralized including whitespace',()=>{assert.equal(csvCell(' =SUM(1,2)'),'"\' =SUM(1,2)"');assert.equal(csvCell('@FILENAMe'),'"\'@FILENAMe"');assert.equal(csvCell('Normal "name"'),'"Normal ""name"""')});

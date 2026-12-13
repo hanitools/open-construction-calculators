@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kostenloser Lieferanten- und Materialkostenvergleich für Bau und Handwerk. Positionen, Preise, Rabatte und Fracht direkt im Browser vergleichen.">
+<title>Lieferantenvergleich | HaniTools Open Construction</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182936;background:#f2f5f7;line-height:1.5;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}header{background:#173849;color:#fff;padding:1.6rem max(1rem,calc((100% - 1180px)/2))}
+header a{color:#d7f4ed;text-decoration:none}h1{margin:.5rem 0;font-size:clamp(1.55rem,4vw,2.5rem)}header p{margin:0;color:#e0edf2}
+main{max-width:1180px;margin:auto;padding:1rem}section{background:#fff;border:1px solid #d7e0e5;border-radius:12px;padding:1.1rem;margin-bottom:1rem}
+h2{font-size:1.15rem;margin:0 0 .8rem}label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.85rem;min-width:0}
+input,select,button{font:inherit;padding:.6rem;border:1px solid #a5b8c4;border-radius:6px;min-width:0}input{width:100%;background:#fff;color:#172e3c}
+button{cursor:pointer;color:#fff;background:#17695e;border:1px solid #17695e;font-weight:600}button.secondary{color:#173849;background:#fff;border-color:#a5b8c4}button.danger{color:#9c3434;background:white;border-color:#e5c8c8}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ecac43}
+.row{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}.vendors{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.vendor{border:1px solid #d8e2e7;border-radius:9px;padding:1rem;display:grid;gap:.7rem}
+.vendor h3{margin:0;font-size:.95rem;color:#17695e}.vendor-costs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.material-row{display:grid;grid-template-columns:minmax(150px,2fr) minmax(65px,.75fr) minmax(90px,1fr) minmax(90px,1fr) minmax(90px,1fr) 42px;gap:.65rem;align-items:end;padding:.75rem 0;border-bottom:1px solid #e2e9ec}.material-row button{margin-bottom:0;line-height:1.4;height:42px}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}.metric{border:1px solid #d7e0e5;border-radius:9px;padding:1rem;background:#f5f8f9}.metric strong{font-size:clamp(1.25rem,3vw,2rem);display:block}.metric span{display:block;font-size:.9rem;color:#4d6370}.metric.win{border-color:#17695e;background:#eaf6f1}.metric.win strong{color:#17695e}.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}.breakdown dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px}.breakdown dt,.breakdown dd{margin:0}.muted,small{color:#536975}.notice{padding:.8rem;background:#edf4f5;border-radius:7px}.msg{margin-top:8px;min-height:1.5em;color:#17695e}.error{color:#9c3434}.numeric{font-variant-numeric:tabular-nums;text-align:right}.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+@media(max-width:760px){.vendors,.breakdown{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.summary .metric:last-child{grid-column:1/-1}.material-row{grid-template-columns:repeat(2,minmax(0,1fr));padding:1rem 0}.material-row label:first-child{grid-column:1/-1}.material-row button{justify-self:start}.actions button{flex:1 1 135px}}
+@media print{body{background:#fff}.no-print{display:none!important}header{background:white;color:#173849;padding:0}header p{color:#173849}main{padding:0}section{break-inside:avoid;border:1px solid #becbd0}.material-row{grid-template-columns:2fr .8fr 1fr 1fr 1fr}.summary .metric{background:white!important}.summary{grid-template-columns:1fr 1fr 1fr}}
+</style></head>
+<body>
+<header><a href="./index.html" id="back" class="no-print">← Alle Rechner</a><h1 id="heading">Lieferantenvergleich</h1><p id="sub">Materialpositionen, Rabatte und Frachtkosten vergleichen. Ohne Anmeldung.</p></header>
+<main>
+<section class="no-print"><div class="row"><label for="language" id="languageLabel">Sprache / Language<select id="language"><option value="de">Deutsch</option><option value="en">English</option></select></label><button type="button" class="secondary" id="example">Beispiel laden</button></div></section>
+<section><h2 id="supplierTitle">Lieferanten</h2><div class="vendors" id="vendors"></div><p class="muted" id="basis">Preise beider Angebote auf derselben Netto- oder Brutto-Basis eingeben. Rabatte gelten auf den Warenwert; Fracht wird danach addiert.</p></section>
+<section><h2 id="itemsTitle">Materialpositionen</h2><div id="items"></div><button type="button" class="no-print" id="add" style="margin-top:.9rem">+ Position hinzufügen</button><p class="muted" id="hint">Leere Preise gelten als fehlendes Angebot. Preis 0 ist ein gültiger, kostenloser Artikel.</p></section>
+<section><h2 id="resultTitle">Ergebnis</h2><div id="error" role="status" class="error"></div><div id="results" aria-live="polite"></div></section>
+<section class="no-print"><h2 id="projectTitle">Projekt und Export</h2><div class="actions"><button id="save" type="button">Lokal speichern</button><button id="load" type="button" class="secondary">Entwurf laden</button><button id="removeDraft" type="button" class="secondary">Entwurf entfernen</button><button id="exportJson" type="button" class="secondary">Projektdatei sichern</button><button id="importJson" type="button" class="secondary">Projektdatei laden</button><button id="exportCsv" type="button" class="secondary">CSV herunterladen</button><button id="print" type="button">Drucken / PDF</button><input type="file" id="file" hidden accept=".json,application/json"></div><div id="message" class="msg" role="status"></div><small id="privacy">Alle Daten bleiben in deinem Browser. Es wird kein Konto benötigt.</small></section>
+<p class="muted" id="disclaimer">Mengenschätzung und unverbindlicher Preisvergleich. Lieferbedingungen, Mindestmengen, Steuern und Produktgleichwertigkeit vor der Bestellung prüfen.</p>
+</main>
+<script type="module" src="./supplier-demo-v1.js"></script></body></html>

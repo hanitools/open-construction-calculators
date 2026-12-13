@@ -58,11 +58,11 @@ const originals=[
 let lng=0;
 function renderDirectory(){
  const group=$('group').value,term=$('search').value.trim().toLocaleLowerCase(),list=$('directory');list.replaceChildren();
- const entries=[...originals.map(([route,g,de,en,descDe,descEn])=>({route,g,name:tr(de,en),desc:tr(descDe,descEn),keywords:[de,en,descDe,descEn].join(' ')})),...Object.entries(configs).map(([key,c])=>({key,g:meta[key][0],name:c[lng],desc:meta[key][lng+1],keywords:[c[0],c[1],meta[key][1],meta[key][2]].join(' ')}))];
+ const entries=[...originals.map(([route,g,de,en,descDe,descEn])=>({route,g,name:tr(de,en),desc:tr(descDe,descEn),keywords:[de,en,descDe,descEn].join(' ')})),{href:'./kostenvergleich.html',g:'material',name:tr('Lieferantenvergleich','Supplier comparison'),desc:tr('Mehrere Preise, Rabatte und Fracht','Multiple prices, discounts and shipping'),keywords:'Lieferantenvergleich Materialkosten Preisvergleich Angebot Rabatt Fracht supplier comparison price shipping discount'},...Object.entries(configs).map(([key,c])=>({key,g:meta[key][0],name:c[lng],desc:meta[key][lng+1],keywords:[c[0],c[1],meta[key][1],meta[key][2]].join(' ')}))];
  const matches=entries.filter(e=>(!group||e.g===group)&&(!term||e.keywords.toLocaleLowerCase().includes(term)));
  for(const e of matches){
-  const el=document.createElement(e.route?'a':'button');
-  el.className='directory-card';if(e.route){el.href='./original.html?rechner='+encodeURIComponent('/'+e.route)}else{el.type='button';el.addEventListener('click',()=>{$('chooser').value=e.key;renderFields();$('workspace').scrollIntoView({block:'start'});$('chooser').focus({preventScroll:true})})}
+  const el=document.createElement(e.route||e.href?'a':'button');
+  el.className='directory-card';if(e.route||e.href){el.href=e.href||('./original.html?rechner='+encodeURIComponent('/'+e.route))}else{el.type='button';el.addEventListener('click',()=>{$('chooser').value=e.key;renderFields();$('workspace').scrollIntoView({block:'start'});$('chooser').focus({preventScroll:true})})}
   const strong=document.createElement('strong'),desc=document.createElement('span');
   strong.textContent=e.name;desc.textContent=e.desc;el.append(strong,desc);list.append(el);
  }
@@ -125,9 +125,9 @@ function render(values){
  for(const [key,v] of Object.entries(configs)){const option=document.createElement('option');option.value=key;option.textContent=v[lng];$('chooser').append(option)}
  if(old)$('chooser').value=old;
  $('chooserLabel').firstChild.textContent=tr('Rechner auswählen','Select calculator');
- $('tagline').textContent=tr('25 kostenlose Rechner für Bau und Handwerk – ohne Anmeldung','25 free construction calculators – no sign-up');
+ $('tagline').textContent=tr('26 kostenlose Rechner für Bau und Handwerk – ohne Anmeldung','26 free construction calculators – no sign-up');
  $('calc').textContent=tr('Berechnen','Calculate');$('original').textContent=tr('Die sieben Originalrechner öffnen','Open the seven original calculators');
- $('status').textContent=tr('Diese Seite enthält 18 ergänzende Rechner. Alle Berechnungen und Dateien bleiben auf deinem Gerät.','This page contains 18 supplemental calculators. All calculations and files stay on your device.');
+ $('status').textContent=tr('Diese Seite enthält 18 ergänzende Rechner und verlinkt den Lieferantenvergleich. Alle Berechnungen und Dateien bleiben auf deinem Gerät.','This page contains 18 supplemental calculators and links to the supplier comparison. All calculations and files stay on your device.');
  $('projectTitle').textContent=tr('Projekt & Ergebnisse','Project & results');
  $('privacy').textContent=tr('Keine Registrierung. Entwürfe bleiben in diesem Browser. Projektdateien kannst du auf anderen Geräten laden.','No sign-up. Drafts stay in this browser. Import project files on other devices.');
  buttonIds.forEach((id,i)=>$(id).textContent=buttonLabels[i][lng]);

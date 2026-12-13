@@ -24,3 +24,7 @@ The following estimates use project-specific inputs. Default values are examples
 | Fence | ceil((fence length − end gate width) ÷ maximum panel width); posts = panels + 1 (+1 for end gate) | straight run, gate at end; no load or foundation calculation |
 
 See the original source archive for project-specific details and tests for the seven original calculators.
+
+## Supplier comparison
+
+For each supplier, sum rounded line amounts (quantity × unit price). Discount the goods subtotal, rounded to cents, then add shipping. Supplier totals are only compared when both prices are present for every item. Quantities support up to three decimal places and unit prices up to four. This is an estimate on a common net or gross price basis, not a tax or accounting engine.

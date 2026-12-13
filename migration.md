@@ -32,3 +32,7 @@ Six supplemental estimators have been added (plaster, insulation boards, simplif
 ## Directory and additional estimators
 
 The unified search directory links all 25 tools, including the seven advanced original calculators. Four additional supplemental estimators (sealant cartridges, wallpaper, decking boards, and straight-run fence panels) are included with explicit assumptions and regression tests. The 18 supplemental calculators retain local project storage and export functionality. Versioned static JavaScript copies prevent stale browser code; original library and demo source remain editable in `index.js` and `demo.js`.
+
+## Supplier comparison
+
+A dedicated browser-based offer comparison has been added to the directory. Compare up to 100 shared material rows for two suppliers with discounts, shipping, exact decimal rounding, missing-price handling, local project files and CSV exports. No account, server, vendor integration or commercial HaniTools code is used.
