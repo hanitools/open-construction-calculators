@@ -1,3 +1,4 @@
+import {FRAME_CUT_TRANSFER_KEY} from './timber-frame.js';
 import {planTimberCuts,cutProject,readCutProject,MAX_CUT_PIECES} from './timber-cut.js';
 import {csvCell} from './supplier-costs.js';
 import {loadStoredMaterialList,appendMaterialRows,saveStoredMaterialList} from './material-list.js';
@@ -6,6 +7,7 @@ try{if(localStorage.getItem('hanitools-open-language')==='en')$('lang').value='e
 $('lang').addEventListener('change',()=>{try{localStorage.setItem('hanitools-open-language',$('lang').value)}catch{}});
 let lang=$('lang').value==='en'?'en':'de',draft=example();
 const tr=(de,en)=>lang==='de'?de:en;
+let frameTransferred=false;try{const raw=sessionStorage.getItem(FRAME_CUT_TRANSFER_KEY);if(raw){sessionStorage.removeItem(FRAME_CUT_TRANSFER_KEY);draft=readCutProject(raw);frameTransferred=true}}catch{}
 function example(){return {stockMm:'3000',kerfMm:'3',trimMm:'5',pieces:[{name:'A',lengthMm:'1900',quantity:2},{name:'B',lengthMm:'1000',quantity:2},{name:'C',lengthMm:'500',quantity:3}]}}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function input(label,value,onInput,numeric=false){
@@ -53,4 +55,4 @@ $('material').addEventListener('click',()=>safe(()=>{const r=planTimberCuts(draf
 $('exportJson').addEventListener('click',()=>safe(()=>{planTimberCuts(draft);dl(JSON.stringify(cutProject(draft),null,2),'application/json','holz-zuschnitt.json')}));
 $('importJson').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',async()=>{try{const f=$('file').files?.[0];if(!f)return;if(f.size>150000)throw new Error('File exceeds limit');draft=readCutProject(await f.text());render();msg(tr('Projekt geladen.','Project loaded.'))}catch(e){msg(tr('Ungültige Datei: ','Invalid file: ')+e.message,true)}finally{$('file').value=''}});
 $('exportCsv').addEventListener('click',()=>safe(()=>{const r=planTimberCuts(draft),n=v=>String(v).replace('.',lang==='de'?',':'.');const rows=[[tr('Handelslänge','Stock'),tr('Stück','Piece'),tr('Länge (mm)','Length (mm)'),tr('Sägefuge (mm)','Kerf (mm)'),tr('Reststück (mm)','Offcut (mm)')]];for(const b of r.boards){for(const p of b.pieces)rows.push([b.number,p.name,n(p.lengthMm),n(p.kerfAfterMm),'']);rows.push([b.number,tr('Reststück','Offcut'),'','',n(b.remainingMm)])}dl('\ufeff'+rows.map(row=>row.map(csvCell).join(lang==='de'?';':',')).join('\r\n'),'text/csv;charset=utf-8','holz-zuschnitt.csv')}));
-$('print').addEventListener('click',()=>safe(()=>{planTimberCuts(draft);window.print()}));render();
+$('print').addEventListener('click',()=>safe(()=>{planTimberCuts(draft);window.print()}));render();if(frameTransferred)msg(tr('Holzrahmen übernommen. Handelslänge und Sägeparameter vor dem Zuschnitt prüfen.','Timber frame transferred. Check stock length and saw settings before cutting.'));

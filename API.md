@@ -43,3 +43,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `hani-plan-hoai.js` exports `FEE_TABLE`, `BUILDING_PHASES`, `normalizeHoai`, `calculateHoai`, and a strictly bounded cost-proposal handoff. Integer cent outputs are based on statutory orienting values and selected building phases, not legal advice.
 
 `hani-plan-sketch.js` exports `sketchGeometry`, `sketchDrawing`, `addSketchRoom`, `moveSketchRoom` and `sketchExample` using the same versioned room model. Unique/shared/outer edge lengths are geometric schematic edges, null when rooms overlap; they are not verified physical wall quantities.
+
+`timber-frame.js` exports `normalizeFrame`, `calculateFrame`, `frameDrawing`, `readFrame` and `frameCutProposal`. Integral millimetres, geometric wall/void/member accounting and a section-specific cut proposal; no structural sizing or validation.
