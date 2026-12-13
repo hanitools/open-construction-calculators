@@ -28,3 +28,7 @@ The original source tests passed locally. No funding has been awarded or claimed
 ## Expansion
 
 Six supplemental estimators have been added (plaster, insulation boards, simplified U-value, bulk aggregate, membrane rolls and floor covering). All 14 supplemental calculators now offer account-free local drafts, JSON projects, CSV and browser printing. The original seven retain their existing independent local features.
+
+## Directory and additional estimators
+
+The unified search directory links all 25 tools, including the seven advanced original calculators. Four additional supplemental estimators (sealant cartridges, wallpaper, decking boards, and straight-run fence panels) are included with explicit assumptions and regression tests. The 18 supplemental calculators retain local project storage and export functionality. Versioned static JavaScript copies prevent stale browser code; original library and demo source remain editable in `index.js` and `demo.js`.

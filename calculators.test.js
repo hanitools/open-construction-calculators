@@ -26,3 +26,11 @@ test('aggregate: rejects invalid loose factor',()=>assert.throws(()=>bulkAggrega
 test('membrane: effective coverage and roll count',()=>{const r=membraneRolls({area:30,rollLengthM:10,rollWidthM:1,endLapM:.1,sideLapM:.1});near(r.effectiveRollM2,8.91);assert.equal(r.rolls,4)});
 test('membrane: excessive overlap rejected',()=>assert.throws(()=>membraneRolls({area:30,rollLengthM:10,rollWidthM:1,sideLapM:1}),RangeError));
 test('flooring: packs and overage',()=>{const r=floorCovering({area:25,openingArea:2,packM2:2,reservePercent:10});near(r.orderM2,25.3);assert.equal(r.packages,13)});
+import {jointSealant,wallpaper,decking,fence} from './index.js';
+test('joint sealant: m × mm × mm gives ml',()=>{const r=jointSealant({lengthM:12,widthMm:8,depthMm:5,cartridgeMl:310,reservePercent:10});near(r.netMl,480);near(r.orderMl,528);assert.equal(r.cartridges,2)});
+test('wallpaper: full-width drops and repeat',()=>{const r=wallpaper({wallLengthM:5,wallHeightM:2.5,rollLengthM:10.05,rollWidthM:.53,trimMm:50,repeatMm:640});near(r.cutLength,2.56);assert.equal(r.strips,10);assert.equal(r.stripsPerRoll,3);assert.equal(r.rolls,4)});
+test('wallpaper: reject insufficient roll length',()=>assert.throws(()=>wallpaper({wallLengthM:5,wallHeightM:2.5,rollLengthM:2,rollWidthM:.53}),RangeError));
+test('decking: internal gaps and counts',()=>{const r=decking({deckLengthM:3,deckWidthM:1,boardLengthM:3.6,boardWidthMm:145,gapMm:5,reservePercent:10});assert.equal(r.boards,7);assert.equal(r.orderBoards,8);near(r.purchasedM,28.8)});
+test('decking: enforce stock length',()=>assert.throws(()=>decking({deckLengthM:4,deckWidthM:1,boardLengthM:3.6,boardWidthMm:145,gapMm:5}),RangeError));
+test('fence: end gate and panel spacing',()=>{const r=fence({lengthM:10,maxPanelWidthM:2,gateWidthM:1,reservePercent:10});assert.equal(r.panels,5);assert.equal(r.orderPanels,6);assert.equal(r.posts,7);near(r.panelWidthM,1.8)});
+test('fence: reject full length gate',()=>assert.throws(()=>fence({lengthM:5,maxPanelWidthM:2,gateWidthM:5}),RangeError));

@@ -15,12 +15,71 @@ const configs={
  thermalResistance:['U-Wert (Vorabschätzung)','U-value estimate',[['thicknessMm','Dämmstärke (mm)','Thickness (mm)',100],['lambdaWmK','Wärmeleitfähigkeit λ (W/mK)','Conductivity λ (W/mK)',.04],['otherResistance','Widerstand übriger Schichten (m²K/W)','Resistance of other layers (m²K/W)',0],['rsi','Innerer Übergangswiderstand (m²K/W)','Internal surface resistance (m²K/W)',.13],['rse','Äußerer Übergangswiderstand (m²K/W)','External surface resistance (m²K/W)',.04]]],
  bulkAggregate:['Schüttgut & Schotter','Bulk aggregate',[['area','Fläche (m²)','Area (m²)',20],['thicknessMm','Verdichtete Dicke (mm)','Compacted thickness (mm)',100],['looseFactor','Faktor lose / verdichtet','Loose / compacted factor',1.2],['bulkDensityKgM3','Lose Schüttdichte (kg/m³)','Loose bulk density (kg/m³)',1500],common]],
  membraneRolls:['Abdichtungsbahnen','Membrane rolls',[['area','Fläche (m²)','Area (m²)',30],['rollLengthM','Rollenlänge (m)','Roll length (m)',10],['rollWidthM','Rollenbreite (m)','Roll width (m)',1],['endLapM','Kopfüberdeckung (m)','End overlap (m)',.1],['sideLapM','Seitenüberdeckung (m)','Side overlap (m)',.1],common]],
- floorCovering:['Bodenbelag','Floor covering',[['area','Fläche (m²)','Area (m²)',25],['openingArea','Abzüge (m²)','Deductions (m²)',2],['packM2','Deckfläche pro Paket (m²)','Coverage per pack (m²)',2],common]]
+ floorCovering:['Bodenbelag','Floor covering',[['area','Fläche (m²)','Area (m²)',25],['openingArea','Abzüge (m²)','Deductions (m²)',2],['packM2','Deckfläche pro Paket (m²)','Coverage per pack (m²)',2],common]],
+ jointSealant:['Fugendichtstoff','Joint sealant',[['lengthM','Fugenlänge (m)','Joint length (m)',12],['widthMm','Fugenbreite (mm)','Joint width (mm)',8],['depthMm','Fugentiefe (mm)','Joint depth (mm)',5],['cartridgeMl','Kartusche (ml)','Cartridge (ml)',310],common]],
+ wallpaper:['Tapetenbedarf','Wallpaper',[['wallLengthM','Wandlänge gesamt (m)','Total wall length (m)',5],['wallHeightM','Wandhöhe (m)','Wall height (m)',2.5],['rollLengthM','Rollenlänge (m)','Roll length (m)',10.05],['rollWidthM','Rollenbreite (m)','Roll width (m)',.53],['trimMm','Zuschnittzugabe (mm)','Trimming allowance (mm)',50],['repeatMm','Rapport (mm, 0 = ohne)','Pattern repeat (mm, 0 = none)',0],common]],
+ decking:['Terrassendielen','Decking boards',[['deckLengthM','Länge in Dielenrichtung (m)','Board run length (m)',3],['deckWidthM','Breite quer zu Dielen (m)','Width across boards (m)',1],['boardLengthM','Handelslänge (m)','Stock board length (m)',3.6],['boardWidthMm','Deckbreite Dielen (mm)','Board face width (mm)',145],['gapMm','Fugenbreite (mm)','Gap (mm)',5],common]],
+ fence:['Zaunelemente','Fence panels',[['lengthM','Zaunlänge (m)','Fence length (m)',10],['maxPanelWidthM','Maximale Feldbreite (m)','Maximum panel width (m)',2],['gateWidthM','Torbreite am Ende (m)','End gate width (m)',1],common]]
 };
 const labels={
- netM3:['Nettovolumen (m³)','Net volume (m³)'],orderM3:['Bestellvolumen (m³)','Order volume (m³)'],netKg:['Nettomenge (kg)','Net quantity (kg)'],orderKg:['Bedarf inkl. Reserve (kg)','Quantity incl. reserve (kg)'],bags:['Säcke','Bags'],purchasedKg:['Einkaufsmenge (kg)','Purchased (kg)'],netM2:['Nettofläche (m²)','Net area (m²)'],netBlocks:['Nettobedarf (Stk.)','Net blocks'],orderBlocks:['Bestellmenge (Stk.)','Order blocks'],netStones:['Nettobedarf (Stk.)','Net stones'],orderStones:['Bestellmenge (Stk.)','Order stones'],compactedLayerM3:['Verdichtetes Schichtvolumen (m³)','Compacted volume (m³)'],netL:['Nettovolumen (l)','Net volume (l)'],orderL:['Bedarf inkl. Reserve (l)','Quantity incl. reserve (l)'],containers:['Gebinde','Containers'],purchasedL:['Einkaufsmenge (l)','Purchased (l)'],netM:['Nettolänge (m)','Net length (m)'],orderPieces:['Benötigte Stücke','Required pieces'],piecesPerStock:['Stücke je Handelslänge','Pieces per stock'],stockCount:['Handelslängen','Stock lengths'],purchasedM:['Einkaufslänge (m)','Purchased (m)'],inSituM3:['Festmaß (m³)','In-situ volume (m³)'],looseM3:['Lockervolumen (m³)','Loose volume (m³)'],total:['Gesamt (EUR)','Total (EUR)'],orderM2:['Bedarf inkl. Reserve (m²)','Coverage incl. reserve (m²)'],boards:['Platten','Boards'],packages:['Pakete','Packs'],purchasedM2:['Einkaufsfläche (m²)','Purchased area (m²)'],insulationResistance:['Dämmwiderstand (m²K/W)','Insulation resistance (m²K/W)'],totalResistance:['Gesamtwärmewiderstand (m²K/W)','Total resistance (m²K/W)'],uValue:['U-Wert (W/m²K)','U-value (W/m²K)'],orderTonnes:['Bestellgewicht (t)','Order weight (t)'],effectiveRollM2:['Rechnerische Deckfläche je Rolle (m²)','Estimated coverage per roll (m²)'],rolls:['Rollen','Rolls']
+ netM3:['Nettovolumen (m³)','Net volume (m³)'],orderM3:['Bestellvolumen (m³)','Order volume (m³)'],netKg:['Nettomenge (kg)','Net quantity (kg)'],orderKg:['Bedarf inkl. Reserve (kg)','Quantity incl. reserve (kg)'],bags:['Säcke','Bags'],purchasedKg:['Einkaufsmenge (kg)','Purchased (kg)'],netM2:['Nettofläche (m²)','Net area (m²)'],netBlocks:['Nettobedarf (Stk.)','Net blocks'],orderBlocks:['Bestellmenge (Stk.)','Order blocks'],netStones:['Nettobedarf (Stk.)','Net stones'],orderStones:['Bestellmenge (Stk.)','Order stones'],compactedLayerM3:['Verdichtetes Schichtvolumen (m³)','Compacted volume (m³)'],netL:['Nettovolumen (l)','Net volume (l)'],orderL:['Bedarf inkl. Reserve (l)','Quantity incl. reserve (l)'],containers:['Gebinde','Containers'],purchasedL:['Einkaufsmenge (l)','Purchased (l)'],netM:['Nettolänge (m)','Net length (m)'],orderPieces:['Benötigte Stücke','Required pieces'],piecesPerStock:['Stücke je Handelslänge','Pieces per stock'],stockCount:['Handelslängen','Stock lengths'],purchasedM:['Einkaufslänge (m)','Purchased (m)'],inSituM3:['Festmaß (m³)','In-situ volume (m³)'],looseM3:['Lockervolumen (m³)','Loose volume (m³)'],total:['Gesamt (EUR)','Total (EUR)'],orderM2:['Bedarf inkl. Reserve (m²)','Coverage incl. reserve (m²)'],boards:['Platten','Boards'],packages:['Pakete','Packs'],purchasedM2:['Einkaufsfläche (m²)','Purchased area (m²)'],insulationResistance:['Dämmwiderstand (m²K/W)','Insulation resistance (m²K/W)'],totalResistance:['Gesamtwärmewiderstand (m²K/W)','Total resistance (m²K/W)'],uValue:['U-Wert (W/m²K)','U-value (W/m²K)'],orderTonnes:['Bestellgewicht (t)','Order weight (t)'],effectiveRollM2:['Rechnerische Deckfläche je Rolle (m²)','Estimated coverage per roll (m²)'],rolls:['Rollen','Rolls'],netMl:['Nettomenge (ml)','Net quantity (ml)'],orderMl:['Bedarf inkl. Reserve (ml)','Quantity incl. reserve (ml)'],cartridges:['Kartuschen','Cartridges'],purchasedMl:['Einkaufsmenge (ml)','Purchased (ml)'],cutLength:['Bahnlänge (m)','Cut length (m)'],strips:['Bahnen','Drops'],orderStrips:['Bahnen inkl. Reserve','Drops incl. reserve'],stripsPerRoll:['Bahnen pro Rolle','Drops per roll'],orderBoards:['Dielen inkl. Reserve','Boards incl. reserve'],panels:['Zaunfelder','Panels'],orderPanels:['Zaunfelder inkl. Reserve','Panels incl. reserve'],posts:['Pfosten (ohne Reserve)','Posts (excl. reserve)'],panelWidthM:['Rechnerische Feldbreite (m)','Estimated panel width (m)']
 };
+// All entries link only to calculator code in this open project.
+const groups={roof:['Dach & Fassade','Roof & facade'],interior:['Innenausbau','Interior'],ground:['Außenanlage & Rohbau','Site & structure'],material:['Material & Kosten','Materials & cost']};
+const meta={
+ concrete:['ground','Betonvolumen und Zuschlag','Concrete volume and reserve','Länge × Breite × Dicke','Length × width × thickness'],
+ screed:['interior','Estrichmenge und Säcke','Screed quantity and bags','Fläche × Dicke (cm) × Verbrauch, plus Reserve','Area × thickness (cm) × consumption, plus reserve'],
+ masonry:['ground','Steine mit Öffnungsabzug','Blocks excluding openings','Nettofläche × Steine/m², auf ganze Steine gerundet','Net area × blocks/m², rounded up'],
+ paving:['ground','Pflastersteine und Schichtvolumen','Pavers and layer volume','Fläche × Steine/m²; Fläche × Schichtdicke','Area × stones/m²; area × layer depth'],
+ paint:['interior','Anstriche und Gebinde','Coats and containers','Nettofläche × Anstriche ÷ Ergiebigkeit','Net area × coats ÷ coverage'],
+ timber:['material','Handelslängen für gleiche Zuschnitte','Stock lengths for equal cuts','Stücke je Handelslänge = abgerundete Handelslänge ÷ Stücklänge','Pieces per stock = floor(stock length ÷ piece length)'],
+ excavation:['ground','Festmaß und gelöstes Volumen','In-situ and loose volume','Länge × Breite × Tiefe × Auflockerungsfaktor','Length × width × depth × bulking factor'],
+ materialCosts:['material','Einzelpreis und Menge','Unit price and quantity','Menge × Einzelpreis, je Position auf Cent gerundet','Quantity × unit price, rounded to cents per line'],
+ plaster:['interior','Schichtdicke und Sackbedarf','Layer thickness and bags','Nettofläche × Schichtdicke (mm) × Verbrauch','Net area × thickness (mm) × consumption'],
+ insulationBoards:['roof','Dämmplatten und Pakete','Insulation boards and packs','Nettofläche inkl. Reserve ÷ Deckfläche je Platte','Net area incl. reserve ÷ coverage per board'],
+ thermalResistance:['roof','Vereinfachter Wärmeverlust','Simplified heat transfer','U = 1 ÷ (Rsi + d/λ + Rübrige + Rse)','U = 1 ÷ (Rsi + d/λ + Rother + Rse)'],
+ bulkAggregate:['ground','Verdichtetes und loses Schüttgut','Compacted and loose aggregate','Fläche × Dicke × Auflockerungsfaktor × Schüttdichte','Area × depth × bulking factor × bulk density'],
+ membraneRolls:['roof','Rollenzahl mit Überdeckung','Roll count with laps','Deckfläche je Rolle = (Länge − Kopfüberdeckung) × (Breite − Seitenüberdeckung)','Effective roll area = (length − end lap) × (width − side lap)'],
+ floorCovering:['interior','Pakete und Verschnitt','Packs and waste','Nettofläche inkl. Reserve ÷ Deckfläche pro Paket','Net area incl. reserve ÷ pack coverage'],
+ jointSealant:['interior','Kartuschen für rechteckige Fugen','Cartridges for rectangular joints','Fugenlänge (m) × Breite (mm) × Tiefe (mm) = ml','Joint length (m) × width (mm) × depth (mm) = ml'],
+ wallpaper:['interior','Bahnen, Rapport und Rollen','Strips, repeat and rolls','Bahnen = Wandlänge ÷ Rollenbreite; Zuschnittlänge auf Rapport aufrunden','Drops = wall length ÷ roll width; cut length rounded to repeat'],
+ decking:['ground','Dielen mit Fugenabstand','Boards including internal gaps','Dielen = (Breite + Fuge) ÷ (Dielenbreite + Fuge), aufrunden','Boards = (width + gap) ÷ (board width + gap), round up'],
+ fence:['ground','Gerader Zaun mit Endtor','Straight fence with end gate','Felder = (Gesamtlänge − Torbreite) ÷ max. Feldbreite, aufrunden','Panels = (length − gate width) ÷ max panel width, round up']
+};
+const originals=[
+ ['gefaelleplan-rechner','roof','Flachdach-Gefälleplan','Flat-roof slope','Höhen, Abläufe, 3D und DXF','Heights, drains, 3D and DXF'],
+ ['steildach-rechner','roof','Steildach','Pitched roof','Ziegel, Lattung, First und Zubehör','Tiles, battens, ridge and accessories'],
+ ['fenster-rechner','roof','Fenster & Türen','Windows & doors','Aufmaß, Rahmen und Montage','Measurements, frames and installation'],
+ ['wdvs-rechner','roof','WDVS & Fassade','External insulation','Dämmung, Putz und Zubehör','Insulation, render and accessories'],
+ ['trockenbau-rechner','interior','Trockenbau','Drywall','Platten, Profile und Wandaufbau','Boards, profiles and walls'],
+ ['fliesen-rechner','interior','Fliesenbedarf','Tile quantities','Verschnitt, Kleber und Fugen','Waste, adhesive and joints'],
+ ['fliesen-schnittplan','interior','Fliesen-Schnittplan','Tile cut plan','Verlegung und Zuschnitt','Layout and cutting']
+];
 let lng=0;
+function renderDirectory(){
+ const group=$('group').value,term=$('search').value.trim().toLocaleLowerCase(),list=$('directory');list.replaceChildren();
+ const entries=[...originals.map(([route,g,de,en,descDe,descEn])=>({route,g,name:tr(de,en),desc:tr(descDe,descEn),keywords:[de,en,descDe,descEn].join(' ')})),...Object.entries(configs).map(([key,c])=>({key,g:meta[key][0],name:c[lng],desc:meta[key][lng+1],keywords:[c[0],c[1],meta[key][1],meta[key][2]].join(' ')}))];
+ const matches=entries.filter(e=>(!group||e.g===group)&&(!term||e.keywords.toLocaleLowerCase().includes(term)));
+ for(const e of matches){
+  const el=document.createElement(e.route?'a':'button');
+  el.className='directory-card';if(e.route){el.href='./original.html?rechner='+encodeURIComponent('/'+e.route)}else{el.type='button';el.addEventListener('click',()=>{$('chooser').value=e.key;renderFields();$('workspace').scrollIntoView({block:'start'});$('chooser').focus({preventScroll:true})})}
+  const strong=document.createElement('strong'),desc=document.createElement('span');
+  strong.textContent=e.name;desc.textContent=e.desc;el.append(strong,desc);list.append(el);
+ }
+ $('matches').textContent=matches.length+' '+tr('Rechner','calculators');
+}
+function setupDirectory(){
+ const selected=$('group').value;$('group').replaceChildren();
+ for(const [key,names] of [['',[tr('Alle Gewerke','All trades'),tr('Alle Gewerke','All trades')]],...Object.entries(groups)]){
+  const option=document.createElement('option');option.value=key;option.textContent=names[lng];$('group').append(option);
+ }
+ $('group').value=selected;
+ $('directoryTitle').textContent=tr('Rechnerübersicht','Calculator directory');
+ $('searchLabel').textContent=tr('Rechner suchen','Find a calculator');
+ $('search').placeholder=tr('z. B. Dach, Fliesen, Beton','e.g. roof, tiles, concrete');
+ $('groupLabel').textContent=tr('Gewerk','Trade');
+ renderDirectory();
+}
 const projectSchema='hanitools-open-estimate';
 const storagePrefix='hanitools-open-estimate:';
 const tr=(de,en)=>lng?en:de;
@@ -28,7 +87,7 @@ const buttonIds=['save','load','clear','exportJson','importJson','exportCsv','pr
 const buttonLabels=[['Lokal speichern','Save locally'],['Entwurf laden','Load draft'],['Entwurf entfernen','Remove draft'],['Projektdatei sichern','Export project'],['Projektdatei laden','Import project'],['CSV herunterladen','Download CSV'],['Drucken / PDF','Print / PDF']];
 const getData=()=>Object.fromEntries([...new FormData($('form'))].map(([k,v])=>[k,v===''?NaN:Number(v)]));
 function compute(key,data) {
- const config=configs[key];if(!Object.hasOwn(configs,key))throw new Error('Unknown calculator');
+ if(!Object.hasOwn(configs,key))throw new Error('Unknown calculator');const config=configs[key];
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Invalid inputs');
  const fields=config[2].map(x=>x[0]);
  if(Object.keys(data).length!==fields.length||fields.some(k=>!Object.hasOwn(data,k)||typeof data[k]!=='number'||!Number.isFinite(data[k])))throw new Error('Invalid inputs');
@@ -48,9 +107,15 @@ function renderFields(values){
   excavation:tr('Keine Böschung, Verbau- oder Sicherheitsplanung.','No slope, shoring or excavation safety design.'),
   thermalResistance:tr('Vereinfachter eindimensionaler Überschlag für homogene Schichten. Kein GEG-, Feuchte- oder Wärmebrückennachweis. Übergangswiderstände passend zum Bauteil eingeben.','Simplified one-dimensional estimate for homogeneous layers. No compliance, moisture or thermal-bridge verification. Supply project-specific surface resistances.'),
   membraneRolls:tr('Rechnerische Deckfläche mit Überdeckungen. Zuschnitt, Aufkantungen, Überlappungen und Systemvorgaben am Objekt prüfen.','Estimated effective coverage. Check actual cuts, upstands, overlaps and system requirements.'),
-  bulkAggregate:tr('Auflockerung und Schüttdichte anhand der Lieferantenangabe bestimmen. Feuchte und Verdichtung ändern das Ergebnis.','Confirm bulking factor and loose density with the supplier. Moisture and compaction affect the result.')
+  bulkAggregate:tr('Auflockerung und Schüttdichte anhand der Lieferantenangabe bestimmen. Feuchte und Verdichtung ändern das Ergebnis.','Confirm bulking factor and loose density with the supplier. Moisture and compaction affect the result.'),
+  jointSealant:tr('Rechteckiger Fugenquerschnitt. Hinterfüllung, Fugengeometrie und Produktvorgaben separat prüfen.','Rectangular cross-section. Check backing material, actual joint geometry and product specifications.'),
+  wallpaper:tr('Gleichmäßige Wandhöhe, gerader Rapport. Versetzte Muster und Öffnungen separat planen.','Uniform wall height and straight repeat. Plan offset patterns and openings separately.'),
+  decking:tr('Ein Rechteck, durchgehende Dielen ohne Stoß. Unterkonstruktion, Dehnung und Befestigung sind separat zu planen.','Single rectangle with continuous boards. Substructure, expansion and fixing require separate planning.'),
+  fence:tr('Gerader Zaun, optional ein Tor am Ende. Ecken, Hang, Pfostenfundamente und Windlast separat prüfen.','Straight fence, optional end gate. Check corners, slopes, foundations and wind loads separately.')
  };
  $('notice').textContent=tr('Mengenschätzung. Projektvorgaben und fachliche Anforderungen prüfen. ','Quantity estimate. Check project-specific factors and professional requirements. ')+(cautions[key]||'');
+ $('formula').textContent=meta[key][lng+3];
+ $('formulaTitle').textContent=tr('Rechenweg','Calculation');
  $('message').textContent='';
  calculate();
 }
@@ -60,12 +125,13 @@ function render(values){
  for(const [key,v] of Object.entries(configs)){const option=document.createElement('option');option.value=key;option.textContent=v[lng];$('chooser').append(option)}
  if(old)$('chooser').value=old;
  $('chooserLabel').firstChild.textContent=tr('Rechner auswählen','Select calculator');
- $('tagline').textContent=tr('21 kostenlose Rechner für Bau und Handwerk – ohne Anmeldung','21 free construction calculators – no sign-up');
+ $('tagline').textContent=tr('25 kostenlose Rechner für Bau und Handwerk – ohne Anmeldung','25 free construction calculators – no sign-up');
  $('calc').textContent=tr('Berechnen','Calculate');$('original').textContent=tr('Die sieben Originalrechner öffnen','Open the seven original calculators');
- $('status').textContent=tr('Diese Seite enthält 14 ergänzende Rechner. Alle Berechnungen und Dateien bleiben auf deinem Gerät.','This page contains 14 supplemental calculators. All calculations and files stay on your device.');
+ $('status').textContent=tr('Diese Seite enthält 18 ergänzende Rechner. Alle Berechnungen und Dateien bleiben auf deinem Gerät.','This page contains 18 supplemental calculators. All calculations and files stay on your device.');
  $('projectTitle').textContent=tr('Projekt & Ergebnisse','Project & results');
  $('privacy').textContent=tr('Keine Registrierung. Entwürfe bleiben in diesem Browser. Projektdateien kannst du auf anderen Geräten laden.','No sign-up. Drafts stay in this browser. Import project files on other devices.');
  buttonIds.forEach((id,i)=>$(id).textContent=buttonLabels[i][lng]);
+ setupDirectory();
  renderFields(values);
 }
 function calculate(){
@@ -80,6 +146,7 @@ function inform(message){$('message').textContent=message}
 function safely(action){try{action()}catch(e){inform(tr('Nicht möglich: ','Unable to complete: ')+e.message)}}
 function download(content,mime,name){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function restore(raw){const p=parseProject(raw);$('chooser').value=p.calculator;renderFields(p.inputs);inform(tr('Projekt geladen.','Project loaded.'))}
+$('search').addEventListener('input',renderDirectory);$('group').addEventListener('change',renderDirectory);
 $('form').addEventListener('submit',e=>{e.preventDefault();calculate()});
 $('form').addEventListener('input',()=>calculate());
 $('chooser').addEventListener('change',()=>renderFields());

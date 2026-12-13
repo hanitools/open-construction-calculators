@@ -118,3 +118,41 @@ export function floorCovering({area,openingArea=0,packM2,reservePercent=0}) {
   const netM2=net(area,openingArea),orderM2=reserve(netM2,reservePercent),packages=packs(orderM2,packM2);
   return {netM2,orderM2,packages,purchasedM2:packages*packM2};
 }
+
+/** Sealant volume for straight rectangular joints, excluding backing material. */
+export function jointSealant({lengthM,widthMm,depthMm,cartridgeMl,reservePercent=0}) {
+  const netMl=pos(lengthM,'lengthM')*pos(widthMm,'widthMm')*pos(depthMm,'depthMm');
+  const orderMl=reserve(netMl,reservePercent);
+  const cartridges=packs(orderMl,cartridgeMl);
+  return {netMl,orderMl,cartridges,purchasedMl:cartridges*cartridgeMl};
+}
+/** Wallpaper rolls for a continuous wall run. Doors/windows are not deducted. */
+export function wallpaper({wallLengthM,wallHeightM,rollLengthM,rollWidthM,trimMm=0,repeatMm=0,reservePercent=0}) {
+  const wallLength=pos(wallLengthM,'wallLengthM'),height=pos(wallHeightM,'wallHeightM');
+  const rollLength=pos(rollLengthM,'rollLengthM'),rollWidth=pos(rollWidthM,'rollWidthM');
+  const trim=nonneg(trimMm,'trimMm')/1000,repeat=nonneg(repeatMm,'repeatMm')/1000;
+  const cutLength=repeat ? packs(height+trim,repeat)*repeat : height+trim;
+  if(cutLength>rollLength) throw new RangeError('Cut length exceeds roll length');
+  const strips=packs(wallLength,rollWidth),orderStrips=packs(reserve(strips,reservePercent),1);
+  const raw=rollLength/cutLength,nearest=Math.round(raw);
+  const stripsPerRoll=Math.abs(raw-nearest)<=Number.EPSILON*Math.max(1,raw)*4?nearest:Math.floor(raw);
+  if(!Number.isSafeInteger(stripsPerRoll)||stripsPerRoll<1) throw new RangeError('Invalid strips per roll');
+  return {netM2:wallLength*height,cutLength,strips,orderStrips,stripsPerRoll,rolls:packs(orderStrips,stripsPerRoll)};
+}
+/** Decking boards covering a single rectangle without end joints or structural design. */
+export function decking({deckLengthM,deckWidthM,boardLengthM,boardWidthMm,gapMm,reservePercent=0}) {
+  const length=pos(deckLengthM,'deckLengthM'),width=pos(deckWidthM,'deckWidthM');
+  const stock=pos(boardLengthM,'boardLengthM'),face=pos(boardWidthMm,'boardWidthMm')/1000,gap=nonneg(gapMm,'gapMm')/1000;
+  if(stock<length) throw new RangeError('Board is shorter than deck run; select longer stock');
+  // n boards have n-1 internal gaps.
+  const boards=packs(width+gap,face+gap),orderBoards=packs(reserve(boards,reservePercent),1);
+  return {netM2:length*width,boards,orderBoards,purchasedM:orderBoards*stock};
+}
+/** Straight fence run with panels evenly distributed between end posts. */
+export function fence({lengthM,maxPanelWidthM,gateWidthM=0,reservePercent=0}) {
+  const length=pos(lengthM,'lengthM'),panelWidth=pos(maxPanelWidthM,'maxPanelWidthM'),gate=nonneg(gateWidthM,'gateWidthM');
+  if(gate>=length) throw new RangeError('Gate width must be smaller than fence length');
+  const netM=length-gate,panels=packs(netM,panelWidth),orderPanels=packs(reserve(panels,reservePercent),1);
+  // One gate at the end of a straight run; one extra post closes the gate.
+  return {netM,panels,orderPanels,posts:panels+1+(gate>0?1:0),panelWidthM:netM/panels};
+}

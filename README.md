@@ -2,14 +2,14 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 21 free calculators. The fourteen supplemental estimators and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 25 free calculators. The eighteen supplemental estimators and the seven original HaniTools calculator applications are available independently of the commercial software.
 
-- [Open the fourteen supplemental calculators](https://hanitools.github.io/open-construction-calculators/)
+- [Open the eighteen supplemental calculators](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
 - [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
 - [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
 
-The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The fourteen supplemental estimators are in the root JavaScript library. No commercial HaniTools modules, accounts, database or backend are included.
+The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The eighteen supplemental estimators are in the root JavaScript library. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -29,10 +29,14 @@ The original calculators use React/Vite. Their editable source is distributed as
 | Bulk aggregate | bulkAggregate |
 | Membrane roll quantity | membraneRolls |
 | Floor covering | floorCovering |
+| Joint sealant | jointSealant |
+| Wallpaper | wallpaper |
+| Decking boards | decking |
+| Straight fence panels | fence |
 
 ## Free and account-free
 
-All 21 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 25 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 25 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Start / development
 
@@ -58,6 +62,8 @@ All material-specific coverage, yield or consumption factors must come from veri
 The calculations are quantity estimates only. No structural, fire protection, thermal, drainage, excavation safety or building compliance certification. Timber planning assumes equal lengths, no saw kerf, and no defects; confirm actual cut allowance and stock sizes. Excavation is a rectangular volume estimate without slopes, access, shoring or soil safety design. The cost function is a simple estimate, not an accounting or tax engine.
 
 The U-value tool is a simplified one-dimensional estimate with user-provided layer and surface resistances; it is not an energy, thermal bridge or moisture verification. Membrane quantities use an area coverage approximation and no detailed seam or layout plan. Loose aggregate conversion depends on actual material and compaction. These assumptions are shown in the calculator.
+
+The sealant estimate assumes a rectangular joint section. Wallpaper assumes a straight repeat and does not subtract openings. Decking assumes boards span a rectangular deck in one direction without end joints. The fence estimator assumes a straight run with an optional gate at its end; it does not determine structural resistance or foundations.
 
 ## Existing HaniTools calculators
 
