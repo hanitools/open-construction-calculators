@@ -24,3 +24,7 @@ The live project at https://www.hanitools.de/bedarfsrechner provides seven free 
 8. Maintain legitimate releases, issues, contributions and usage evidence. Submit the application only with accurate repository and maintainer details.
 
 The original source tests passed locally. No funding has been awarded or claimed.
+
+## Expansion
+
+Six supplemental estimators have been added (plaster, insulation boards, simplified U-value, bulk aggregate, membrane rolls and floor covering). All 14 supplemental calculators now offer account-free local drafts, JSON projects, CSV and browser printing. The original seven retain their existing independent local features.

@@ -2,10 +2,16 @@
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HaniTools Open Construction</title>
 <style>
+.controls{display:flex;flex-wrap:wrap;gap:.6rem}.controls button{margin-top:0}.controls button.secondary{background:#fff;border:1px solid #a5b8c4;color:#173849}.section-title{font-size:1.1rem;margin:0 0 .8rem}#message{min-height:1.5em;color:#17695e}#privacy{color:#4f6574}.project-file{display:none}@media print{header{background:white!important;color:#172e3c!important;padding:0}.no-print,#calc,.controls, #message{display:none!important}main{padding:0;max-width:none}section{break-inside:avoid;box-shadow:none}output{background:white;border:1px solid #a5b8c4}}
+
 :root{font-family:system-ui,sans-serif;color:#182936;background:#f2f5f7;line-height:1.5}body{margin:0}header{background:#173849;color:white;padding:2rem max(1rem,calc((100% - 920px)/2))}h1{margin:0;font-size:clamp(1.7rem,5vw,2.6rem)}main{max-width:920px;padding:1rem;margin:auto}section{background:white;border:1px solid #d7e0e5;border-radius:12px;padding:1.2rem;margin-bottom:1rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}label{display:flex;flex-direction:column;font-weight:600;font-size:.9rem}input,select,button{font:inherit;padding:.6rem;border:1px solid #a5b8c4;border-radius:6px}button{background:#17695e;color:white;border:0;cursor:pointer;margin-top:1rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ecac43}output{display:block;white-space:pre-wrap;padding:1rem;background:#eaf2f1;border-radius:8px;margin-top:1rem}small{color:#4f6574}a{color:#136b60}
 </style></head>
 <body><header><h1>HaniTools Open Construction</h1><p id="tagline">Freie Materialrechner für Bau und Handwerk</p></header>
-<main><section><label>Language / Sprache<select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></label></section>
+<main><section class="no-print"><label>Language / Sprache<select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></label></section>
 <section><label id="chooserLabel">Rechner auswählen<select id="chooser"></select></label><form id="form"><div id="fields" class="fields"></div><button id="calc" type="submit">Berechnen</button></form><output id="result" aria-live="polite"></output><p><small id="notice"></small></p></section>
-<section><a href="./original.html" id="original">Die sieben bestehenden HaniTools-Rechner</a><p><small id="status"></small></p></section></main>
+<section class="no-print"><h2 class="section-title" id="projectTitle">Projekt &amp; Ergebnisse</h2><p id="privacy">Keine Registrierung. Entwürfe bleiben in diesem Browser.</p><div class="controls">
+<button type="button" id="save">Lokal speichern</button><button type="button" id="load" class="secondary">Entwurf laden</button><button type="button" id="clear" class="secondary">Entwurf entfernen</button>
+<button type="button" id="exportJson" class="secondary">Projektdatei sichern</button><button type="button" id="importJson" class="secondary">Projektdatei laden</button><input type="file" id="projectFile" accept=".json,application/json" class="project-file" aria-label="Projektdatei">
+<button type="button" id="exportCsv" class="secondary">CSV herunterladen</button><button type="button" id="print">Drucken / PDF</button></div><div id="message" role="status"></div></section>
+<section class="no-print"><a href="./original.html" id="original">Die sieben bestehenden HaniTools-Rechner</a><p><small id="status"></small></p></section></main>
 <script type="module" src="./demo.js"></script></body></html>

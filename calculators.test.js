@@ -14,3 +14,15 @@ test('timber: reject pieces longer than stock',()=>assert.throws(()=>timber({pie
 test('excavation: loose volume is distinct',()=>{const r=excavation({length:4,width:5,depth:1.5,bulkingPercent:20});near(r.inSituM3,30);near(r.looseM3,36)});
 test('costs: round each line to cents',()=>{const r=materialCosts({items:[{name:'A',quantity:3,unitPrice:1.23},{name:'B',quantity:2,unitPrice:2.99}]});assert.equal(r.totalCents,967)});
 test('invalid and nonfinite input',()=>{for(const x of [0,-1,NaN,Infinity,'2'])assert.throws(()=>concrete({length:x,width:2,thickness:1}),RangeError)});
+
+import {plaster,insulationBoards,thermalResistance,bulkAggregate,membraneRolls,floorCovering} from './index.js';
+test('plaster: net area, layer thickness and bag rounding',()=>{const r=plaster({area:40,openingArea:10,thicknessMm:10,kgPerM2PerMm:1.2,bagKg:25,reservePercent:5});near(r.netKg,360);assert.equal(r.bags,16)});
+test('insulation: boards and whole packs',()=>{const r=insulationBoards({area:10,boardLengthM:1,boardWidthM:.5,boardsPerPack:6,thicknessMm:100,reservePercent:5});assert.equal(r.boards,21);assert.equal(r.packages,4);near(r.netM3,1)});
+test('insulation: invalid pack count',()=>assert.throws(()=>insulationBoards({area:10,boardLengthM:1,boardWidthM:.5,boardsPerPack:2.5,thicknessMm:100}),RangeError));
+test('thermal estimate: homogeneous layer and surface resistances',()=>{const r=thermalResistance({thicknessMm:100,lambdaWmK:.04,otherResistance:0,rsi:.13,rse:.04});near(r.totalResistance,2.67);near(r.uValue,1/2.67)});
+test('thermal estimate: rejects zero conductivity',()=>assert.throws(()=>thermalResistance({thicknessMm:100,lambdaWmK:0,rsi:.13,rse:.04}),RangeError));
+test('aggregate: loose volume and mass',()=>{const r=bulkAggregate({area:20,thicknessMm:100,looseFactor:1.2,bulkDensityKgM3:1500,reservePercent:10});near(r.compactedLayerM3,2);near(r.looseM3,2.64);near(r.orderTonnes,3.96)});
+test('aggregate: rejects invalid loose factor',()=>assert.throws(()=>bulkAggregate({area:20,thicknessMm:100,looseFactor:.5,bulkDensityKgM3:1500}),RangeError));
+test('membrane: effective coverage and roll count',()=>{const r=membraneRolls({area:30,rollLengthM:10,rollWidthM:1,endLapM:.1,sideLapM:.1});near(r.effectiveRollM2,8.91);assert.equal(r.rolls,4)});
+test('membrane: excessive overlap rejected',()=>assert.throws(()=>membraneRolls({area:30,rollLengthM:10,rollWidthM:1,sideLapM:1}),RangeError));
+test('flooring: packs and overage',()=>{const r=floorCovering({area:25,openingArea:2,packM2:2,reservePercent:10});near(r.orderM2,25.3);assert.equal(r.packages,13)});

@@ -2,14 +2,14 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 15 free calculators. The eight supplemental estimators and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 21 free calculators. The fourteen supplemental estimators and the seven original HaniTools calculator applications are available independently of the commercial software.
 
-- [Open the eight supplemental calculators](https://hanitools.github.io/open-construction-calculators/)
+- [Open the fourteen supplemental calculators](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
 - [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
 - [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
 
-The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The new eight estimators are in the root JavaScript library. No commercial HaniTools modules, accounts, database or backend are included.
+The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The fourteen supplemental estimators are in the root JavaScript library. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -23,10 +23,20 @@ The original calculators use React/Vite. Their editable source is distributed as
 | Equal-length timber stock planning | timber |
 | Excavation volume | excavation |
 | Material cost totals | materialCosts |
+| Plaster | plaster |
+| Insulation boards | insulationBoards |
+| Simplified U-value | thermalResistance |
+| Bulk aggregate | bulkAggregate |
+| Membrane roll quantity | membraneRolls |
+| Floor covering | floorCovering |
+
+## Free and account-free
+
+All 21 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Start / development
 
-Node.js 20 or newer. No npm dependencies.
+Node.js 20 or newer. No npm dependencies for the supplemental calculators. The original calculators use the separate React/Vite source archive.
 
 ```sh
 npm test
@@ -46,6 +56,8 @@ All material-specific coverage, yield or consumption factors must come from veri
 ## Limitations
 
 The calculations are quantity estimates only. No structural, fire protection, thermal, drainage, excavation safety or building compliance certification. Timber planning assumes equal lengths, no saw kerf, and no defects; confirm actual cut allowance and stock sizes. Excavation is a rectangular volume estimate without slopes, access, shoring or soil safety design. The cost function is a simple estimate, not an accounting or tax engine.
+
+The U-value tool is a simplified one-dimensional estimate with user-provided layer and surface resistances; it is not an energy, thermal bridge or moisture verification. Membrane quantities use an area coverage approximation and no detailed seam or layout plan. Loose aggregate conversion depends on actual material and compaction. These assumptions are shown in the calculator.
 
 ## Existing HaniTools calculators
 

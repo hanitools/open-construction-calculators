@@ -76,3 +76,45 @@ export function materialCosts({items}) {
   if(!Number.isSafeInteger(totalCents)) throw new RangeError('Total exceeds safe range');
   return {lines,totalCents,total:totalCents/100};
 }
+
+// Additional preliminary estimates; all factors are project inputs.
+export function plaster({area,openingArea=0,thicknessMm,kgPerM2PerMm,bagKg,reservePercent=0}) {
+  const netM2=net(area,openingArea);
+  const netKg=netM2*pos(thicknessMm,'thicknessMm')*pos(kgPerM2PerMm,'kgPerM2PerMm');
+  const orderKg=reserve(netKg,reservePercent),bags=packs(orderKg,bagKg);
+  return {netM2,netKg,orderKg,bags,purchasedKg:bags*bagKg};
+}
+export function insulationBoards({area,openingArea=0,boardLengthM,boardWidthM,boardsPerPack,thicknessMm,reservePercent=0}) {
+  const netM2=net(area,openingArea),boardM2=pos(boardLengthM,'boardLengthM')*pos(boardWidthM,'boardWidthM');
+  pos(boardsPerPack,'boardsPerPack');
+  if(!Number.isSafeInteger(boardsPerPack)) throw new RangeError('boardsPerPack must be a positive integer');
+  const orderM2=reserve(netM2,reservePercent),boards=packs(orderM2,boardM2),packages=packs(boards,boardsPerPack);
+  return {netM2,orderM2,boards,packages,purchasedM2:packages*boardsPerPack*boardM2,netM3:netM2*pos(thicknessMm,'thicknessMm')/1000};
+}
+export function thermalResistance({thicknessMm,lambdaWmK,otherResistance=0,rsi,rse}) {
+  const insulationResistance=pos(thicknessMm,'thicknessMm')/1000/pos(lambdaWmK,'lambdaWmK');
+  const totalResistance=insulationResistance+nonneg(otherResistance,'otherResistance')+nonneg(rsi,'rsi')+nonneg(rse,'rse');
+  if(!Number.isFinite(totalResistance)||totalResistance<=0) throw new RangeError('Invalid thermal resistance');
+  return {insulationResistance,totalResistance,uValue:1/totalResistance};
+}
+export function bulkAggregate({area,thicknessMm,looseFactor,bulkDensityKgM3,reservePercent=0}) {
+  const compactedLayerM3=pos(area,'area')*pos(thicknessMm,'thicknessMm')/1000;
+  if (pos(looseFactor,'looseFactor')<1) throw new RangeError('Loose volume factor must be at least 1');
+  const looseM3=reserve(compactedLayerM3*looseFactor,reservePercent);
+  const orderKg=looseM3*pos(bulkDensityKgM3,'bulkDensityKgM3');
+  if(!Number.isFinite(orderKg)) throw new RangeError('Mass overflow');
+  return {compactedLayerM3,looseM3,orderKg,orderTonnes:orderKg/1000};
+}
+export function membraneRolls({area,rollLengthM,rollWidthM,endLapM=0,sideLapM=0,reservePercent=0}) {
+  const netM2=pos(area,'area');
+  const length=pos(rollLengthM,'rollLengthM'), width=pos(rollWidthM,'rollWidthM');
+  nonneg(endLapM,'endLapM');nonneg(sideLapM,'sideLapM');
+  if(endLapM>=length||sideLapM>=width) throw new RangeError('Overlap must be smaller than roll dimensions');
+  const effectiveRollM2=(length-endLapM)*(width-sideLapM);
+  const orderM2=reserve(netM2,reservePercent),rolls=packs(orderM2,effectiveRollM2);
+  return {netM2,orderM2,effectiveRollM2,rolls,purchasedM2:rolls*length*width};
+}
+export function floorCovering({area,openingArea=0,packM2,reservePercent=0}) {
+  const netM2=net(area,openingArea),orderM2=reserve(netM2,reservePercent),packages=packs(orderM2,packM2);
+  return {netM2,orderM2,packages,purchasedM2:packages*packM2};
+}
