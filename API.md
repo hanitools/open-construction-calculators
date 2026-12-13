@@ -49,3 +49,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `studio-roof.js` exports `normalizeStudioRoof`, `calculateStudioRoof`, `roofDrawing`, `roofCutProposal` and `readStudioRoof`. Uniform rectangular roof geometry, theoretical member axes and continuous row lengths, in millimetres and SI areas/volumes; no structural assessment or finished cutting dimensions.
 
 `studio-carport.js` exports `normalizeCarport`, `calculateCarport`, `carportRoof`, `carportDrawing`, `carportCutProposal` and `readCarport`. Geometry in millimetres with shared roof calculations, no structural or foundation design. Cut handoff is separated by member group and proposes rounded axis lengths only.
+
+`studio-wall.js` exports `normalizeWall`, `calculateWall`, `wallPaths`, `frameWallProposal`, `wallThermalProposal`, `wallDrawing` and `readWall`. Independent area-weighted 1D heat paths, one framed layer, arithmetic net quantities; not ISO 6946 or moisture/fire/sound/compliance verification.

@@ -59,6 +59,7 @@ export function toSupplierComparison(list){
 }
 
 const sources={
+ 'studio-wall':['Wandaufbau','Wall assembly'],
  'studio-carport':['Carportplaner','Carport planner'],
  'studio-roof':['Dachplaner','Roof planner'],
  'timber-frame':['Holzrahmenbau','Timber framing'],

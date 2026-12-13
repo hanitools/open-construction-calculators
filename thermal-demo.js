@@ -1,9 +1,10 @@
+import {WALL_THERMAL_TRANSFER_KEY} from './studio-wall.js';
 import {compareAssemblies,assemblyProject,readAssemblyProject,MAX_LAYERS} from './thermal-layers.js';
 import {csvCell} from './supplier-costs.js';
 const $=id=>document.getElementById(id);
 try{if(localStorage.getItem('hanitools-open-language')==='en')$('lang').value='en'}catch{}
 $('lang').addEventListener('change',()=>{try{localStorage.setItem('hanitools-open-language',$('lang').value)}catch{}});
-let lang=$('lang').value==='en'?'en':'de',draft=example();
+let lang=$('lang').value==='en'?'en':'de',draft=example(),wallTransferred=false;try{const raw=sessionStorage.getItem(WALL_THERMAL_TRANSFER_KEY);if(raw){draft=readAssemblyProject(raw);wallTransferred=true}}catch{}
 const tr=(de,en)=>lang==='de'?de:en,storageKey='hanitools-thermal-layers:local';
 const palette=['#98b4bc','#d6a773','#a2bea5','#d4c6a1','#93a7bb','#799b9d'];
 function example(){const variant=(name,mm)=>({name,rsi:'0,13',rse:'0,04',layers:[{name:'Innenputz',thicknessMm:'15',lambda:'0,7'},{name:'Mauerwerk',thicknessMm:'240',lambda:'0,8'},{name:'Dämmung',thicknessMm:mm,lambda:'0,035'},{name:'Außenputz',thicknessMm:'10',lambda:'0,7'}]});return {a:variant('Variante A','100'),b:variant('Variante B','160')}}
@@ -63,6 +64,6 @@ $('exportJson').addEventListener('click',()=>safe(()=>dl(JSON.stringify(assembly
 $('importJson').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',async()=>{try{const f=$('file').files?.[0];if(!f)return;if(f.size>100000)throw new Error('File exceeds 100 kB');draft=readAssemblyProject(await f.text());render();message(tr('Projekt geladen.','Project loaded.'))}catch(e){message(tr('Ungültige Datei: ','Invalid file: ')+e.message,true)}finally{$('file').value=''}});
 $('exportCsv').addEventListener('click',()=>safe(()=>{const r=compareAssemblies(draft);const rows=[[tr('Variante','Variant'),tr('Schicht','Layer'),tr('Dicke mm','Thickness mm'),'λ W/mK','R m²K/W','U W/m²K']];const n=v=>String(v).replace('.',lang==='de'?',':'.');for(const a of [r.a,r.b]){for(const l of a.layers)rows.push([a.name,l.name,n(l.thicknessMm),n(l.lambda),n(l.resistance),'']);rows.push([a.name,tr('Gesamt','Total'),n(a.thicknessMm),'',n(a.totalResistance),n(a.uValue)])}dl('\ufeff'+rows.map(row=>row.map(csvCell).join(lang==='de'?';':',')).join('\r\n'),'text/csv;charset=utf-8','uwert-schichten.csv')}));
-$('print').addEventListener('click',()=>safe(()=>{compareAssemblies(draft);window.print()}));render();
+$('print').addEventListener('click',()=>safe(()=>{compareAssemblies(draft);window.print()}));render();if(wallTransferred){try{sessionStorage.removeItem(WALL_THERMAL_TRANSFER_KEY)}catch{}message(tr('Wärmewege übernommen. Die beiden Einzelwerte sind nicht der gewichtete Wand-U-Wert.','Heat paths transferred. The individual values are not the weighted wall U-value.'))}
 
 document.documentElement.dataset.appReady='true';window.dispatchEvent(new Event('hani-app-ready'));

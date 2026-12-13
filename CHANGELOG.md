@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Hani Plan Studio wall assembly estimator with editable layers, timber share, material areas/volumes, simplified independent heat paths, timber-frame geometry handoff and individual-path thermal comparison.
+
 - Extend independent startup recovery to all supplemental estimator entry pages and keep timber-cut session handoffs until the first successful rendering.
 
 - Add Hani Plan Studio carport geometry using the shared roof model, pairs of posts, longitudinal beams, section-specific quantity lists, spatial/plan/section views, and local material/roof/cut exports.
