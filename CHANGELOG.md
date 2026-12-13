@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Hani Plan Studio cabinet planner with divided rectangular carcass, shelves, optional applied back/doors, grouped geometric panel and edge quantities, front/spatial views and panel exchange export.
+
 - Add Hani Plan Studio wall assembly estimator with editable layers, timber share, material areas/volumes, simplified independent heat paths, timber-frame geometry handoff and individual-path thermal comparison.
 
 - Extend independent startup recovery to all supplemental estimator entry pages and keep timber-cut session handoffs until the first successful rendering.

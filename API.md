@@ -51,3 +51,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `studio-carport.js` exports `normalizeCarport`, `calculateCarport`, `carportRoof`, `carportDrawing`, `carportCutProposal` and `readCarport`. Geometry in millimetres with shared roof calculations, no structural or foundation design. Cut handoff is separated by member group and proposes rounded axis lengths only.
 
 `studio-wall.js` exports `normalizeWall`, `calculateWall`, `wallPaths`, `frameWallProposal`, `wallThermalProposal`, `wallDrawing` and `readWall`. Independent area-weighted 1D heat paths, one framed layer, arithmetic net quantities; not ISO 6946 or moisture/fire/sound/compliance verification.
+
+`studio-cabinet.js` exports `normalizeCabinet`, `calculateCabinet`, `cabinetPartLabel`, `cabinetPanelList`, `cabinetDrawing` and `readCabinet`. Exact integer mm panel dimensions with at most 1 mm remainder distribution; schematic boxes and net quantities, not joinery, hardware or structural verification. Panel exchange schema `hanitools-sheet-parts` v1 groups material and thickness.
