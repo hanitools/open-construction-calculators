@@ -59,13 +59,15 @@ test('acceptance: U value 100mm 0.035 conductivity plus 0.40 resistance',()=>nea
 test('material costs round decimal half cents per line even for large or exponential inputs', () => {
   const items = [
     { name: 'Large half cent', quantity: 1, unitPrice: 100.005 },
+    { name: 'Half cent lost by binary multiplication', quantity: 1, unitPrice: 10.075 },
+    { name: 'Large half cent lost by binary multiplication', quantity: 1, unitPrice: 128.015 },
     { name: 'Product half cent', quantity: 0.3, unitPrice: 4.25 },
     { name: 'Just below half', quantity: 1, unitPrice: 100.004999999999 },
     { name: 'Exponential notation', quantity: 1e-8, unitPrice: 5e5 },
   ];
   const result = materialCosts({ items });
-  assert.deepEqual(result.lines.map(line => line.amountCents), [10001, 128, 10000, 1]);
-  assert.equal(result.totalCents, 20130);
+  assert.deepEqual(result.lines.map(line => line.amountCents), [10001, 1008, 12802, 128, 10000, 1]);
+  assert.equal(result.totalCents, 33940);
   assert.throws(() => materialCosts({ items: [{ name: 'Overflow', quantity: 1e21, unitPrice: 1 }] }),
     /safe range/);
 });
