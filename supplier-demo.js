@@ -82,3 +82,5 @@ $('exportCsv').addEventListener('click',()=>safe(()=>{const r=compareSuppliers(d
 $('print').addEventListener('click',()=>safe(()=>{compareSuppliers(draft);window.print()}));
 render();
 if(transferred)message(tr('Materialpositionen übernommen. Preise ergänzen. Gespeicherter Entwurf bleibt unverändert.','Material items imported. Enter prices. Saved draft remains unchanged.'));
+
+document.documentElement.dataset.appReady='true';window.dispatchEvent(new Event('hani-app-ready'));

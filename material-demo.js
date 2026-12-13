@@ -41,3 +41,5 @@ $('exportCsv').addEventListener('click',()=>safe(()=>{const list=normalizeMateri
 $('print').addEventListener('click',()=>safe(()=>{normalizeMaterialList(draft);window.print()}));
 $('compare').addEventListener('click',()=>safe(()=>{const p=comparisonProject(toSupplierComparison(draft));sessionStorage.setItem(COMPARISON_TRANSFER_KEY,JSON.stringify(p));window.location.assign('./kostenvergleich.html?from=materialliste')}));
 render();
+
+document.documentElement.dataset.appReady='true';window.dispatchEvent(new Event('hani-app-ready'));

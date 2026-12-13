@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extend independent startup recovery to all supplemental estimator entry pages and keep timber-cut session handoffs until the first successful rendering.
+
 - Add Hani Plan Studio carport geometry using the shared roof model, pairs of posts, longitudinal beams, section-specific quantity lists, spatial/plan/section views, and local material/roof/cut exports.
 
 - Add Hani Plan Studio roof geometry estimator with gable/mono-pitch roofs, overhangs, rafter and batten grids, area/volume estimates, three schematic views, local exports and net-quantity handoffs.

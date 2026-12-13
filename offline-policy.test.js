@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {localAssetNames,matchNavigation} from './offline-policy.mjs';
+import {localAssetNames,matchNavigation,HTML_ENTRIES} from './offline-policy.mjs';
 const scope='https://hanitools.github.io/open-construction-calculators/';
 test('asset scan follows local HTML and Vite chunks',()=>assert.deepEqual(localAssetNames('<script src="./demo-oss-abc.js"></script>["x-y.css","./sub-z.js","https://external.test/file.js"]'),['demo-oss-abc.js','sub-z.js','x-y.css']));
 test('root and versioned index share offline fallback',()=>{assert.equal(matchNavigation(scope,scope),scope+'index.html');assert.equal(matchNavigation(scope+'index.html?version=5',scope),scope+'index.html')});
@@ -37,3 +37,5 @@ test('static directory contains all live calculator links even without JS',()=>{
 test('blank online HTML falls back to usable offline page',async()=>{const f=workerFixture({networkHtml:''});let p;f.listeners.fetch({request:{method:'GET',url:scope+'index.html',mode:'navigate'},respondWith:x=>p=x});assert.match(await(await p).text(),/<html>/)});
 test('invalid bytes cause offline installation to fail instead of caching corrupt assets',async()=>{const f=workerFixture({badAsset:true});let p;f.listeners.install({waitUntil:x=>p=x});await assert.rejects(p,/integrity check/);assert.equal(f.deleted.length,1)});
 test('valid online HTML takes precedence over cached previous pages',async()=>{const f=workerFixture({networkHtml:'<!doctype html><html><body>new release</body></html>'});let p;f.listeners.fetch({request:{method:'GET',url:scope+'index.html',mode:'navigate'},respondWith:x=>p=x});assert.match(await(await p).text(),/new release/)});
+
+test('all supplemental pages have independent startup recovery',()=>{for(const file of HTML_ENTRIES.filter(x=>x!=='original.html')){const html=readFileSync(new URL('./'+file,import.meta.url),'utf8');assert.ok(html.includes('id="app-health"'),file);assert.ok(html.includes('src="./app-health.js"'),file)}});
