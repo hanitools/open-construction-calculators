@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Round material cost lines using exact decimal multiplication, including at half-cent boundaries.
 - Add a local carport description-to-estimate workflow with narrow external AI intent schema, editable assumptions, deterministic quantities, manually supplied prices and review-gated estimate exports. No network AI provider or commercial backend.
 
 - Add the Hani Plan Studio local project binder with links to 16 supported tools, explicit validated snapshots and portable JSON bundles; no writes to active tool drafts.
