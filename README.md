@@ -41,7 +41,9 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 ## Hani Plan – architecture and planning
 
-[Open the Hani Plan Studio project binder](https://hanitools.github.io/open-construction-calculators/hani-plan-studio.html). Local-only overview and opt-in snapshots of 16 supported calculator drafts. A versioned project bundle validates and exports individual copies; it never overwrites active calculator drafts and does not require an account. This is a utility, not an additional calculator.
+[Open the Carport estimate workflow](https://hanitools.github.io/open-construction-calculators/hani-plan-carport-assistent.html). Local rule-based extraction of explicit dimensions, optional external AI intent JSON checked against a narrow schema, editable geometry, own net rates and labor, and review-gated estimate print/CSV. No integrated AI provider, photo recognition, live prices, structural verification or commercial software connection. This is a workflow, not an extra calculator.
+
+[Open the Hani Plan Studio project binder](https://hanitools.github.io/open-construction-calculators/hani-plan-studio.html). Local-only overview and opt-in snapshots of 17 supported drafts. A versioned project bundle validates and exports individual copies; it never overwrites active calculator drafts and does not require an account. This is a utility, not an additional calculator.
 
 [Open the living area and area schedule](https://hanitools.github.io/open-construction-calculators/hani-plan-flaechen.html). An independent room model with editable WoFlV eligibility, height deductions, outdoor factors, and a simplified area schedule distinguishing NUF, TF, VF, NRF and a construction-allowance-based BGF estimate. Local JSON/CSV, print, and anonymous share links. No official area or standards certificate. Room model is designed for a future sketch editor.
 

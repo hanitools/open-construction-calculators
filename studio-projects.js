@@ -1,3 +1,4 @@
+import {readWorkflow,WORKFLOW_KEY} from './studio-carport-workflow.js';
 // Local project binder. Known public calculator schemas only. No automatic draft writes.
 import {readPlan,PLAN_STORAGE_KEY} from './hani-plan-model.js';
 import {SKETCH_STORAGE_KEY} from './hani-plan-sketch.js';
@@ -18,6 +19,7 @@ import {readMaterialList,MATERIAL_LIST_KEY} from './material-list.js';
 export const BINDER_KEY='hanitools-studio-project-binder:v1';
 const entry=(id,de,en,href,key,read)=>({id,de,en,href,key,read});
 export const STUDIO_TOOLS=[
+ entry('carport-workflow','Carport-Angebotsentwurf','Carport estimate workflow','hani-plan-carport-assistent.html',WORKFLOW_KEY,readWorkflow),
  entry('sketch','Grundriss','Floor plan','hani-plan-grundriss.html',SKETCH_STORAGE_KEY,readPlan),
  entry('areas','Wohnflächen','Living areas','hani-plan-flaechen.html',PLAN_STORAGE_KEY,readPlan),
  entry('zoning','GRZ/GFZ','Site ratios','hani-plan-grz.html',ZONING_STORAGE_KEY,readZoning),

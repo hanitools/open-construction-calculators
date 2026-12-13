@@ -154,6 +154,7 @@ function render(values){
  $('chooserLabel').firstChild.textContent=tr('Rechner auswählen','Select calculator');
  document.title=tr('HaniTools – Kostenlose Bedarfsrechner','HaniTools – Free construction calculators');
  $('originLabel').textContent=tr('Ein Open-Source-Projekt von','An open-source project by');$('sourceLink').textContent=tr('Quellcode auf GitHub','Source on GitHub');$('licenseLink').textContent=tr('MIT-Lizenz','MIT license');
+ $('workflowLink').textContent=tr('Carport-Angebotsentwurf','Carport estimate workflow');
  $('studioLink').textContent=tr('Hani Plan Studio – Projektmappe öffnen','Open Hani Plan Studio project binder');
  $('tagline').textContent=tr('43 kostenlose Rechner für Bau und Handwerk – ohne Anmeldung','43 free construction calculators – no sign-up');
  $('calc').textContent=tr('Berechnen','Calculate');$('original').textContent=tr('Zu den sieben Originalrechnern in der Übersicht','Find the seven original calculators in the directory');
