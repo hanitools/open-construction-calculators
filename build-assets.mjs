@@ -32,6 +32,8 @@ const thermal=await bundle('thermal-layers','thermal-layers.js');
 const cut=await bundle('timber-cut','timber-cut.js');
 const material=await bundle('material-list','material-list.js');
 const frame=await bundle('timber-frame','timber-frame.js');
+const roof=await bundle('studio-roof','studio-roof.js');
+await html('hani-plan-dachstudio.html',await bundle('studio-roof-demo','studio-roof-demo.js',{'./studio-roof.js':'./'+roof,'./material-list.js':'./'+material,'./supplier-costs.js':'./'+supplier}));
 await html('hani-plan-holzrahmen.html',await bundle('timber-frame-demo','timber-frame-demo.js',{'./timber-frame.js':'./'+frame,'./material-list.js':'./'+material,'./supplier-costs.js':'./'+supplier}));
 const visuals=await bundle('estimate-visuals','estimate-visuals.js');
 const plan=await bundle('hani-plan-model','hani-plan-model.js');
@@ -50,5 +52,5 @@ await html('index.html',await bundle('demo','demo.js',{"./index.js":"./"+library
 await html('kostenvergleich.html',await bundle('supplier-demo','supplier-demo.js',{"./supplier-costs.js":"./"+supplier,"./material-list.js":"./"+material}));
 await html('schichten-uwert.html',await bundle('thermal-demo','thermal-demo.js',{"./thermal-layers.js":"./"+thermal,"./supplier-costs.js":"./"+supplier}));
 await html('materialliste.html',await bundle('material-demo','material-demo.js',{'./material-list.js':'./'+material,'./supplier-costs.js':'./'+supplier}));
-await html('holz-zuschnitt.html',await bundle('timber-cut-demo','timber-cut-demo.js',{'./timber-frame.js':'./'+frame,'./timber-cut.js':'./'+cut,'./supplier-costs.js':'./'+supplier,'./material-list.js':'./'+material}));
+await html('holz-zuschnitt.html',await bundle('timber-cut-demo','timber-cut-demo.js',{'./studio-roof.js':'./'+roof,'./timber-frame.js':'./'+frame,'./timber-cut.js':'./'+cut,'./supplier-costs.js':'./'+supplier,'./material-list.js':'./'+material}));
 console.log(check?'Browser assets verified':'Browser assets generated');

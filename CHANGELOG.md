@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Hani Plan Studio roof geometry estimator with gable/mono-pitch roofs, overhangs, rafter and batten grids, area/volume estimates, three schematic views, local exports and net-quantity handoffs.
+
 - Add Hani Plan Studio geometric timber-frame wall estimator with openings, 2D/oblique 3D drawings, cut list, area/volume results and local material/cut handoff.
 
 - Add Hani Plan floor plan sketch with shared room model, rectangular room dragging, overlap detection, shared edge accounting, schematic isometric view, JSON/SVG export and area handoff.

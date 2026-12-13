@@ -45,3 +45,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `hani-plan-sketch.js` exports `sketchGeometry`, `sketchDrawing`, `addSketchRoom`, `moveSketchRoom` and `sketchExample` using the same versioned room model. Unique/shared/outer edge lengths are geometric schematic edges, null when rooms overlap; they are not verified physical wall quantities.
 
 `timber-frame.js` exports `normalizeFrame`, `calculateFrame`, `frameDrawing`, `readFrame` and `frameCutProposal`. Integral millimetres, geometric wall/void/member accounting and a section-specific cut proposal; no structural sizing or validation.
+
+`studio-roof.js` exports `normalizeStudioRoof`, `calculateStudioRoof`, `roofDrawing`, `roofCutProposal` and `readStudioRoof`. Uniform rectangular roof geometry, theoretical member axes and continuous row lengths, in millimetres and SI areas/volumes; no structural assessment or finished cutting dimensions.

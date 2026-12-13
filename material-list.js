@@ -59,6 +59,7 @@ export function toSupplierComparison(list){
 }
 
 const sources={
+ 'studio-roof':['Dachplaner','Roof planner'],
  'timber-frame':['Holzrahmenbau','Timber framing'],
  concrete:['Beton','Concrete'],screed:['Estrich','Screed'],masonry:['Mauerwerk','Masonry'],paving:['Pflaster','Paving'],paint:['Farbe','Paint'],timber:['Holzbedarf','Timber'],excavation:['Aushub','Excavation'],plaster:['Putz','Plaster'],insulationBoards:['Dämmplatten','Insulation boards'],bulkAggregate:['Schüttgut','Bulk aggregate'],membraneRolls:['Abdichtungsbahnen','Membrane rolls'],floorCovering:['Bodenbelag','Flooring'],jointSealant:['Fugendichtstoff','Sealant'],wallpaper:['Tapete','Wallpaper'],decking:['Terrassendielen','Decking'],skirting:['Sockelleisten','Skirting boards'],gutter:['Dachrinnenbedarf','Gutter quantities'],fence:['Zaunelemente','Fence panels'],'timber-cut':['Holz-Zuschnitt','Timber cutting plan']
 };
