@@ -28,3 +28,7 @@ See the original source archive for project-specific details and tests for the s
 ## Supplier comparison
 
 For each supplier, sum rounded line amounts (quantity × unit price). Discount the goods subtotal, rounded to cents, then add shipping. Supplier totals are only compared when both prices are present for every item. Quantities support up to three decimal places and unit prices up to four. This is an estimate on a common net or gross price basis, not a tax or accounting engine.
+
+## Multilayer U-value comparison
+
+For each homogeneous layer R = thickness in metres / lambda. Add layer resistances and user-entered Rsi/Rse, then U = 1 / total resistance. Both variants are computed independently; the displayed change in B is relative to A. The layer bars use one shared thickness scale. The model excludes thermal bridges, air cavities, moisture and compliance verification.

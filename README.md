@@ -2,14 +2,14 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 26 free calculators. The nineteen supplemental estimators (including the supplier comparison) and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 27 free calculators. The twenty supplemental estimators (including the supplier and multilayer comparisons) and the seven original HaniTools calculator applications are available independently of the commercial software.
 
 - [Open the calculator directory](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
 - [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
 - [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
 
-The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the supplier comparison has its own module. No commercial HaniTools modules, accounts, database or backend are included.
+The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the supplier comparison and multilayer U-value comparison have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -34,14 +34,19 @@ The original calculators use React/Vite. Their editable source is distributed as
 | Decking boards | decking |
 | Straight fence panels | fence |
 | Multi-position supplier comparison | compareSuppliers (supplier-costs.js) |
+| Multilayer U-value comparison | compareAssemblies (thermal-layers.js) |
 
 ## Supplier comparison
 
 [Open supplier comparison](https://hanitools.github.io/open-construction-calculators/kostenvergleich.html). Compare up to 100 common material positions in two supplier offers, including discounts and freight. Decimal arithmetic is exact to the defined input precision, and line totals round to cents. Missing prices are never interpreted as free items. Local drafts, import/export, spreadsheet-safe CSV and print are included.
 
+## Multilayer U-value comparison
+
+[Open multilayer comparison](https://hanitools.github.io/open-construction-calculators/schichten-uwert.html). Compare two assemblies with up to 20 homogeneous layers each. Set individual thicknesses, conductivity and surface resistances. Results show the layer and total resistances, U-values, relative difference and thickness visualization at a common scale. Local project drafts, JSON, CSV and print are included. It is a simplified series-resistance model, not a compliance, moisture or thermal-bridge verification.
+
 ## Free and account-free
 
-All 26 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 26 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 27 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 27 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Start / development
 

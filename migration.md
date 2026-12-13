@@ -36,3 +36,7 @@ The unified search directory links all 25 tools, including the seven advanced or
 ## Supplier comparison
 
 A dedicated browser-based offer comparison has been added to the directory. Compare up to 100 shared material rows for two suppliers with discounts, shipping, exact decimal rounding, missing-price handling, local project files and CSV exports. No account, server, vendor integration or commercial HaniTools code is used.
+
+## Multilayer thermal comparison
+
+The independent multilayer U-value comparison provides two editable variants, individual layer thickness and conductivity, surface resistance, shared thickness visualization and local project export. User-provided project coefficients remain explicit and the model is described as a preliminary estimate.

@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateAssembly,compareAssemblies,assemblyProject,readAssemblyProject,MAX_LAYERS} from './thermal-layers.js';
+const a=()=>({name:'A',rsi:'0,13',rse:'0,04',layers:[{name:'Schicht 1',thicknessMm:'100',lambda:'0,04'},{name:'Schicht 2',thicknessMm:'200',lambda:'0,8'}]});
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+test('layer resistances in series with surface resistances',()=>{const r=calculateAssembly(a());near(r.layerResistance,2.75);near(r.totalResistance,2.92);near(r.uValue,1/2.92);assert.equal(r.thicknessMm,300)});
+test('layer thickness is metres in thermal formula',()=>{const r=calculateAssembly(a());near(r.layers[0].resistance,2.5);near(r.layers[1].resistance,.25)});
+test('compare two variants relative to A',()=>{let b=a();b.layers[0].thicknessMm='200';const r=compareAssemblies({a:a(),b});near(r.b.uValue,1/5.42);near(r.relativeReductionPercent,(1-(2.92/5.42))*100)});
+test('identical variants show no reduction',()=>near(compareAssemblies({a:a(),b:a()}).relativeReductionPercent,0));
+test('reject zero, negative or non-finite conductivity',()=>{for(const value of ['0','-1','Infinity','NaN','abc']){const d=a();d.layers[0].lambda=value;assert.throws(()=>calculateAssembly(d),RangeError)}});
+test('reject excessive layer count',()=>{const d=a();d.layers=Array(MAX_LAYERS+1).fill(d.layers[0]);assert.throws(()=>calculateAssembly(d),RangeError)});
+test('restore versioned project without loss',()=>{const p={a:a(),b:a()};assert.deepEqual(readAssemblyProject(JSON.stringify(assemblyProject(p))),p)});
+test('reject foreign or oversized project',()=>{assert.throws(()=>readAssemblyProject('{}'));assert.throws(()=>readAssemblyProject('x'.repeat(100001)),RangeError)});
