@@ -2,7 +2,7 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 42 free calculators. The thirty-five supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 43 free calculators. The thirty-six supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
 
 - [Open the calculator directory](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
@@ -65,6 +65,8 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 [Open Hani Plan Studio – sheet cutting](https://hanitools.github.io/open-construction-calculators/hani-plan-plattenzuschnitt.html). Deterministic guillotine packing heuristic with separate material/thickness stock groups, optional 90° rotation, kerf and trim accounting, graphical sheet placements, JSON/CSV/SVG exports, cabinet parts handoff and purchase sheet counts. Not a global optimum or machine-ready cutting program.
 
+[Open Hani Plan Studio – wood joints](https://hanitools.github.io/open-construction-calculators/hani-plan-holzverbindungen.html). Illustrative cross half-lap, rectangular mortise/tenon and simplified dovetail profile, editable geometry, spatial/exploded/profile drawings and exact raw/removal/remaining volume accounting. Not verified joinery, machining, load-bearing or assembly-path design.
+
 ## Shared material list
 
 [Open material list](https://hanitools.github.io/open-construction-calculators/materialliste.html). Collect estimated order quantities from the supplemental calculators, edit additional material items locally and transfer the list directly into supplier comparison. Quantity rounding for price comparison is explicit. This is a public calculator utility, not the commercial order or customer management system.
@@ -83,7 +85,7 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 ## Free and account-free
 
-All 42 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import and browser print/PDF; calculation tools provide CSV results and the floor plan sketch provides SVG exports. The directory groups all 42 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 43 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import and browser print/PDF; calculation tools provide CSV results and the floor plan sketch provides SVG exports. The directory groups all 43 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Developer resources
 

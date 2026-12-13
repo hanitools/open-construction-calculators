@@ -31,6 +31,8 @@ const supplier=await bundle('supplier-costs','supplier-costs.js');
 const thermal=await bundle('thermal-layers','thermal-layers.js');
 const cut=await bundle('timber-cut','timber-cut.js');
 const material=await bundle('material-list','material-list.js');
+const joinery=await bundle('studio-joinery','studio-joinery.js');
+await html('hani-plan-holzverbindungen.html',await bundle('studio-joinery-demo','studio-joinery-demo.js',{'./studio-joinery.js':'./'+joinery,'./supplier-costs.js':'./'+supplier}));
 const sheet=await bundle('studio-sheet-cut','studio-sheet-cut.js');
 await html('hani-plan-plattenzuschnitt.html',await bundle('studio-sheet-cut-demo','studio-sheet-cut-demo.js',{'./studio-sheet-cut.js':'./'+sheet,'./material-list.js':'./'+material,'./supplier-costs.js':'./'+supplier}));
 const cabinet=await bundle('studio-cabinet','studio-cabinet.js');

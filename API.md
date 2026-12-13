@@ -55,3 +55,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `studio-cabinet.js` exports `normalizeCabinet`, `calculateCabinet`, `cabinetPartLabel`, `cabinetPanelList`, `cabinetDrawing` and `readCabinet`. Exact integer mm panel dimensions with at most 1 mm remainder distribution; schematic boxes and net quantities, not joinery, hardware or structural verification. Panel exchange schema `hanitools-sheet-parts` v1 groups material and thickness.
 
 `studio-sheet-cut.js` exports `normalizeSheetProject`, `sheetProjectFromParts`, `defaultSheetStocks`, `calculateSheetCuts`, `readSheetProject` and `sheetDrawing`. Integral tenth-mm guillotine rectangle packing, consistent area reconciliation, material/thickness isolation and grain-aware rotation. No global optimality or machine safety guarantee.
+
+`studio-joinery.js` exports `normalizeJoinery`, `calculateJoinery`, `joineryFaces`, `joineryDrawing` and `readJoinery`. Integral mm dimensions, complementary illustrative profiles and exact geometric raw/removal/remaining volumes; not a fabrication, structural or assembly-path design.

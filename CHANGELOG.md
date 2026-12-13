@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add schematic wood joint learning models with editable cross half-lap, mortise/tenon and simplified trapezoid profile, geometric material accounting and local exports.
+
 - Add two-dimensional sheet cutting estimator with eight heuristic variants, guillotine cuts, kerf/trim/offcut reconciliation, material/thickness grouping, grain restrictions, cabinet handoff and exports.
 
 - Add Hani Plan Studio cabinet planner with divided rectangular carcass, shelves, optional applied back/doors, grouped geometric panel and edge quantities, front/spatial views and panel exchange export.
