@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {costExample,calculateCost,readCost,normalizeCost,anonymousCost} from './hani-plan-cost.js';
+test('fixture 200m² × €3000, groups 55%, 20%, 15%, rest 10%',()=>{const r=calculateCost(costExample());assert.equal(r.baseCents,60000000);const groups=Object.fromEntries(r.groups.map(x=>[x.group,x.cents]));assert.equal(groups['300'],33000000);assert.equal(groups['400'],12000000);assert.equal(groups['700'],9000000);assert.equal(r.groups.reduce((s,g)=>s+g.cents,0),r.baseCents);assert.equal(r.hoaiProposalCents,39000000)});
+test('fixture 95% group allocation fails instead of producing an incomplete total',()=>{const p=costExample();p.shares['300']=50;assert.throws(()=>calculateCost(p),e=>e.code==='shareTotal'&&e.detail===95)});
+test('optional extras increase all budget scenarios without changing allocated base',()=>{const r=calculateCost({...costExample(),land:100000,finance:5000});assert.deepEqual([r.totalLowCents,r.totalCents,r.totalHighCents],[60500000,70500000,80500000]);assert.equal(r.groups.reduce((s,g)=>s+g.cents,0),60000000)});
+test('fractional allocation reconciles exactly to cents',()=>{const p={...costExample(),bgf:10.01,rate:1,rateLow:1,rateHigh:1,shares:{200:16.66,300:16.67,400:16.67,500:16.66,600:16.67,700:16.67}};const r=calculateCost(p);assert.equal(r.baseCents,1001);assert.equal(r.groups.reduce((s,g)=>s+g.cents,0),1001)});
+test('reject invalid rate ordering and empty values',()=>{assert.throws(()=>calculateCost({...costExample(),rateLow:3500}));assert.throws(()=>calculateCost({...costExample(),rate:''}));assert.throws(()=>calculateCost({...costExample(),bgf:1e8}))});
+test('roundtrip accepts comma decimals and anonymous link omits name',()=>{const p={...costExample(),projekt:'Private',bgf:'200,50'};assert.deepEqual(readCost(JSON.stringify(p)),normalizeCost(p));assert.equal(anonymousCost(p).projekt,'Hani Plan')});
+
+import {bgfTransfer,readBgfTransfer} from './hani-plan-cost.js';
+test('group low/high totals reconcile with scenario totals',()=>{const r=calculateCost(costExample());assert.equal(r.groups.reduce((s,g)=>s+g.lowCents,0),r.lowCents);assert.equal(r.groups.reduce((s,g)=>s+g.highCents,0),r.highCents);assert.equal(r.groups.find(x=>x.group==='300').lowCents,27500000)});
+test('the BGF handoff rounds once and contains no project or room data',()=>{const p=bgfTransfer(125.6789);assert.deepEqual(p,{version:1,bgf:125.68});assert.deepEqual(readBgfTransfer(JSON.stringify(p)),p);assert.throws(()=>readBgfTransfer('{"version":1,"bgf":120,"name":"extra"}'));assert.throws(()=>bgfTransfer(9))});

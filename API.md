@@ -37,3 +37,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `hani-plan-zoning.js` provides `normalizeZoning`, `calculateZoning`, `readZoning` and `anonymousZoning`. Actual ratios are compared with user-supplied limits; the schematic rectangular geometry is not a surveying or permitting tool.
 
 `hani-plan-stair.js` provides `normalizeStair`, `calculateStair`, `readStair`, `anonymousStair`, riser/tread metrics and scaled stair-section points in metres. It models a single straight stair flight without landings, not compliance or construction.
+
+`hani-plan-cost.js` exports `normalizeCost`, `calculateCost`, `readCost`, `anonymousCost`, and `bgfTransfer` / `readBgfTransfer`. Calculate net budget scenarios using caller-provided rates and return integer cents with reconciled cost-group allocations. The separate fee-basis proposal is not a verified HOAI cost calculation.
