@@ -2,6 +2,7 @@
 // Existing generated files remain valid for older cached HTML documents.
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {staticEntries,staticDirectoryHTML} from './static-directory.mjs';
 const root=new URL('./',import.meta.url),check=process.argv.includes('--check');
 const nameToUrl=name=>new URL(name,root);
 const read=name=>readFile(nameToUrl(name),'utf8');
@@ -21,7 +22,8 @@ async function bundle(base,file,replacements={}){
 async function html(file,script){
  const content=await read(file);const pattern=/<script type="module" src="\.\/(?!register-offline\.js")[\w-]+\.js"><\/script>/g;
  if([...content.matchAll(pattern)].length!==1)throw new Error('Expected one module entry: '+file);
- const updated=content.replace(pattern,'<script type="module" src="./'+script+'"></script>');
+ let updated=content.replace(pattern,'<script type="module" src="./'+script+'"></script>');
+ if(file==='index.html'){const entries=staticEntries(await read('demo.js'));const marker=/<!--static-directory:start-->[\s\S]*?<!--static-directory:end-->/;if(!marker.test(updated))throw Error('Static directory marker missing');updated=updated.replace(marker,'<!--static-directory:start-->\n'+staticDirectoryHTML(entries)+'\n<!--static-directory:end-->');updated=updated.replace(/(<span id="matches" aria-live="polite">)[^<]*(<\/span>)/,'$1'+entries.length+' Rechner$2');}
  await put(file,updated);
 }
 const library=await bundle('index','index.js');

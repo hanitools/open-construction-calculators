@@ -57,3 +57,5 @@ $('csv').addEventListener('click',()=>safe(()=>{const p=normalizeCost(draft),r=c
 $('print').addEventListener('click',()=>safe(()=>{normalizeCost(draft);window.print()}));
 $('share').addEventListener('click',()=>safe(()=>{const u=new URL(location.href);u.search='';u.hash=new URLSearchParams({cost:JSON.stringify(anonymousCost(draft))}).toString();$('shareUrl').value=u.href;$('shareUrl').hidden=false;$('shareUrl').select();message(tr('Anonymer Link erstellt.','Anonymous link created.'));if(navigator.clipboard?.writeText)navigator.clipboard.writeText(u.href).then(()=>message(tr('Anonymer Link kopiert.','Anonymous link copied.'))).catch(()=>{})}));
 render();if(initial)message(initial);
+
+document.documentElement.dataset.appReady="true";window.dispatchEvent(new Event("hani-app-ready"));

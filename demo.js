@@ -150,7 +150,7 @@ function render(values){
  lng=$('lang').value==='en'?1:0; document.documentElement.lang=lng?'en':'de';
  const old=$('chooser').value;$('chooser').replaceChildren();
  for(const [key,v] of Object.entries(configs)){const option=document.createElement('option');option.value=key;option.textContent=v[lng];$('chooser').append(option)}
- if(old)$('chooser').value=old;
+ if(old)$('chooser').value=old;else{const initial=new URLSearchParams(location.search).get('calculator');if(initial&&Object.hasOwn(configs,initial))$('chooser').value=initial;}
  $('chooserLabel').firstChild.textContent=tr('Rechner auswählen','Select calculator');
  document.title=tr('HaniTools – Kostenlose Bedarfsrechner','HaniTools – Free construction calculators');
  $('originLabel').textContent=tr('Ein Open-Source-Projekt von','An open-source project by');$('sourceLink').textContent=tr('Quellcode auf GitHub','Source on GitHub');$('licenseLink').textContent=tr('MIT-Lizenz','MIT license');
@@ -211,3 +211,5 @@ $('transferMaterial').addEventListener('click',()=>safely(()=>{createProject();c
 $('downloadSvg').addEventListener('click',()=>safely(()=>{createProject();calculate();if(currentSketch)download(new XMLSerializer().serializeToString(currentSketch),'image/svg+xml',$('chooser').value+'-skizze.svg')}));
 $('print').addEventListener('click',()=>safely(()=>{createProject();calculate();window.print()}));
 render();
+
+document.documentElement.dataset.appReady="true";window.dispatchEvent(new Event("hani-app-ready"));

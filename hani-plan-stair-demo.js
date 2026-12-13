@@ -60,3 +60,5 @@ $('svg').addEventListener('click',()=>safe(()=>{if(diagram)dl(new XMLSerializer(
 $('print').addEventListener('click',()=>safe(()=>{normalizeStair(draft);window.print()}));
 $('share').addEventListener('click',()=>safe(()=>{const url=new URL(location.href);url.search='';url.hash=new URLSearchParams({stair:JSON.stringify(anonymousStair(draft))}).toString();$('shareUrl').value=url.href;$('shareUrl').hidden=false;$('shareUrl').select();msg(tr('Anonymer Link erstellt.','Anonymous link created.'));if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url.href).then(()=>msg(tr('Anonymer Link kopiert.','Anonymous link copied.'))).catch(()=>{})}));
 render();if(initial)msg(initial);
+
+document.documentElement.dataset.appReady="true";window.dispatchEvent(new Event("hani-app-ready"));

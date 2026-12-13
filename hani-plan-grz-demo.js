@@ -68,3 +68,5 @@ $('print').addEventListener('click',()=>safe(()=>{normalizeZoning(draft);window.
 $('svg').addEventListener('click',()=>safe(()=>{if(currentSvg)dl(new XMLSerializer().serializeToString(currentSvg),'image/svg+xml','hani-plan-lageplan.svg')}));
 $('share').addEventListener('click',()=>safe(()=>{const url=new URL(location.href);url.search='';url.hash=new URLSearchParams({zoning:JSON.stringify(anonymousZoning(draft))}).toString();$('shareUrl').value=url.href;$('shareUrl').hidden=false;$('shareUrl').select();message(tr('Anonymer Link erstellt.','Anonymous link created.'));if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url.href).then(()=>message(tr('Anonymer Link kopiert.','Anonymous link copied.'))).catch(()=>{})}));
 render();if(initial)message(initial);
+
+document.documentElement.dataset.appReady="true";window.dispatchEvent(new Event("hani-app-ready"));

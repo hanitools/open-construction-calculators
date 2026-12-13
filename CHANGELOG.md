@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Harden public startup: static crawlable directory, independent recovery notice and manual cache refresh, verified offline precache bytes, blank-navigation fallback and language-aware offline banner.
+- Clarify outdoor area category in the area schedule and CSV.
+
 - Add Hani Plan construction budget range with editable net rates, cent-accurate group allocations across low/base/high scenarios, separate extras, a preliminary fee-basis proposal and local BGF handoff.
 
 - Correct living-area height allocation: uniformly clear heights below 1 m are excluded, 1 to below 2 m count half, and at least 2 m count in full. Separate explicit measured-subarea mode for varying ceiling heights; preserve legacy manually measured projects.

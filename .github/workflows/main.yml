@@ -12,6 +12,7 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run check:assets
+      - run: node --experimental-vm-modules --test browser-module-graph.test.mjs
   public-secret-check:
     runs-on: ubuntu-latest
     steps:
