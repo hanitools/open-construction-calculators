@@ -59,6 +59,7 @@ export function toSupplierComparison(list){
 }
 
 const sources={
+ 'studio-sheet-cut':['Plattenzuschnitt','Sheet cutting'],
  'studio-cabinet':['Schrankplaner','Cabinet planner'],
  'studio-wall':['Wandaufbau','Wall assembly'],
  'studio-carport':['Carportplaner','Carport planner'],

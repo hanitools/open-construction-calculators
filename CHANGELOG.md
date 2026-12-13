@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add two-dimensional sheet cutting estimator with eight heuristic variants, guillotine cuts, kerf/trim/offcut reconciliation, material/thickness grouping, grain restrictions, cabinet handoff and exports.
+
 - Add Hani Plan Studio cabinet planner with divided rectangular carcass, shelves, optional applied back/doors, grouped geometric panel and edge quantities, front/spatial views and panel exchange export.
 
 - Add Hani Plan Studio wall assembly estimator with editable layers, timber share, material areas/volumes, simplified independent heat paths, timber-frame geometry handoff and individual-path thermal comparison.

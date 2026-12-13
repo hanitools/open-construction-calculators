@@ -53,3 +53,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `studio-wall.js` exports `normalizeWall`, `calculateWall`, `wallPaths`, `frameWallProposal`, `wallThermalProposal`, `wallDrawing` and `readWall`. Independent area-weighted 1D heat paths, one framed layer, arithmetic net quantities; not ISO 6946 or moisture/fire/sound/compliance verification.
 
 `studio-cabinet.js` exports `normalizeCabinet`, `calculateCabinet`, `cabinetPartLabel`, `cabinetPanelList`, `cabinetDrawing` and `readCabinet`. Exact integer mm panel dimensions with at most 1 mm remainder distribution; schematic boxes and net quantities, not joinery, hardware or structural verification. Panel exchange schema `hanitools-sheet-parts` v1 groups material and thickness.
+
+`studio-sheet-cut.js` exports `normalizeSheetProject`, `sheetProjectFromParts`, `defaultSheetStocks`, `calculateSheetCuts`, `readSheetProject` and `sheetDrawing`. Integral tenth-mm guillotine rectangle packing, consistent area reconciliation, material/thickness isolation and grain-aware rotation. No global optimality or machine safety guarantee.
