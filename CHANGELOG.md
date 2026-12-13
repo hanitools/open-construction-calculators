@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 — 2026-12-13
+
+- Add a shared local material list with order quantity transfer from supplemental calculators.
+- Export JSON and safe CSV, print, and import into the supplier comparison without overwriting its saved draft.
+- Add eight material-list regression tests.
+
 ## 0.2.2 — 2026-12-13
 
 - Add an offline cache scoped to the public project, with versioned assets, local-only storage and web app manifest.

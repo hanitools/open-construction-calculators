@@ -1,7 +1,12 @@
 import {compareSuppliers,comparisonProject,readComparisonProject,csvCell,MAX_COMPARISON_ROWS} from './supplier-costs.js';
+import {COMPARISON_TRANSFER_KEY} from './material-list.js';
 const $=id=>document.getElementById(id);
 const storageKey='hanitools-supplier-comparison:local';
-let lang='de', draft=example();
+let lang='de', draft=example(),transferred=false;
+if(new URLSearchParams(location.search).get('from')==='materialliste'){
+ try{const raw=sessionStorage.getItem(COMPARISON_TRANSFER_KEY);if(raw){draft=readComparisonProject(raw);transferred=true;sessionStorage.removeItem(COMPARISON_TRANSFER_KEY)}}catch{}
+ try{history.replaceState(history.state,'',location.pathname)}catch{}
+}
 const tr=(d,e)=>lang==='de'?d:e;
 function example(){return {items:[{name:'Dämmplatte',unit:'m²',quantity:'45',priceA:'12,40',priceB:'12,80'},{name:'Klebemörtel',unit:'Sack',quantity:'10',priceA:'16,50',priceB:'15,80'}],vendorA:{name:'Anbieter A',discount:'5',shipping:'40'},vendorB:{name:'Anbieter B',discount:'3',shipping:'30'}}}
 function blank(){return {name:'',unit:'Stk',quantity:'1',priceA:'',priceB:''}}
@@ -74,3 +79,4 @@ $('file').addEventListener('change',async()=>{try{const f=$('file').files?.[0];i
 $('exportCsv').addEventListener('click',()=>safe(()=>{const r=compareSuppliers(draft),format=cents=>cents===null?'':(cents/100).toFixed(2).replace('.',lang==='de'?',':'.');const rows=[[tr('Material','Material'),tr('Einheit','Unit'),tr('Menge','Quantity'),r.a.name+' '+tr('Einzelpreis','Unit price'),r.b.name+' '+tr('Einzelpreis','Unit price'),r.a.name+' '+tr('Betrag','Amount'),r.b.name+' '+tr('Betrag','Amount')],...r.lines.map(x=>[x.name,x.unit,x.quantity,x.priceA,x.priceB,format(x.amountACents),format(x.amountBCents)]),[tr('Warenwert','Goods subtotal'),'','','','',format(r.a.subtotalCents),format(r.b.subtotalCents)],[tr('Rabatt','Discount'),'','','','',format(r.a.discountCents),format(r.b.discountCents)],[tr('Fracht','Shipping'),'','','','',format(r.a.shippingCents),format(r.b.shippingCents)],[tr('Gesamt','Total'),'','','','',format(r.a.totalCents),format(r.b.totalCents)]];dl('\ufeff'+rows.map(row=>row.map(csvCell).join(lang==='de'?';':',')).join('\r\n'),'text/csv;charset=utf-8','lieferantenvergleich.csv')}));
 $('print').addEventListener('click',()=>safe(()=>{compareSuppliers(draft);window.print()}));
 render();
+if(transferred)message(tr('Materialpositionen übernommen. Preise ergänzen. Gespeicherter Entwurf bleibt unverändert.','Material items imported. Enter prices. Saved draft remains unchanged.'));

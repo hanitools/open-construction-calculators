@@ -1,6 +1,6 @@
 {
   "name": "open-construction-calculators",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Manufacturer-independent material quantity estimation tools for construction",
   "type": "module",
   "private": true,

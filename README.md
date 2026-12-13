@@ -36,6 +36,10 @@ The original calculators use React/Vite. Their editable source is in [original-s
 | Multi-position supplier comparison | compareSuppliers (supplier-costs.js) |
 | Multilayer U-value comparison | compareAssemblies (thermal-layers.js) |
 
+## Shared material list
+
+[Open material list](https://hanitools.github.io/open-construction-calculators/materialliste.html). Collect estimated order quantities from the supplemental calculators, edit additional material items locally and transfer the list directly into supplier comparison. Quantity rounding for price comparison is explicit. This is a public calculator utility, not the commercial order or customer management system.
+
 ## Supplier comparison
 
 [Open supplier comparison](https://hanitools.github.io/open-construction-calculators/kostenvergleich.html). Compare up to 100 common material positions in two supplier offers, including discounts and freight. Decimal arithmetic is exact to the defined input precision, and line totals round to cents. Missing prices are never interpreted as free items. Local drafts, import/export, spreadsheet-safe CSV and print are included.

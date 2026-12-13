@@ -27,8 +27,10 @@ async function html(file,script){
 const library=await bundle('index','index.js');
 const supplier=await bundle('supplier-costs','supplier-costs.js');
 const thermal=await bundle('thermal-layers','thermal-layers.js');
+const material=await bundle('material-list','material-list.js');
 const visuals=await bundle('estimate-visuals','estimate-visuals.js');
-await html('index.html',await bundle('demo','demo.js',{"./index.js":"./"+library,"./estimate-visuals.js":"./"+visuals}));
-await html('kostenvergleich.html',await bundle('supplier-demo','supplier-demo.js',{"./supplier-costs.js":"./"+supplier}));
+await html('index.html',await bundle('demo','demo.js',{"./index.js":"./"+library,"./estimate-visuals.js":"./"+visuals,"./material-list.js":"./"+material}));
+await html('kostenvergleich.html',await bundle('supplier-demo','supplier-demo.js',{"./supplier-costs.js":"./"+supplier,"./material-list.js":"./"+material}));
 await html('schichten-uwert.html',await bundle('thermal-demo','thermal-demo.js',{"./thermal-layers.js":"./"+thermal,"./supplier-costs.js":"./"+supplier}));
+await html('materialliste.html',await bundle('material-demo','material-demo.js',{'./material-list.js':'./'+material,'./supplier-costs.js':'./'+supplier}));
 console.log(check?'Browser assets verified':'Browser assets generated');
