@@ -1,0 +1,37 @@
+.printScope {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  color: #174b64;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.printScope select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b3cbd3;
+  border-radius: 8px;
+  background: #fff;
+  color: #174b64;
+  font: inherit;
+}
+
+.printScope select:focus-visible {
+  outline: 3px solid #d56e27;
+  outline-offset: 3px;
+}
+
+/* Only supplementary output is omitted. The original material table and
+   calculation/brand notes remain in both print variants. */
+@media print {
+  .page[data-print-scope="compact"] :global(.quantity-breakdown),
+  .page[data-print-scope="compact"] :global(.quantity-preview),
+  .page[data-print-scope="compact"] [data-calculator-result],
+  .page[data-print-scope="compact"] > header > p {
+    display: none !important;
+  }
+}

@@ -1,0 +1,31 @@
+# JavaScript API
+
+No npm dependencies are required for the independent root modules. All functions return structured values and validate their inputs. All calculations are estimates; individual project factors must be checked.
+
+```js
+import { concrete, insulationBoards, wallpaper } from './index.js';
+// Three metres cubed, plus a 10% reserve:
+const result = concrete({ length: 5, width: 4, thickness: 0.15, reservePercent: 10 });
+console.log(result.orderM3);
+```
+
+```js
+import { compareSuppliers } from './supplier-costs.js';
+const result = compareSuppliers({
+  items: [{name: 'Material', unit: 'm²', quantity: '10.5', priceA: '2.45', priceB: '2.60'}],
+  vendorA: {name: 'A', discount: '5', shipping: '0'},
+  vendorB: {name: 'B', discount: '0', shipping: '2.50'}
+});
+console.log(result.cheaper, result.differenceCents);
+```
+
+```js
+import { calculateAssembly } from './thermal-layers.js';
+const result = calculateAssembly({
+  name: 'Example', rsi: '0.13', rse: '0.04',
+  layers: [{ name: 'Homogeneous layer', thicknessMm: '100', lambda: '0.04' }]
+});
+console.log(result.uValue); // W/(m²·K)
+```
+
+See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.ts` and the regression tests for parameter units, return fields and error behavior.

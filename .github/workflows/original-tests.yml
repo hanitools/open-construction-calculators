@@ -10,10 +10,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: unzip -q HaniTools-Bedarfsrechner-Quellcode.zip -d original-source
-      - working-directory: original-source/hanitools-bedarfsrechner
+      - run: |
+          unzip -q HaniTools-Bedarfsrechner-Quellcode.zip -d archive-check
+          diff -qr original-source archive-check/hanitools-bedarfsrechner
+      - working-directory: original-source
         run: npm test
-      - working-directory: original-source/hanitools-bedarfsrechner
+      - working-directory: original-source
         run: npm ci --ignore-scripts
-      - working-directory: original-source/hanitools-bedarfsrechner
+      - working-directory: original-source
         run: npm run build:pages

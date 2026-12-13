@@ -1,0 +1,33 @@
+// Deterministically fingerprint the dependency-free browser modules.
+// Existing generated files remain valid for older cached HTML documents.
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const root=new URL('./',import.meta.url),check=process.argv.includes('--check');
+const nameToUrl=name=>new URL(name,root);
+const read=name=>readFile(nameToUrl(name),'utf8');
+async function put(name,content){
+ if(check){if(await read(name)!==content)throw new Error('Stale generated file: '+name)}
+ else await writeFile(nameToUrl(name),content);
+}
+const hashed=(base,content)=>base+'-oss-'+createHash('sha256').update(content).digest('hex').slice(0,12)+'.js';
+async function bundle(base,file,replacements={}){
+ let content=await read(file);
+ for(const [from,to]of Object.entries(replacements)){
+  if(!content.includes(from))throw new Error('Expected import missing: '+from);
+  content=content.split(from).join(to);
+ }
+ const name=hashed(base,content);await put(name,content);return name;
+}
+async function html(file,script){
+ const content=await read(file);const pattern=/<script type="module" src="\.\/[\w-]+\.js"><\/script>/g;
+ if([...content.matchAll(pattern)].length!==1)throw new Error('Expected one module entry: '+file);
+ const updated=content.replace(pattern,'<script type="module" src="./'+script+'"></script>');
+ await put(file,updated);
+}
+const library=await bundle('index','index.js');
+const supplier=await bundle('supplier-costs','supplier-costs.js');
+const thermal=await bundle('thermal-layers','thermal-layers.js');
+await html('index.html',await bundle('demo','demo.js',{"./index.js":"./"+library}));
+await html('kostenvergleich.html',await bundle('supplier-demo','supplier-demo.js',{"./supplier-costs.js":"./"+supplier}));
+await html('schichten-uwert.html',await bundle('thermal-demo','thermal-demo.js',{"./thermal-layers.js":"./"+thermal,"./supplier-costs.js":"./"+supplier}));
+console.log(check?'Browser assets verified':'Browser assets generated');

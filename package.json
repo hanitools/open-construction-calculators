@@ -1,11 +1,31 @@
 {
   "name": "open-construction-calculators",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Manufacturer-independent material quantity estimation tools for construction",
   "type": "module",
   "private": true,
   "license": "MIT",
-  "exports": "./index.js",
-  "scripts": {"test": "node --test"},
-  "engines": {"node": ">=20"}
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./supplier-comparison": {
+      "types": "./supplier-costs.d.ts",
+      "import": "./supplier-costs.js"
+    },
+    "./thermal-layers": {
+      "types": "./thermal-layers.d.ts",
+      "import": "./thermal-layers.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test *.test.js",
+    "build:public": "node build-assets.mjs",
+    "check:assets": "node build-assets.mjs --check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./index.d.ts"
 }

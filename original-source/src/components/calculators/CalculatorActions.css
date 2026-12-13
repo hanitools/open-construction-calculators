@@ -1,0 +1,154 @@
+.calculator-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px;margin:20px 0;background:#eef6f7;border:1px solid #c8dde2;border-radius:14px;}
+.calculator-print-only,.calculator-cut-print-count {display:none;}
+.calculator-print-footer {display:none;}
+.calculator-step {display:block;color:#174b64;font-size:14px;font-weight:750;margin-bottom:10px;}
+.calculator-controls > * {min-width:0;}
+.calculator-step-with-status {display:grid;}
+.calculator-step-with-status > span {grid-area:1 / 1;}
+.calculator-step-with-status > span[hidden] {display:block;visibility:hidden;}
+.calculator-output-buttons,
+.calculator-example-buttons {display:flex;flex-wrap:wrap;gap:8px;}
+.calculator-roof-presets {margin-bottom:14px;}
+.calculator-actions button,
+.calculator-roof-presets button {min-height:44px;max-width:100%;padding:10px 14px;border:1px solid #b3cbd3;border-radius:8px;background:white;color:#174b64;font-weight:700;cursor:pointer;}
+.calculator-example-buttons button[aria-pressed="true"] {
+  background: #174b64;
+  border-color: #174b64;
+  color: #fff;
+}
+[data-calculator-result] h2,
+#polygon-plan-results h2 { scroll-margin-top: 88px; }
+#rechner-eingaben { scroll-margin-top: 96px; }
+.calculator-actions .calculator-print-button {background:#174b64;color:#fff;border-color:#174b64;}
+.calculator-actions button:disabled {opacity:.5;cursor:not-allowed;}
+.calculator-actions button:focus-visible,
+.calculator-roof-presets button:focus-visible {outline:3px solid #d56e27;outline-offset:3px;}
+.calculator-page input,.calculator-page select {box-sizing:border-box;max-width:100%;min-height:44px;}
+.calculator-table-hint {margin:12px 0 0;color:#475569;font-size:13px;line-height:1.5;}
+.calculator-window-supplies {width:100%;margin-top:16px;border-collapse:collapse;font-size:13px;}
+.calculator-window-basis-compact,.calculator-window-unit-compact {display:none;}
+@media screen and (max-width: 740px) {
+  .calculator-window-supplies :is(.calculator-window-basis,.calculator-window-unit) {display:none;}
+  .calculator-window-basis-compact {display:block;margin-top:4px;color:#475569;}
+  .calculator-window-unit-compact {display:inline;font-weight:normal;}
+  .calculator-window-supplies :is(th,td) {hyphens:auto;}
+  .calculator-window-supplies :is(th,td):nth-child(3) {width:1%;white-space:nowrap;text-align:right!important;}
+}
+.calculator-page table {font-variant-numeric:tabular-nums;}
+.calculator-page {color:#172b36;overflow-wrap:anywhere;}
+@media screen and (max-width: 767px) {
+  .calculator-actions .calculator-result-button-embedded { display: none; }
+}
+@media screen and (max-width: 640px) {
+  .calculator-page :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+    /* Override inline field font sizes at narrow widths. */
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .calculator-tile-needs thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .calculator-tile-needs,
+  .calculator-tile-needs tbody {
+    display: block;
+  }
+  .calculator-tile-needs tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    gap: 4px 12px;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .calculator-tile-needs tbody td {
+    padding: 0 !important;
+    border: 0 !important;
+    overflow-wrap: normal;
+  }
+  .calculator-tile-needs:not(.calculator-tile-materials) tbody td:nth-child(2) {
+    text-align: right !important;
+  }
+  .calculator-tile-needs:not(.calculator-tile-materials) tbody td:last-child {
+    grid-column: 1 / -1;
+    color: #475569;
+    font-size: .875em;
+  }
+  .calculator-tile-materials tbody td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .calculator-tile-materials tbody td:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right !important;
+  }
+  .calculator-tile-materials .calculator-tile-material-basis {
+    color: #475569 !important;
+    font-size: .875em !important;
+    margin-top: 2px;
+  }
+}
+@media print {
+  @page {size:A4;margin:14mm 14mm 22mm;@bottom-center {content:"HaniTools Bedarfsrechner";font:8pt "DejaVu Sans Mono",monospace;color:#344955;}@bottom-right {content:counter(page);font:8pt "DejaVu Sans Mono",monospace;color:#344955;}}
+  body:has(.calculator-page) {background:white!important;}
+  body:has(.calculator-page) * {visibility:hidden;}
+  body:has(.calculator-page) .calculator-page,body:has(.calculator-page) .calculator-page * {visibility:visible;}
+  body:has(.calculator-page) *:not(:has(.calculator-page)):not(.calculator-page):not(.calculator-page *) {display:none!important;}
+  body:has(.calculator-page) *:has(.calculator-page) {display:block!important;position:static!important;transform:none!important;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;}
+  body:has(.calculator-page) .calculator-page {position:static!important;top:0!important;left:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;font-size:10pt!important;background:white!important;}
+  .calculator-page .calculator-no-print,.calculator-page button,.calculator-page header>a,.calculator-page details:not([open]) {display:none!important;}
+  .calculator-page .calculator-print-only {display:block;}
+  .calculator-page .calculator-cut-print-count {display:inline;}
+  .calculator-page .calculator-print-footer {display:none;}
+  .calculator-page .calculator-input-grid {display:block!important;}
+  .calculator-page section {margin-bottom:12px;box-shadow:none!important;}
+  .calculator-page h1 {font-size:22pt!important;}
+  .calculator-page h2,.calculator-page h3 {break-after:avoid;}
+  .calculator-page div {overflow:visible!important;}
+  .calculator-page table {width:100%!important;min-width:0!important;font-size:9pt!important;}
+  .calculator-page th {overflow-wrap:normal;word-break:normal;}
+  /* Keep category names and output quantities legible in the three-column needs lists. */
+  .calculator-page .calculator-input-grid table:has(> thead > tr > th:nth-child(3):last-child) {table-layout:fixed;}
+  .calculator-page .calculator-input-grid table:has(> thead > tr > th:nth-child(3):last-child) :is(th,td):first-child {width:22%;overflow-wrap:normal;word-break:normal;hyphens:auto;}
+  .calculator-page .calculator-input-grid table:has(> thead > tr > th:nth-child(3):last-child) :is(th,td):last-child {width:20%;text-align:right!important;}
+  .calculator-page thead {display:table-header-group;}
+  .calculator-page tr,.calculator-page svg {break-inside:avoid;}
+  .calculator-page svg {max-height:90mm;}
+  .calculator-workspace-toolbar {display:none!important;}
+}
+
+@media screen and (max-width: 450px) {
+  .calculator-cut-list :is(th, td) {
+    padding-inline: 4px !important;
+  }
+}
+
+/* Give the material list enough room in both public and embedded calculators.
+   Screen-only containment preserves the existing A4 print layout. */
+@media screen {
+  .calculator-page:has(.calculator-tile-materials) {
+    container-type: inline-size;
+    container-name: tile-calculator;
+  }
+  @container tile-calculator (max-width: 900px) {
+    .calculator-input-grid:has(.calculator-tile-materials) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+}
+@media screen and (min-width: 601px) {
+  .calculator-tile-materials :is(th, td):first-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .calculator-tile-materials :is(th, td):last-child {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right !important;
+  }
+}

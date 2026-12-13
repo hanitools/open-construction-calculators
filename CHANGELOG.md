@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.2.0 — 2026-12-13
+
+- 27 free account-independent calculators in a searchable directory.
+- Seven original HaniTools calculators with advanced geometry, local project files and available CSV, SVG and DXF output.
+- Eighteen supplemental estimators with formulas, local drafts, JSON, spreadsheet export and print/PDF in the browser.
+- Dedicated multi-item supplier comparison with discounts, freight, missing-price handling and exact decimal rounding.
+- Dedicated multilayer U-value comparison with two variants, editable homogeneous layers and common-scale thickness visualization.
+- Full editable original calculator source available as individual files and a ZIP.
+- Developer API type declarations, contribution and security guidance, deterministic static asset builds.
+
+## 0.1.0 — 2026-12-13
+
+- Eight initial supplemental calculators, dependency-free JavaScript API and German/English demo.
+- MIT license and regression tests.

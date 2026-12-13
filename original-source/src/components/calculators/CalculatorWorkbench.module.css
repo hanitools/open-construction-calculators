@@ -1,0 +1,37 @@
+.projectActions {
+  margin: 16px 0;
+}
+
+.projectActions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.projectActions button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #b3cbd3;
+  border-radius: 8px;
+  background: white;
+  color: #174b64;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.projectActions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.projectActions p {
+  padding: 12px;
+  background: #fff0ed;
+  color: #8f2d22;
+}
+
+.projectActions button:focus-visible {
+  outline: 3px solid #cf752f;
+  outline-offset: 2px;
+}

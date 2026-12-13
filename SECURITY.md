@@ -1,0 +1,16 @@
+# Security
+
+This repository contains only public, account-free calculator source, documentation and static browser builds. It must never contain private HaniTools modules, customer projects, credentials, account or backend code.
+
+## Reporting a potential vulnerability
+
+Please contact support@hanitools.de with a short description, affected calculator, reproducible synthetic inputs and browser version. Avoid publicly posting exploit details or personal data. Reports are reviewed as resources allow; no guaranteed response time or reward is promised.
+
+## Development safeguards
+
+- Treat imported JSON as untrusted. Validate schema, row count, numbers and length; reject unexpected formats.
+- Render user text as text content. Do not add raw HTML interpolation.
+- Neutralize spreadsheet formula prefixes in user-controlled exported CSV cells.
+- Keep calculations, drafts and exports local; do not add hidden network connections.
+- Preserve the original calculator security constraints. See SICHERHEIT.md.
+- Run automated tests after changes and verify the public calculator pages before release.

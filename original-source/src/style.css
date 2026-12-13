@@ -1,0 +1,43 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172432;
+  background: #f7f9fa;
+  color-scheme: light;
+}
+body { margin: 0; }
+* { box-sizing: border-box; }
+a { color: #124e66; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #126775; outline-offset: 3px; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; background: white; border-bottom: 1px solid #d5e0e5; padding: 1rem max(1rem, calc((100% - 1150px) / 2)); }
+.brand { color: #133b4e; font-weight: 780; text-decoration: none; }
+.overview { max-width: 1150px; margin: auto; padding: clamp(24px, 5vw, 64px) 16px; }
+.overview h1 { font-size: clamp(2rem, 5vw, 3.25rem); color: #123849; margin: 0; }
+.overview nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 2rem; }
+.overview nav a { display: flex; flex-direction: column; border: 1px solid #d4e2e8; border-radius: 12px; background: white; padding: 20px; color: inherit; text-decoration: none; }
+.overview nav a:hover { border-color: #126775; }
+.overview nav a h2 { margin: 0; color: #16506a; font-size: 1.25rem; }
+.overview nav a p { line-height: 1.5; flex: 1; }
+.calculator-shell { min-width: 0; }
+.calculator-nav, .local-project { max-width: 1100px; margin: auto; padding: 8px 16px 0; }
+.calculator-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.calculator-nav a { display: flex; align-items: center; min-height: 44px; font-weight: 650; }
+.local-project { background: white; border: 1px solid #d4e2e8; border-radius: 12px; max-width: 1068px; margin: 0 auto 36px; width: calc(100% - 32px); padding: 20px; }
+.local-project h2 { margin-top: 0; }
+.local-project div { display: flex; flex-wrap: wrap; gap: 10px; }
+.local-project button { min-height: 44px; border: 1px solid #24647b; border-radius: 8px; background: #f2f8fb; color: #174e65; padding: 8px 12px; }
+.local-project button:disabled { opacity: .5; cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media print { .calculator-no-print { display: none !important; } body { background: white; } }
+
+.calculator-page,
+.calculator-page > * {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .calculator-page .calculator-input-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .calculator-page section:has(> table) { min-width: 0; overflow-x: auto; }
+  .calculator-page h1 { overflow-wrap: anywhere; }
+}

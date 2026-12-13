@@ -1,5 +1,5 @@
 import {compareAssemblies,assemblyProject,readAssemblyProject,MAX_LAYERS} from './thermal-layers.js';
-import {csvCell} from './supplier-costs-v1.js';
+import {csvCell} from './supplier-costs.js';
 const $=id=>document.getElementById(id);
 let lang='de',draft=example();
 const tr=(de,en)=>lang==='de'?de:en,storageKey='hanitools-thermal-layers:local';

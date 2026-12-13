@@ -9,7 +9,7 @@ A dependency-free, manufacturer-independent starting point for a free constructi
 - [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
 - [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
 
-The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the supplier comparison and multilayer U-value comparison have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
+The original calculators use React/Vite. Their editable source is in [original-source/](original-source/) with all files, tests, license and build instructions. A matching ZIP is also available. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the supplier comparison and multilayer U-value comparison have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -48,12 +48,21 @@ The original calculators use React/Vite. Their editable source is distributed as
 
 All 27 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 27 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Data processing runs in the browser. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
+## Developer resources
+
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [JavaScript API and TypeScript declarations](API.md)
+- [Calculation formulas](BERECHNUNGSFORMELN.md)
+- [Changelog](CHANGELOG.md)
+
 ## Start / development
 
 Node.js 20 or newer. No npm dependencies for the supplemental calculators. The original calculators use the separate React/Vite source archive.
 
 ```sh
 npm test
+npm run build:public
 python3 -m http.server 8000
 ```
 
@@ -77,7 +86,7 @@ The sealant estimate assumes a rectangular joint section. Wallpaper assumes a st
 
 ## Existing HaniTools calculators
 
-See [migration notes](migration.md) for the seven original calculators. The source archive includes 15 test cases. Run `npm test` in the extracted original calculator project to check them. Commercial HaniTools account, customer and billing data are deliberately outside the project scope.
+See [migration notes](migration.md) for the seven original calculators. The source archive includes 15 test cases. Run `npm test` in `original-source/` or the extracted original calculator project to check them. Commercial HaniTools account, customer and billing data are deliberately outside the project scope.
 
 ## License
 
