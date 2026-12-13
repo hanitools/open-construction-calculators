@@ -2,7 +2,7 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 35 free calculators. The twenty-eight supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 36 free calculators. The twenty-nine supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
 
 - [Open the calculator directory](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
@@ -51,6 +51,8 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 [Open HOAI fee orientation for buildings](https://hanitools.github.io/open-construction-calculators/hani-plan-hoai.html). Official § 35 fee table, linear interpolation, selected § 34 building phases, a user-selected reference rate, expenses and editable VAT. Local cost-proposal handoff, not a legal fee determination.
 
+[Open the floor plan sketch](https://hanitools.github.io/open-construction-calculators/hani-plan-grundriss.html). Rectangular rooms, drag or exact position input, overlap detection, unique and shared geometric edges, 2D/isometric SVG, JSON and browser print/PDF; compatible with the public room model and area calculator. This is a schematic, not a CAD or measured wall plan.
+
 ## Shared material list
 
 [Open material list](https://hanitools.github.io/open-construction-calculators/materialliste.html). Collect estimated order quantities from the supplemental calculators, edit additional material items locally and transfer the list directly into supplier comparison. Quantity rounding for price comparison is explicit. This is a public calculator utility, not the commercial order or customer management system.
@@ -69,7 +71,7 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 ## Free and account-free
 
-All 35 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 35 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 36 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import and browser print/PDF; calculation tools provide CSV results and the floor plan sketch provides SVG exports. The directory groups all 36 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Developer resources
 

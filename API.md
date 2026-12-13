@@ -41,3 +41,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `hani-plan-cost.js` exports `normalizeCost`, `calculateCost`, `readCost`, `anonymousCost`, and `bgfTransfer` / `readBgfTransfer`. Calculate net budget scenarios using caller-provided rates and return integer cents with reconciled cost-group allocations. The separate fee-basis proposal is not a verified HOAI cost calculation.
 
 `hani-plan-hoai.js` exports `FEE_TABLE`, `BUILDING_PHASES`, `normalizeHoai`, `calculateHoai`, and a strictly bounded cost-proposal handoff. Integer cent outputs are based on statutory orienting values and selected building phases, not legal advice.
+
+`hani-plan-sketch.js` exports `sketchGeometry`, `sketchDrawing`, `addSketchRoom`, `moveSketchRoom` and `sketchExample` using the same versioned room model. Unique/shared/outer edge lengths are geometric schematic edges, null when rooms overlap; they are not verified physical wall quantities.

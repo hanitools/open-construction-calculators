@@ -33,6 +33,8 @@ const cut=await bundle('timber-cut','timber-cut.js');
 const material=await bundle('material-list','material-list.js');
 const visuals=await bundle('estimate-visuals','estimate-visuals.js');
 const plan=await bundle('hani-plan-model','hani-plan-model.js');
+const sketch=await bundle('hani-plan-sketch','hani-plan-sketch.js',{'./hani-plan-model.js':'./'+plan});
+await html('hani-plan-grundriss.html',await bundle('hani-plan-sketch-demo','hani-plan-sketch-demo.js',{'./hani-plan-sketch.js':'./'+sketch,'./hani-plan-model.js':'./'+plan}));
 const cost=await bundle('hani-plan-cost','hani-plan-cost.js',{'./hani-plan-model.js':'./'+plan});
 const hoai=await bundle('hani-plan-hoai','hani-plan-hoai.js',{'./hani-plan-model.js':'./'+plan});
 await html('hani-plan-hoai.html',await bundle('hani-plan-hoai-demo','hani-plan-hoai-demo.js',{'./hani-plan-hoai.js':'./'+hoai,'./supplier-costs.js':'./'+supplier}));
@@ -41,7 +43,7 @@ const zoning=await bundle('hani-plan-zoning','hani-plan-zoning.js',{'./hani-plan
 const stair=await bundle('hani-plan-stair','hani-plan-stair.js',{'./hani-plan-model.js':'./'+plan});
 await html('hani-plan-treppe.html',await bundle('hani-plan-stair-demo','hani-plan-stair-demo.js',{'./hani-plan-stair.js':'./'+stair,'./supplier-costs.js':'./'+supplier}));
 await html('hani-plan-grz.html',await bundle('hani-plan-grz-demo','hani-plan-grz-demo.js',{'./hani-plan-zoning.js':'./'+zoning,'./supplier-costs.js':'./'+supplier}));
-await html('hani-plan-flaechen.html',await bundle('hani-plan-areas-demo','hani-plan-areas-demo.js',{'./hani-plan-model.js':'./'+plan,'./hani-plan-cost.js':'./'+cost,'./supplier-costs.js':'./'+supplier}));
+await html('hani-plan-flaechen.html',await bundle('hani-plan-areas-demo','hani-plan-areas-demo.js',{'./hani-plan-sketch.js':'./'+sketch,'./hani-plan-model.js':'./'+plan,'./hani-plan-cost.js':'./'+cost,'./supplier-costs.js':'./'+supplier}));
 await html('index.html',await bundle('demo','demo.js',{"./index.js":"./"+library,"./estimate-visuals.js":"./"+visuals,"./material-list.js":"./"+material}));
 await html('kostenvergleich.html',await bundle('supplier-demo','supplier-demo.js',{"./supplier-costs.js":"./"+supplier,"./material-list.js":"./"+material}));
 await html('schichten-uwert.html',await bundle('thermal-demo','thermal-demo.js',{"./thermal-layers.js":"./"+thermal,"./supplier-costs.js":"./"+supplier}));

@@ -1,3 +1,4 @@
+import {SKETCH_TRANSFER_KEY} from './hani-plan-sketch.js';
 import {examplePlan,normalizePlan,calculateAreas,readPlan,anonymizePlan,PLAN_STORAGE_KEY,MAX_ROOMS} from './hani-plan-model.js';
 import {BGF_TRANSFER_KEY,bgfTransfer} from './hani-plan-cost.js';
 import {csvCell} from './supplier-costs.js';
@@ -22,7 +23,7 @@ const words={
 let draft=examplePlan(),initialMessage='',currentResult=null;
 if(lang==='en')draft.raeume.forEach((r,i)=>r.name=['Living room','Attic room','Balcony'][i]);
 function msg(s,error=false){$('message').textContent=s;$('message').className=error?'error':''}
-try{const share=new URLSearchParams(location.hash.slice(1)).get('plan');if(share){draft=readPlan(share);initialMessage=tr('Geteiltes Projekt geladen.','Shared project loaded.')}}catch{initialMessage=tr('Der geteilte Link ist ungültig.','The shared link is invalid.')}
+try{const share=new URLSearchParams(location.hash.slice(1)).get('plan');if(share){draft=readPlan(share);initialMessage=tr('Geteiltes Projekt geladen.','Shared project loaded.')}else{const transfer=sessionStorage.getItem(SKETCH_TRANSFER_KEY);if(transfer){sessionStorage.removeItem(SKETCH_TRANSFER_KEY);draft=readPlan(transfer);initialMessage=tr('Grundriss übernommen.','Floor plan transferred.')}}}catch{initialMessage=tr('Der geteilte Link ist ungültig.','The shared link is invalid.')}
 function friendly(e){
  const field=labelFor[e.field],n=field?tr(...field):'';
  if(e.code==='range'&&ranges[e.field]){const [a,b]=ranges[e.field];return n+': '+tr('Bitte einen Wert zwischen ','Enter a value between ')+fmt(a)+tr(' und ',' and ')+fmt(b)+'.'}

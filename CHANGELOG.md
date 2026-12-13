@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Hani Plan floor plan sketch with shared room model, rectangular room dragging, overlap detection, shared edge accounting, schematic isometric view, JSON/SVG export and area handoff.
+
 - Add HOAI building fee orientation with the § 35 fee table, linear interpolation, nine selectable § 34 building phases, reference-rate choice, expenses and editable VAT, plus local budget-proposal handoff.
 
 - Harden public startup: static crawlable directory, independent recovery notice and manual cache refresh, verified offline precache bytes, blank-navigation fallback and language-aware offline banner.
