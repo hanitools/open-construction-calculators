@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Correct living-area height allocation: uniformly clear heights below 1 m are excluded, 1 to below 2 m count half, and at least 2 m count in full. Separate explicit measured-subarea mode for varying ceiling heights; preserve legacy manually measured projects.
+
 - Add Hani Plan stair geometry calculator with adjustable target rise and step length, manual riser count, available run check, dimensioned SVG section and bilingual local project exports.
 
 - Add Hani Plan GRZ/GFZ calculator with user-defined limits, regular ancillary-coverage reference, rectangular SVG site sketch, bilingual UI and local project exports.

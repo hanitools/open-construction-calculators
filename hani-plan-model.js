@@ -2,6 +2,7 @@
 // A room's functional area classification and WoFlV eligibility are independent.
 // No geometry or name is sent to a server by this module.
 export const ROOM_TYPES=['wohnflaeche','nutzflaeche','verkehrsflaeche','technikflaeche'];
+export const HEIGHT_MODES=['uniform','partial'];
 export const LIVING_TYPES=['included','excluded','outdoor','unheated'];
 export const MAX_ROOMS=100;
 export const MODEL_VERSION=1;
@@ -22,17 +23,19 @@ export function normalizeRoom(r,index){
  if(!ROOM_TYPES.includes(r.kategorie))fail('category','kategorie',index);
  const wohnart=r.wohnart??(r.kategorie==='wohnflaeche'?'included':'excluded');
  if(!LIVING_TYPES.includes(wohnart))fail('category','wohnart',index);
+ const unter1=decimal(r.unter1??0,0,10000,'unter1',index),unter2=decimal(r.unter2??0,0,10000,'unter2',index);
+ // Legacy version-1 files used manual deductions without an explicit mode.
+ const hoehenmodus=r.hoehenmodus??(unter1>0||unter2>0?'partial':'uniform');
+ if(!HEIGHT_MODES.includes(hoehenmodus))fail('category','hoehenmodus',index);
  const room={
   id:name(r.id,'id',index,64),name:name(r.name,'name',index),kategorie:r.kategorie,
   x:decimal(r.x,-1000,1000,'x',index),y:decimal(r.y,-1000,1000,'y',index),
   breite:decimal(r.breite,.1,100,'breite',index),tiefe:decimal(r.tiefe,.1,100,'tiefe',index),
-  hoehe:decimal(r.hoehe,.1,20,'hoehe',index),wohnart,
-  unter1:decimal(r.unter1??0,0,10000,'unter1',index),
-  unter2:decimal(r.unter2??0,0,10000,'unter2',index),
+  hoehe:decimal(r.hoehe,.1,20,'hoehe',index),wohnart,hoehenmodus,unter1,unter2,
   balkonProzent:decimal(r.balkonProzent??25,0,50,'balkonProzent',index)
  };
  const a=room.breite*room.tiefe;
- if(room.unter1+room.unter2>a+1e-8)fail('subareas','unter2',index);
+ if(room.wohnart==='included'&&room.hoehenmodus==='partial'&&room.unter1+room.unter2>a+1e-8)fail('subareas','unter2',index);
  return room;
 }
 export function normalizePlan(value){
@@ -47,9 +50,14 @@ export function calculateAreas(input){
   const area=r.breite*r.tiefe;
   // Height-based partial areas are disjoint and measured by the user.
   // Outdoor and unheated cases have a separate allocation, never double-discounted.
-  const living=r.wohnart==='excluded'?0:r.wohnart==='outdoor'?area*r.balkonProzent/100:r.wohnart==='unheated'?area*.5:Math.max(0,area-r.unter1-r.unter2*.5);
+  // For a uniformly high room, § 4 WoFlV height tiers apply to the whole footprint.
+  // For sloped/variable ceilings, measured non-overlapping subareas take precedence;
+  // the schematic room height is not applied a second time.
+  const effectiveUnder1=r.wohnart==='included'?(r.hoehenmodus==='partial'?r.unter1:r.hoehe<1?area:0):0;
+  const effectiveUnder2=r.wohnart==='included'?(r.hoehenmodus==='partial'?r.unter2:r.hoehe>=1&&r.hoehe<2?area:0):0;
+  const living=r.wohnart==='excluded'?0:r.wohnart==='outdoor'?area*r.balkonProzent/100:r.wohnart==='unheated'?area*.5:Math.max(0,area-effectiveUnder1-effectiveUnder2*.5);
   const dinType=r.wohnart==='outdoor'?'outdoor':r.kategorie==='technikflaeche'?'tf':r.kategorie==='verkehrsflaeche'?'vf':'nuf';
-  return {id:r.id,name:r.name,kategorie:r.kategorie,wohnart:r.wohnart,area:round6(area),livingArea:round6(living),deduction:round6(area-living),dinType,perimeter:round6(2*(r.breite+r.tiefe))};
+  return {id:r.id,name:r.name,kategorie:r.kategorie,wohnart:r.wohnart,hoehenmodus:r.hoehenmodus,effectiveUnder1:round6(effectiveUnder1),effectiveUnder2:round6(effectiveUnder2),area:round6(area),livingArea:round6(living),deduction:round6(area-living),dinType,perimeter:round6(2*(r.breite+r.tiefe))};
  });
  const sum=(key,predicate=()=>true)=>round6(rows.filter(predicate).reduce((s,r)=>s+r[key],0));
  const nuf=sum('area',r=>r.dinType==='nuf'),tf=sum('area',r=>r.dinType==='tf'),vf=sum('area',r=>r.dinType==='vf');
@@ -63,9 +71,9 @@ export function readPlan(raw){
 }
 export function examplePlan(){
  return {version:1,projekt:'Beispiel / Example',konstruktionsProzent:0,raeume:[
-  {id:'r1',name:'Wohnen',kategorie:'wohnflaeche',x:0,y:0,breite:5,tiefe:4,hoehe:2.5,wohnart:'included',unter1:0,unter2:0,balkonProzent:25},
-  {id:'r2',name:'Dachzimmer',kategorie:'wohnflaeche',x:5,y:0,breite:4,tiefe:3,hoehe:2.5,wohnart:'included',unter1:4,unter2:4,balkonProzent:25},
-  {id:'r3',name:'Balkon',kategorie:'wohnflaeche',x:0,y:4,breite:3,tiefe:2,hoehe:2.5,wohnart:'outdoor',unter1:0,unter2:0,balkonProzent:25}
+  {id:'r1',name:'Wohnen',kategorie:'wohnflaeche',x:0,y:0,breite:5,tiefe:4,hoehe:2.5,wohnart:'included',hoehenmodus:'uniform',unter1:0,unter2:0,balkonProzent:25},
+  {id:'r2',name:'Dachzimmer',kategorie:'wohnflaeche',x:5,y:0,breite:4,tiefe:3,hoehe:2.5,wohnart:'included',hoehenmodus:'partial',unter1:4,unter2:4,balkonProzent:25},
+  {id:'r3',name:'Balkon',kategorie:'wohnflaeche',x:0,y:4,breite:3,tiefe:2,hoehe:2.5,wohnart:'outdoor',hoehenmodus:'uniform',unter1:0,unter2:0,balkonProzent:25}
  ]};
 }
 export function anonymizePlan(value){
