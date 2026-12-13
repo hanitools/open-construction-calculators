@@ -36,6 +36,8 @@ const spec={
  jointSealant:[['cartridges','Fugendichtstoffkartuschen','Sealant cartridges','Stk','cartridgeMl','ml']],
  wallpaper:[['rolls','Tapetenrollen','Wallpaper rolls','Stk','rollLengthM','m']],
  decking:[['orderBoards','Terrassendielen','Decking boards','Stk','boardLengthM','m']],
+ skirting:[['stockCount','Sockelleisten','Skirting boards','Stk','stockLengthM','m']],
+ gutter:[['stockCount','Dachrinnenstücke','Gutter lengths','Stk','stockLengthM','m'],['connectors','Rinnenverbinder ohne Reserve','Gutter connectors excl. reserve','Stk'],['brackets','Rinnenhalter ohne Reserve','Gutter brackets excl. reserve','Stk']],
  fence:[['orderPanels','Zaunfelder inkl. Reserve','Fence panels incl. reserve','Stk'],['posts','Pfosten ohne Reserve','Posts excl. reserve','Stk']]
 };
 export function estimateMaterialRows(key,data,result,lang='de'){

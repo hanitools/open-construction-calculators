@@ -2,14 +2,14 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** 28 free calculators. The twenty-one supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
+**Status:** 30 free calculators. The twenty-three supplemental estimators (including the supplier, multilayer and timber-cut tools) and the seven original HaniTools calculator applications are available independently of the commercial software.
 
 - [Open the calculator directory](https://hanitools.github.io/open-construction-calculators/)
 - [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
 - [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
 - [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
 
-The original calculators use React/Vite. Their editable source is in [original-source/](original-source/) with all files, tests, license and build instructions. A matching ZIP is also available. The compiled browser files are included for GitHub Pages. The eighteen single-form supplemental estimators are in the root JavaScript library, and the advanced supplier, multilayer and timber-cut tools have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
+The original calculators use React/Vite. Their editable source is in [original-source/](original-source/) with all files, tests, license and build instructions. A matching ZIP is also available. The compiled browser files are included for GitHub Pages. The twenty single-form supplemental estimators are in the root JavaScript library, and the advanced supplier, multilayer and timber-cut tools have their own modules. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -33,6 +33,8 @@ The original calculators use React/Vite. Their editable source is in [original-s
 | Wallpaper | wallpaper |
 | Decking boards | decking |
 | Straight fence panels | fence |
+| Skirting boards | skirting |
+| Straight gutter quantities | gutter |
 | Multi-position supplier comparison | compareSuppliers (supplier-costs.js) |
 | Multilayer U-value comparison | compareAssemblies (thermal-layers.js) |
 | Timber cutting plan | planTimberCuts (timber-cut.js) |
@@ -55,7 +57,7 @@ The original calculators use React/Vite. Their editable source is in [original-s
 
 ## Free and account-free
 
-All 28 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 28 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
+All 30 calculators can be used without an account. The supplemental calculators support local draft storage, JSON project export/import, CSV results and browser print/PDF. The directory groups all 30 calculators by trade and supports search in German and English. Each supplemental calculator explains the calculation formula. Concrete, excavation, decking, wallpaper and fence include dimensioned schematic previews with SVG export. Data processing runs in the browser. After one successful online load, the static project files are cached for offline use. A status message indicates when the cache is ready. Installation as a web app depends on the browser and operating system. The original calculators provide their own project files, local drafts and available CAD/CSV exports.
 
 ## Developer resources
 

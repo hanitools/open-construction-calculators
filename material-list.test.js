@@ -12,3 +12,6 @@ test('invalid quantities and too many rows rejected',()=>{assert.throws(()=>appe
 test('local storage uses the list-specific key',()=>{let map=new Map();const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};assert.deepEqual(loadStoredMaterialList(storage),emptyMaterialList());const p=appendMaterialRows(emptyMaterialList(),[row]);saveStoredMaterialList(storage,p);assert.ok(map.has(MATERIAL_LIST_KEY));assert.deepEqual(loadStoredMaterialList(storage),p)});
 
 test('calculated quantities omit floating point display artifacts',()=>assert.equal(estimateMaterialRows('concrete',{}, {orderM3:3.1500000000000004})[0].quantity,3.15));
+
+test('skirting transfer includes stock length',()=>{const rows=estimateMaterialRows('skirting',{stockLengthM:2.5},{stockCount:7});assert.equal(rows[0].quantity,7);assert.equal(rows[0].note,'2.5 m je Einheit')});
+test('gutter transfer includes three separate positions and no reserve on fittings',()=>{const rows=estimateMaterialRows('gutter',{stockLengthM:3},{stockCount:5,connectors:3,brackets:25},'en');assert.deepEqual(rows.map(r=>r.quantity),[5,3,25]);assert.ok(rows[1].name.includes('excl. reserve'))});

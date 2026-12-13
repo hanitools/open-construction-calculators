@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add skirting and straight gutter material estimates with bilingual descriptions and material list transfer.
+- Correct stock rounding at numerical boundaries and ensure positive material quantities require at least one package.
+
 ## 0.2.4 — 2026-12-13
 
 - Add contribution templates, website integration guidance and explicit offline update control.

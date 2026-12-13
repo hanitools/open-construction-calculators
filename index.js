@@ -25,7 +25,7 @@ function packs(quantity, size) {
   const raw = quantity/size;
   const nearest = Math.round(raw);
   if (!Number.isFinite(raw) || raw > Number.MAX_SAFE_INTEGER) throw new RangeError('Package count exceeds safe range');
-  return Math.max(0, Math.abs(raw-nearest) <= Number.EPSILON*Math.max(1,raw)*4 ? nearest : Math.ceil(raw));
+  return Math.max(quantity>0?1:0, Math.abs(raw-nearest) <= Number.EPSILON*Math.max(1,raw)*4 ? nearest : Math.ceil(raw));
 }
 export function concrete({length,width,thickness,reservePercent=0}) {
   const netM3=pos(length,'length')*pos(width,'width')*pos(thickness,'thickness');
@@ -56,7 +56,9 @@ export function timber({pieceLength,pieceCount,stockLength,reservePercent=0}) {
   if(!Number.isSafeInteger(pieceCount)) throw new RangeError('pieceCount must be an integer');
   if(pieceLength>stockLength) throw new RangeError('Required piece exceeds available stock length');
   const netM=pieceLength*pieceCount, orderPieces=packs(reserve(pieceCount,reservePercent),1);
-  const piecesPerStock=Math.floor(stockLength/pieceLength);
+  const ratio=stockLength/pieceLength, nearest=Math.round(ratio);
+  const piecesPerStock=Math.abs(ratio-nearest)<=Number.EPSILON*Math.max(1,ratio)*4?nearest:Math.floor(ratio);
+  if(!Number.isSafeInteger(piecesPerStock)||piecesPerStock<1) throw new RangeError('Invalid pieces per stock');
   const stockCount=packs(orderPieces,piecesPerStock);
   return {netM,orderPieces,piecesPerStock,stockCount,purchasedM:stockCount*stockLength};
 }
@@ -155,4 +157,24 @@ export function fence({lengthM,maxPanelWidthM,gateWidthM=0,reservePercent=0}) {
   const netM=length-gate,panels=packs(netM,panelWidth),orderPanels=packs(reserve(panels,reservePercent),1);
   // One gate at the end of a straight run; one extra post closes the gate.
   return {netM,panels,orderPanels,posts:panels+1+(gate>0?1:0),panelWidthM:netM/panels};
+}
+
+
+/** Aggregate skirting length estimate for measured wall runs, not a cut plan. */
+export function skirting({wallLengthM,openingLengthM=0,stockLengthM,reservePercent=0}) {
+  const wall=pos(wallLengthM,'wallLengthM'),opening=nonneg(openingLengthM,'openingLengthM'),stock=pos(stockLengthM,'stockLengthM');
+  if(opening>wall) throw new RangeError('Deductions exceed wall length');
+  const netM=wall-opening,orderM=reserve(netM,reservePercent),stockCount=packs(orderM,stock);
+  const purchasedM=stockCount*stock;
+  if(!Number.isFinite(purchasedM)) throw new RangeError('Quantity overflow');
+  return {netM,orderM,stockCount,purchasedM};
+}
+/** Straight gutter material estimate; spacing must come from the selected system. */
+export function gutter({runLengthM,stockLengthM,maxBracketSpacingM,reservePercent=0}) {
+  const netM=pos(runLengthM,'runLengthM'),stock=pos(stockLengthM,'stockLengthM'),spacing=pos(maxBracketSpacingM,'maxBracketSpacingM');
+  const orderM=reserve(netM,reservePercent),stockCount=packs(orderM,stock);
+  const installedSections=packs(netM,stock),connectors=installedSections-1;
+  const brackets=packs(netM,spacing)+1,purchasedM=stockCount*stock;
+  if(!Number.isSafeInteger(brackets)||!Number.isFinite(purchasedM)) throw new RangeError('Quantity overflow');
+  return {netM,orderM,stockCount,purchasedM,connectors,brackets};
 }

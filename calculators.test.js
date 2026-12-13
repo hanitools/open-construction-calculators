@@ -34,3 +34,12 @@ test('decking: internal gaps and counts',()=>{const r=decking({deckLengthM:3,dec
 test('decking: enforce stock length',()=>assert.throws(()=>decking({deckLengthM:4,deckWidthM:1,boardLengthM:3.6,boardWidthMm:145,gapMm:5}),RangeError));
 test('fence: end gate and panel spacing',()=>{const r=fence({lengthM:10,maxPanelWidthM:2,gateWidthM:1,reservePercent:10});assert.equal(r.panels,5);assert.equal(r.orderPanels,6);assert.equal(r.posts,7);near(r.panelWidthM,1.8)});
 test('fence: reject full length gate',()=>assert.throws(()=>fence({lengthM:5,maxPanelWidthM:2,gateWidthM:5}),RangeError));
+
+import {skirting,gutter} from './index.js';
+test('skirting: deductions, reserve and stock lengths',()=>{const r=skirting({wallLengthM:18,openingLengthM:2,stockLengthM:2.5,reservePercent:5});near(r.netM,16);near(r.orderM,16.8);assert.equal(r.stockCount,7);near(r.purchasedM,17.5)});
+test('skirting: full deduction allowed, excessive deduction rejected',()=>{assert.equal(skirting({wallLengthM:3,openingLengthM:3,stockLengthM:2}).stockCount,0);assert.throws(()=>skirting({wallLengthM:3,openingLengthM:4,stockLengthM:2}),RangeError)});
+test('gutter: stock reserve, connectors and nominal brackets',()=>{const r=gutter({runLengthM:12,stockLengthM:3,maxBracketSpacingM:.5,reservePercent:5});assert.equal(r.stockCount,5);assert.equal(r.connectors,3);assert.equal(r.brackets,25)});
+test('gutter: partial stock and spacing round up',()=>{const r=gutter({runLengthM:3.1,stockLengthM:3,maxBracketSpacingM:.5});assert.equal(r.stockCount,2);assert.equal(r.connectors,1);assert.equal(r.brackets,8)});
+test('gutter: invalid spacing rejected',()=>assert.throws(()=>gutter({runLengthM:12,stockLengthM:3,maxBracketSpacingM:0}),RangeError));
+test('timber: decimal stock ratio should not undercount',()=>assert.equal(timber({pieceLength:.1,pieceCount:3,stockLength:.3}).stockCount,1));
+test('positive sub-epsilon quantity requires one pack',()=>assert.equal(floorCovering({area:1e-20,packM2:1}).packages,1));

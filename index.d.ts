@@ -17,3 +17,5 @@ export declare function jointSealant(input:ReserveInput & {lengthM:number;widthM
 export declare function wallpaper(input:ReserveInput & {wallLengthM:number;wallHeightM:number;rollLengthM:number;rollWidthM:number;trimMm?:number;repeatMm?:number}):{netM2:number;cutLength:number;strips:number;orderStrips:number;stripsPerRoll:number;rolls:number};
 export declare function decking(input:ReserveInput & {deckLengthM:number;deckWidthM:number;boardLengthM:number;boardWidthMm:number;gapMm:number}):{netM2:number;boards:number;orderBoards:number;purchasedM:number};
 export declare function fence(input:ReserveInput & {lengthM:number;maxPanelWidthM:number;gateWidthM?:number}):{netM:number;panels:number;orderPanels:number;posts:number;panelWidthM:number};
+export declare function skirting(input:ReserveInput & {wallLengthM:number;openingLengthM?:number;stockLengthM:number}):{netM:number;orderM:number;stockCount:number;purchasedM:number};
+export declare function gutter(input:ReserveInput & {runLengthM:number;stockLengthM:number;maxBracketSpacingM:number}):{netM:number;orderM:number;stockCount:number;purchasedM:number;connectors:number;brackets:number};

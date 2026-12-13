@@ -22,6 +22,8 @@ The following estimates use project-specific inputs. Default values are examples
 | Wallpaper | ceil(wall length ÷ roll width), cut length rounded up to repeat, floor(roll length ÷ cut length) | continuous wall run, equal-height drops and straight repeat |
 | Decking | ceil((deck width + gap) ÷ (board width + gap)) | continuous equal-length boards; n−1 internal gaps |
 | Fence | ceil((fence length − end gate width) ÷ maximum panel width); posts = panels + 1 (+1 for end gate) | straight run, gate at end; no load or foundation calculation |
+| Skirting | ceil((wall length − deductions) × reserve factor ÷ stock length) | aggregate length estimate, cuts and corners separate |
+| Gutter | ceil(run length × reserve factor ÷ stock length); connectors = ceil(run length ÷ stock length) − 1; brackets = ceil(run length ÷ input max spacing) + 1 | one straight run, no laps, hydraulic sizing or system-specific fixing design |
 
 See the original source archive for project-specific details and tests for the seven original calculators.
 
