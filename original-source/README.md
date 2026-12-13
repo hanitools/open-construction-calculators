@@ -44,3 +44,7 @@ Der Rechnerquellcode steht unter der [MIT-Lizenz](LICENSE). Browser-Bibliotheken
 ## GitHub Pages
 
 `npm run build:pages` builds a static single-entry version for a GitHub project subpath. Copy every top-level file from `dist/` to the Pages folder and rename the generated `index.html` to `original.html`. Copy `dist/.vite/license.md` to `BROWSER-LIZENZEN.md`. Links for the seven calculators use a query route in this build. The default standalone build keeps all original URL paths. Calculations and exports are unchanged.
+
+## Trockenbau-Erweiterung
+
+Die W111-Trennwand ist die Voreinstellung für neue Projekte. Freistehende Vorsatzschalen können ein- oder zweilagig mit nur einer beplankten Wandseite geschätzt werden. Gespeicherte W112- und andere bestehende Projekte behalten ihre Auswahl. Für Vorsatzschalen wird kein geprüfter Herstelleraufbau oder Spachtelverbrauch behauptet.

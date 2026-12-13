@@ -254,7 +254,7 @@ function CalculatorBody({  headingProps }) {
             ))}
           </div>
           <Select label="Berechnungsart" value={shapeMode} onChange={setShapeMode} options={[{value:'manual',label:'Fläche und Kantenlängen eingeben'},{value:'gable',label:'Satteldach aus Länge, Spannweite und Neigung'}]}/>
-          {measured&&<><Field label="Dachlänge / First (m)" value={roofLength} onChange={setRoofLength} min={.5} max={1000} step={.1}/><Field label="Spannweite (m)" value={roofSpan} onChange={setRoofSpan} min={.5} max={1000} step={.1}/><Field label="Dachneigung (Grad)" value={roofPitch} onChange={setRoofPitch} min={5} max={75} step={1}/></>}
+          {measured&&<><Field label="Dachlänge / First (m)" value={roofLength} onChange={setRoofLength} min={.5} max={1000} step={.01}/><Field label="Spannweite (m)" value={roofSpan} onChange={setRoofSpan} min={.5} max={1000} step={.01}/><Field label="Dachneigung (Grad)" value={roofPitch} onChange={setRoofPitch} min={5} max={75} step={1}/></>}
           {!measured&&<>
           <Field label="Brutto-Dachfläche geneigt (m²)" value={flaeche} onChange={setFlaeche} min={1} max={10000} step={1} />
           <Field label="First (lfm)" value={first} onChange={setFirst} min={0} max={10000} step={0.5} />

@@ -507,7 +507,7 @@ function Stufentabelle({ stufen, grundPlattenStk, grunddMm, baseMaterial, ground
             </tr>
           ))}
           <tr style={{ background: "#dbeafe" }}>
-            <td style={cellStyle} colSpan={2}><b>Gefälldämmung gesamt</b></td>
+            <td style={cellStyle} colSpan={2}><b>Gefälledämmung gesamt</b></td>
             <td style={cellStyle}><b style={{ fontSize: 15 }}>{gesamtStk} Stk</b></td>
           </tr>
         </tbody>

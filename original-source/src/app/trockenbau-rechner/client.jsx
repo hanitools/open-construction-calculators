@@ -23,6 +23,8 @@ const F_KLASSEN = [
     konstruktion: "W113", lagen: 3, plate: "Knauf Diamant 12,5 mm gemäß Systemblatt", note: "Dreilagige Metallständerwand. W113-P1 wird mit 3 × 12,5 mm Diamant je Seite beschrieben." },
   { value: "w118", label: "Knauf W118 — Sicherheitswand RC2/RC3",
     konstruktion: "W118", lagen: 2, plate: "Knauf Diamant / Diamant Steel gemäß Systemvariante", note: "Sicherheitswand: Aufbau und Plattenkombination unterscheiden sich je RC- und Systemvariante." },
+  {value:"lining1",label:"Freistehende Vorsatzschale — einlagig",konstruktion:"Vorsatzschale",lagen:1,sides:1,plate:"Gipsplatte gemäß Projektvorgabe",note:"Einseitig beplanktes, freistehendes CW/UW-Ständerwerk. Unabhängige Mengenschätzung, kein geprüfter Herstelleraufbau."},
+  {value:"lining2",label:"Freistehende Vorsatzschale — zweilagig",konstruktion:"Vorsatzschale",lagen:2,sides:1,plate:"Gipsplatte gemäß Projektvorgabe",note:"Einseitig zweilagig beplankt. Keine direkt befestigte Vorsatzschale und kein geprüfter Schall- oder Brandschutznachweis."},
 ];
 
 const PROFIL_CWUW = [
@@ -51,9 +53,12 @@ function CalculatorBody({  headingProps }) {
   const [reservePercent, setReservePercent] = useCalculatorInput('reservePercent');
   const plateAreaM2 = 1.25 * plateLengthM;
   const k = F_KLASSEN.find(f => f.value === klasse);
+  const sides=k?.sides??2;
+  const sideText=sides===1?'einseitig':'beidseitig';
+  const lining=sides===1;
   const filler = useMemo(() => drywallFillerEstimate(flaeche, klasse, fillerRateOverride), [flaeche, klasse, fillerRateOverride]);
   const fillerBasis = filler?.fromReference ? "Knauf Uniflott, K4604_DSP.de, Q2/HRAK" : "Eigene Vorgabe aus dem Projekt";
-  const area = useMemo(() => drywallAreaEstimate({grossAreaM2:flaeche,heightM:hoehe,layers:k?.lagen,plateLengthM,openingsAreaM2,reservePercent}), [flaeche,hoehe,k,plateLengthM,openingsAreaM2,reservePercent]);
+  const area = useMemo(() => drywallAreaEstimate({grossAreaM2:flaeche,heightM:hoehe,layers:k?.lagen,sides,plateLengthM,openingsAreaM2,reservePercent}), [flaeche,hoehe,k,sides,plateLengthM,openingsAreaM2,reservePercent]);
   const valid = Boolean(area) && within(flaeche, 0.1, 10000) && within(hoehe, 0.5, 10) && Boolean(k) && within(plateLengthM,1,4) && (fillerRateOverride === 0 || within(fillerRateOverride,.05,10)) && ["50","75","100"].includes(profil);
   const positionen = useMemo(() => {
     if (!valid) return [];
@@ -64,48 +69,48 @@ function CalculatorBody({  headingProps }) {
     const cwLfm = area.cwLengthM;
     const uwLfm = area.uwLengthM;
     // Edge details cannot be inferred from a total opening area: keep these gross estimates.
-    const schrauben = ceilQuantity(f * 2 * k.lagen * 16);
+    const schrauben = ceilQuantity(f * sides * k.lagen * 16);
     const mw = withMW ? area.insulationAreaM2 : 0;
 
     const out = [
-      { kat: "Beplankung", bez: `${k.plate} (Konstruktion ${k.konstruktion}, ${k.lagen}-lagig beidseitig)`,
+      { kat: "Beplankung", bez: `${k.plate} (Konstruktion ${k.konstruktion}, ${k.lagen}-lagig ${sideText})`,
         menge: platteStk, einheit: "Stk", basis: `${fmt(platteQm, 1)} m² ÷ ${fmt(plateAreaM2, 3)} m² pro Platte (1,25 × ${fmt(plateLengthM, 2)} m)` },
-      { kat: "Profil",     bez: `Knauf CW-Profil ${profil} mm`,
+      { kat: "Profil",     bez: `${lining?'':'Knauf '}CW-Profil ${profil} mm`,
         menge: cwLfm, einheit: "lfm", basis: `Achsmaß ${ACHSMASS_M*100} cm einschließlich Randständern bei ${fmt(breite,1)} m Länge × ${h} m Höhe` },
-      { kat: "Profil",     bez: `Knauf UW-Profil ${profil} mm (Boden + Decke)`,
+      { kat: "Profil",     bez: `${lining?'':'Knauf '}UW-Profil ${profil} mm (Boden + Decke)`,
         menge: uwLfm, einheit: "lfm", basis: `2 × ${fmt(breite,1)} m Wandlänge (oben + unten)` },
-      { kat: "Befestigung", bez: "Knauf Schnellbauschrauben gemäß Plattenlage und Systemblatt",
+      { kat: "Befestigung", bez: lining?"Schnellbauschrauben gemäß Projektvorgabe":"Knauf Schnellbauschrauben gemäß Plattenlage und Systemblatt",
         menge: schrauben, einheit: "Stk", basis: `~16 Stk/m² Brutto-Wandfläche pro Lage je Seite` },
       ...(filler ? [{ kat: "Spachtel", bez: filler.fromReference ? "Knauf Uniflott – Q2" : "Fugenspachtel gemäß Projektvorgabe",
-        menge: filler.quantityKg, einheit: "kg", basis: `${fmt(filler.rate, 2)} kg/m² Brutto-Wandfläche für beide Seiten zusammen` }] : []),
-      { kat: "Spachtel",   bez: "Knauf Fugenband Kurt — Bewehrungsband",
-        menge: ceilQuantity(f * 2 * 1.3), einheit: "lfm", basis: "ca. 1,3 lfm/m² Brutto-Wandfläche beidseitig" },
+        menge: filler.quantityKg, einheit: "kg", basis: `${fmt(filler.rate, 2)} kg/m² Brutto-Wandfläche für die gesamte gewählte Beplankung` }] : []),
+      { kat: "Spachtel",   bez: lining?"Fugenband gemäß Projektvorgabe":"Knauf Fugenband Kurt — Bewehrungsband",
+        menge: ceilQuantity(f * sides * 1.3), einheit: "lfm", basis: `ca. 1,3 lfm/m² Brutto-Wandfläche ${sideText}` },
     ];
     if (withMW) {
-      out.push({ kat: "Dämmung", bez: `Knauf Insulation Mineralwolle (Wandfüllung ${profil} mm)`,
+      out.push({ kat: "Dämmung", bez: `${lining?'':'Knauf Insulation '}Mineralwolle (Ständerraum ${profil} mm)`,
         menge: mw, einheit: "m²", basis: `Netto-Wandfläche + ${fmt(reservePercent)} % Reserve — Systemanforderungen prüfen` });
     }
     const plans = [
-      {net:area.boardAreaM2,reservePercent,packageSize:plateAreaM2,unit:'m²',orderUnit:'Stk',source:'Geometrischer Flächenansatz für beidseitige Plattenlagen; keine Verschnittoptimierung',basis:`${fmt(area.netAreaM2,2)} m² Netto-Wandfläche × 2 Seiten × ${k.lagen} Lage${k.lagen===1?'':'n'}; ${fmt(reservePercent)} % Plattenreserve. Öffnungslaibungen sind separat zu planen. Die ausgewiesenen Stück basieren auf 1,25 × ${fmt(plateLengthM,2)} m = ${fmt(plateAreaM2,3)} m² je Platte, ohne Packungs- oder Zuschnittplanung.`},
+      {net:area.boardAreaM2,reservePercent,packageSize:plateAreaM2,unit:'m²',orderUnit:'Stk',source:'Geometrischer Flächenansatz für die gewählten Plattenlagen; keine Verschnittoptimierung',basis:`${fmt(area.netAreaM2,2)} m² Netto-Wandfläche ${sides===1?'× 1 Seite':'× 2 Seiten'} × ${k.lagen} Lage${k.lagen===1?'':'n'}; ${fmt(reservePercent)} % Plattenreserve. Öffnungslaibungen sind separat zu planen. Die ausgewiesenen Stück basieren auf 1,25 × ${fmt(plateLengthM,2)} m = ${fmt(plateAreaM2,3)} m² je Platte, ohne Packungs- oder Zuschnittplanung.`},
       {net:cwLfm,unit:'lfm',orderUnit:'lfm',quantityLabel:'Systemansatz (ohne Lieferlängen)',source:'Achsmaß- und Randständeransatz, keine bestätigte Profil-Stückliste',basis:`${fmt(breite,2)} m Wandlänge: Ständer im Achsmaß ${fmt(ACHSMASS_M*100,1)} cm einschließlich zwei Randständern × ${fmt(h,2)} m Höhe. Brutto-Grundraster ohne Abzug von Öffnungen; zusätzliche Tür-/Fensterständer, Stürze, Lieferlängen, Stöße und statische Anforderungen sind nicht eingeplant.`},
       {net:uwLfm,unit:'lfm',orderUnit:'lfm',quantityLabel:'Systemansatz (ohne Lieferlängen)',source:'Geometrischer Ansatz für Boden- und Deckenanschluss, keine bestätigte Profil-Stückliste',basis:`2 × ${fmt(breite,2)} m Wandlänge für UW oben und unten. Kein Abzug für Türen. Öffnungsrahmen, Stürze, Lieferlängen, Stöße und Anschlüsse sind gesondert zu planen.`},
-      {net:f*2*k.lagen*16,unit:'Stk',orderUnit:'Stk',source:'Pauschaler Richtwert je Plattenlage und Wandseite, keine Systemfreigabe',basis:`${fmt(f,2)} m² × 2 Seiten × ${k.lagen} Lage${k.lagen===1?'':'n'} × 16 Stück/m². Auf ganze Schrauben gerundet; Schraubabstände, Randzonen und Packungsgrößen nach Systemblatt prüfen.`},
-      ...(filler ? [{net:filler.netKg,unit:'kg',orderUnit:'kg',source:fillerBasis,basis:`${fmt(f,2)} m² × ${fmt(filler.rate,2)} kg/m² für die gesamte Beplankung auf beiden Wandseiten. Auf volle kg gerundet. Bruttoansatz ohne Öffnungsabzug; Zusatzbedarf an Öffnungskanten, Randanschlussfugen und höhere Oberflächengüten getrennt berücksichtigen.`}] : []),
-      {net:f*2*1.3,unit:'lfm',orderUnit:'lfm',source:'Pauschaler Fugenband-Richtwert für beide Wandseiten, keine Fugenplanung',basis:`${fmt(f,2)} m² × 2 Seiten × 1,3 lfm/m². Auf volle Laufmeter gerundet; Plattenformat, Öffnungen und tatsächliche Fugenlängen prüfen.`},
+      {net:f*sides*k.lagen*16,unit:'Stk',orderUnit:'Stk',source:'Pauschaler Richtwert je Plattenlage und Wandseite, keine Systemfreigabe',basis:`${fmt(f,2)} m² ${sides===1?'× 1 Seite':'× 2 Seiten'} × ${k.lagen} Lage${k.lagen===1?'':'n'} × 16 Stück/m². Auf ganze Schrauben gerundet; Schraubabstände, Randzonen und Packungsgrößen nach Systemblatt prüfen.`},
+      ...(filler ? [{net:filler.netKg,unit:'kg',orderUnit:'kg',source:fillerBasis,basis:`${fmt(f,2)} m² × ${fmt(filler.rate,2)} kg/m² für die gesamte Beplankung auf den gewählten Wandseiten. Auf volle kg gerundet. Bruttoansatz ohne Öffnungsabzug; Zusatzbedarf an Öffnungskanten, Randanschlussfugen und höhere Oberflächengüten getrennt berücksichtigen.`}] : []),
+      {net:f*sides*1.3,unit:'lfm',orderUnit:'lfm',source:'Pauschaler Fugenband-Richtwert je beplankte Wandseite, keine Fugenplanung',basis:`${fmt(f,2)} m² ${sides===1?'× 1 Seite':'× 2 Seiten'} × 1,3 lfm/m². Auf volle Laufmeter gerundet; Plattenformat, Öffnungen und tatsächliche Fugenlängen prüfen.`},
       ...(withMW?[{net:area.netAreaM2,reservePercent,unit:'m²',orderUnit:'m²',source:'Flächenansatz für die Wandfüllung, keine Zuschnitt- oder Packungsplanung',basis:`${fmt(area.netAreaM2,2)} m² Netto-Wandfläche + ${fmt(reservePercent)} % Reserve. Auf volle m² gerundet; Dämmstoffdicke, Zuschnitte und erforderliche System-/Schallschutzanforderungen gesondert prüfen.`}]:[]),
     ];
     return out.map((row,i)=>({...row,quantityBreakdown:quantityBreakdown({...plans[i],orderQuantity:row.menge})}));
-  }, [flaeche, hoehe, profil, withMW, k, valid, filler, fillerBasis, plateLengthM, plateAreaM2, area, reservePercent]);
+  }, [flaeche, hoehe, profil, withMW, k, valid, filler, fillerBasis, plateLengthM, plateAreaM2, area, reservePercent, sides, sideText, lining]);
 
 
   return (
     <main className="calculator-page" style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 16px", fontFamily: "system-ui, sans-serif" }}>
       <header style={{ marginBottom: 24 }}>
         <a href={publicHref("/")} style={{ color: "#0c4a6e", textDecoration: "none", fontSize: 14 }}>← Alle Bedarfsrechner</a>
-        <h1 {...headingProps} style={{ fontSize: 32, margin: "12px 0 6px", lineHeight: 1.2 }}>Trockenbau-Rechner — Knauf W111 bis W118</h1>
+        <h1 {...headingProps} style={{ fontSize: 32, margin: "12px 0 6px", lineHeight: 1.2 }}>Trockenbau-Rechner — Trennwände &amp; Vorsatzschalen</h1>
         <p style={{ color: "#555", fontSize: 15, margin: 0 }}>
           Mengen für typische Knauf-Metallständerwände W111 (einlagig), W112 (zweilagig), W113 (dreilagig)
-          und W118 (Sicherheitswand). Pro m² Wandfläche: Platten, UW/CW-Profile, Mineralwolle, Schrauben und Fugenspachtel.
+          und W118 (Sicherheitswand) sowie herstellerunabhängige freistehende Vorsatzschalen. Pro m² Wandfläche: Platten, UW/CW-Profile, Mineralwolle, Schrauben und Fugenspachtel.
         </p>
       </header>
 
@@ -113,12 +118,12 @@ function CalculatorBody({  headingProps }) {
 
       {valid && <p><b>Rechenansatz:</b> {fmt(flaeche, 2)} m² Wandfläche · {fmt(hoehe, 2)} m Höhe · {fmt(flaeche / hoehe, 2)} m Wandlänge · Profilbreite {profil} mm · {withMW ? 'mit' : 'ohne'} Mineralwolle.</p>}
       <CalculatorProjectActions valid={valid}/>
-      <CalculatorActions valid={valid} examples={[{id:"small",label:"Beispiel: 10 m² einlagig"},{id:"double",label:"Beispiel: 20 m² zweilagig"},{id:"opening",label:"Beispiel: Wand mit 2 m² Türöffnung"}]} onExample={(id) => patchInputs({flaeche:id==='small'?10:20,hoehe:2.5,klasse:id==='small'?'w111':'w112',profil:'75',withMW:true,plateLengthM:2.5,fillerRateOverride:0,openingsAreaM2:id==='opening'?2:0,reservePercent:5})} />
+      <CalculatorActions valid={valid} examples={[{id:"small",label:"Beispiel: 10 m² einlagig"},{id:"double",label:"Beispiel: 20 m² zweilagig"},{id:"opening",label:"Beispiel: Wand mit 2 m² Türöffnung"},{id:"lining",label:"Beispiel: Vorsatzschale 20 m²"}]} onExample={(id) => patchInputs({flaeche:id==='small'?10:20,hoehe:2.5,klasse:id==='lining'?'lining1':id==='small'?'w111':'w112',profil:'75',withMW:true,plateLengthM:2.5,fillerRateOverride:0,openingsAreaM2:id==='opening'?2:0,reservePercent:5})} />
       {!valid && <p role="alert">Bitte korrigieren Sie die markierten Eingaben. Danach wird die Bedarfsliste neu berechnet.</p>}
       <p>Mengenüberschlag für eine gerade Wand. Öffnungen reduzieren die Platten- und Dämmfläche. Plattenbreite 1,25 m; Reserve frei einstellbar. Profile bleiben ein Grundraster auf Bruttofläche. Schrauben, Spachtel und Fugenband bleiben ohne Öffnungsabzug als Richtwerte angesetzt.</p>
       {valid && openingsAreaM2 > 0 && <p role="status" style={{padding:12,background:'#fff7ed',borderLeft:'4px solid #c2410c'}}>Öffnungen benötigen zusätzliche Randständer, Stürze und gegebenenfalls Laibungsplatten. Diese Zusatzmengen sind nicht enthalten. Der unveränderte Bruttoansatz für Profile, Schrauben, Spachtel und Fugenband ersetzt keine Detailplanung.</p>}
       {valid && hoehe > plateLengthM && <p role="status">Die Wand ist höher als eine Platte. Der Mengenüberschlag berücksichtigt die gesamte Netto-Wandfläche. Ergänzungsstreifen, Fugenversatz und Zuschnitte separat planen.</p>}
-      {valid && klasse === 'w118' && !filler && <p role="status">Für W118 hängt der Spachtelverbrauch vom konkreten Sicherheitsaufbau ab. Trage den Wert aus den Systemunterlagen ein, damit die Position berechnet wird.</p>}
+      {valid && (klasse === 'w118' || lining) && !filler && <p role="status">Für diesen Aufbau ist kein allgemeiner Spachtel-Referenzwert hinterlegt. Trage den Wert aus den Systemunterlagen ein, damit die Position berechnet wird.</p>}
       <div style={{ marginBottom: 16, padding: 12, background: "#fef3c7", borderLeft: "4px solid #d97706", borderRadius: 4, fontSize: 14 }}>
         <b>{k?.label}</b> — {k?.note}
       </div>
@@ -138,7 +143,7 @@ function CalculatorBody({  headingProps }) {
           <Field label="Eigener Fugenspachtelverbrauch (kg/m² Wandfläche, 0 = Referenz)" value={fillerRateOverride} onChange={setFillerRateOverride}
             error={fillerRateOverride !== 0 && !within(fillerRateOverride, 0.05, 10) ? "Bitte 0 für den Referenzwert oder 0,05–10 kg/m² eingeben." : undefined}
             min={0} max={10} step={0.05} />
-          <Select label="Knauf-Wandsystem" value={klasse} onChange={setKlasse} options={F_KLASSEN.map(f => ({ value: f.value, label: f.label }))} />
+          <Select label="Wandsystem / Vorsatzschale" value={klasse} onChange={setKlasse} options={F_KLASSEN.map(f => ({ value: f.value, label: f.label }))} />
           <Select label="Profilbreite" value={profil} onChange={setProfil} options={PROFIL_CWUW} />
           <Toggle label="Mineralwolle-Dämmung im Ständerwerk" value={withMW} onChange={setWithMW} />
         </section>
@@ -168,7 +173,7 @@ function CalculatorBody({  headingProps }) {
 
       {valid && <WallBalance area={area} layers={k.lagen} />}
       {valid&&<QuantityBreakdown positions={positionen}/>}
-      {valid&&<QuantityPreview model={{...quantityModel({kind:'wall',width:flaeche/hoehe,height:hoehe,thickness:(Number(profil)+2*k.lagen*12.5)/1000,layers:[{label:`Beplankung Seite A (${k.lagen} Lagen, Annahme 12,5 mm)`,mm:k.lagen*12.5,color:'#dfd8c4'},{label:`Ständerraum ${profil} mm`,mm:Number(profil),color:'#c4dce3'},{label:`Beplankung Seite B (${k.lagen} Lagen, Annahme 12,5 mm)`,mm:k.lagen*12.5,color:'#dfd8c4'}],label:'Brutto-Wandkörper und Schichtaufbau; Öffnungen nicht geometrisch dargestellt'}),studs:ceilQuantity((flaeche/hoehe)/.625)+1}}/>}
+      {valid&&<QuantityPreview model={{...quantityModel({kind:'wall',width:flaeche/hoehe,height:hoehe,thickness:(Number(profil)+sides*k.lagen*12.5)/1000,layers:[{label:`Beplankung Seite A (${k.lagen} Lagen, Annahme 12,5 mm)`,mm:k.lagen*12.5,color:'#dfd8c4'},{label:`Ständerraum ${profil} mm`,mm:Number(profil),color:'#c4dce3'},...(lining?[]:[{label:`Beplankung Seite B (${k.lagen} Lagen, Annahme 12,5 mm)`,mm:k.lagen*12.5,color:'#dfd8c4'}])],label:'Brutto-Wandkörper und Schichtaufbau; Öffnungen nicht geometrisch dargestellt'}),studs:ceilQuantity((flaeche/hoehe)/.625)+1}}/>}
 
       <AndereRechner exclude="trockenbau-rechner" />
       <Hinweis />
@@ -211,6 +216,7 @@ function Hinweis() {
         <li><b>W112</b>: zweilagig beplankte Metallständerwand</li>
         <li><b>W113</b>: dreilagig beplankte Metallständerwand; W113-P1 mit 3 × 12,5 mm Diamant je Seite</li>
         <li><b>W118</b>: Sicherheitswand mit variantenabhängiger Kombination aus Diamant und/oder Diamant Steel</li>
+        <li><b>Vorsatzschale</b>: freistehendes CW/UW-Ständerwerk, auf einer Seite ein- oder zweilagig. Herstellerunabhängige Geometrieschätzung; Anschlüsse, Befestigung, zulässige Höhe und Dämmung projektbezogen prüfen.</li>
         <li><b>CW-Achsmaß</b>: 62,5 cm Standard</li>
         <li><b>Schrauben</b>: ~16 TN-Schnellbauschrauben/m² pro Lage je Seite</li>
         <li><b>Spachtel</b>: Für W111/W112/W113 gilt die Knauf-Referenz für 12,5 mm HRAK-Platten und Q2 auf beiden Wandseiten. Bei abweichendem Aufbau den eigenen Verbrauch eingeben. Randanschlussfugen sind separat zu berücksichtigen.</li>
@@ -234,7 +240,7 @@ function WallBalance({area, layers}) {
       <span style={{width:`${share}%`,background:'#126979'}}/><span style={{flex:1,background:'repeating-linear-gradient(135deg,#fff 0,#fff 5px,#d6dee3 5px,#d6dee3 10px)'}}/>
     </div>
     <p style={{fontSize:13,marginTop:0}}>Petrol: Nettofläche · Schraffur: Öffnungsfläche. Die Grafik zeigt Flächenanteile, keine Lage oder Form der Öffnungen.</p>
-    <p>{fmt(area.netAreaM2,2)} m² × 2 Wandseiten × {layers} {layers===1?'Lage':'Lagen'} = <b>{fmt(area.boardAreaM2,2)} m² Beplankung</b>. Mit {fmt(area.reservePercent,1)} % Reserve: {fmt(area.boardAreaWithReserveM2,2)} m².</p>
+    <p>{fmt(area.netAreaM2,2)} m² × {area.sides} {area.sides===1?'Wandseite':'Wandseiten'} × {layers} {layers===1?'Lage':'Lagen'} = <b>{fmt(area.boardAreaM2,2)} m² Beplankung</b>. Mit {fmt(area.reservePercent,1)} % Reserve: {fmt(area.boardAreaWithReserveM2,2)} m².</p>
     <div style={{...card,borderLeft:'4px solid #126979'}}><b>{fmt(area.boardCount)} Platten mit Öffnungsabzug</b><span style={{display:'block',marginTop:4}}>Ohne Öffnungsabzug wären es bei demselben Format und derselben Reserve {fmt(area.closedBoardCount)} Platten. Flächenüberschlag ohne Laibungen und Zuschnittoptimierung.</span></div>
   </section>;
 }

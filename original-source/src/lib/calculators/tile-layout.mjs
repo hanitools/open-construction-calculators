@@ -7,9 +7,9 @@ export function groutConsumption(aCm, bCm, widthMm, depthMm, density = 1.6) {
   if (![aCm, bCm, widthMm, depthMm, density].every(v => typeof v === 'number' && Number.isFinite(v) && v > 0)) return null;
   return ((aCm * 10 + bCm * 10) / (aCm * 10 * bCm * 10)) * widthMm * depthMm * density;
 }
-export function drywallPlateCount(area, layers, reserve = 0.05, plateLengthM = 2.5) {
-  if (![area, layers].every(v => typeof v === 'number' && Number.isFinite(v) && v > 0) || !within(reserve, 0, 1) || !within(plateLengthM, 1, 4)) return null;
-  return ceilQuantity(area * 2 * layers * (1 + reserve) / (1.25 * plateLengthM));
+export function drywallPlateCount(area, layers, reserve = 0.05, plateLengthM = 2.5, sides = 2) {
+  if (![area, layers].every(v => typeof v === 'number' && Number.isFinite(v) && v > 0) || ![1,2].includes(sides) || !within(reserve, 0, 1) || !within(plateLengthM, 1, 4)) return null;
+  return ceilQuantity(area * sides * layers * (1 + reserve) / (1.25 * plateLengthM));
 }
 export function calcLayout({ roomW_cm: width, roomH_cm: height, tileW, tileH, fuge_mm, musterValue, anlauf }) {
   if (![width, height, tileW, tileH].every(v => within(v, 0.01, 2000)) || !within(fuge_mm, 0, 20)

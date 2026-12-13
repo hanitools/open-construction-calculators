@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Original drywall calculator: add single-sided freestanding lining with one or two layers, use W111 as the default for new projects, preserve older project files, and add regression and acceptance fixtures.
+- Correct a flat-roof label and permit centimetre-resolution roof dimensions.
+
 - Clarify wallpaper roll-count changes, add rectangular format-to-units helpers for masonry and paving, and link directly to the multilayer editor.
 - Localize input errors and numeric output, retain selected language across supplemental tools, and add public project attribution.
 - Correct material list source names, singular wording, and timber plan legend.

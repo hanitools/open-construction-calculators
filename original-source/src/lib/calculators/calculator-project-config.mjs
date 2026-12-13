@@ -225,13 +225,15 @@ export const CALCULATOR_PROJECT_CONFIG = {
       "type": "number"
     },
     "klasse": {
-      "default": "w112",
+      "default": "w111",
       "type": "string",
       "enum": [
         "w111",
         "w112",
         "w113",
-        "w118"
+        "w118",
+        "lining1",
+        "lining2"
       ]
     },
     "profil": {
