@@ -60,6 +60,7 @@ All 28 calculators can be used without an account. The supplemental calculators 
 ## Developer resources
 
 - [Contributing](CONTRIBUTING.md)
+- [Website integration](INTEGRATION.md)
 - [Security](SECURITY.md)
 - [JavaScript API and TypeScript declarations](API.md)
 - [Calculation formulas](BERECHNUNGSFORMELN.md)

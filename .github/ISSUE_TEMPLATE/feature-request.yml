@@ -1,0 +1,27 @@
+name: Calculator improvement
+description: Suggest a new public calculator or an improvement
+title: "[Idea] "
+body:
+  - type: input
+    id: trade
+    attributes:
+      label: Trade or calculator
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Practical use case
+      description: Which quantity or calculation would this help you estimate?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Inputs, formula, expected output
+      description: Include units, a synthetic example and limitations if known. Do not attach proprietary datasets or manufacturer documents.
+  - type: textarea
+    id: references
+    attributes:
+      label: Public references
+      description: Links to public documentation or specifications, if relevant.

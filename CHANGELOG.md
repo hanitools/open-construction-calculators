@@ -2,6 +2,8 @@
 
 ## 0.2.4 — 2026-12-13
 
+- Add contribution templates, website integration guidance and explicit offline update control.
+
 - Add a mixed-length timber cutting plan with saw kerf, end trim, offcuts and material-list transfer.
 - Normalize floating-point display artifacts in transferred estimated quantities.
 - Add nine regression cases.

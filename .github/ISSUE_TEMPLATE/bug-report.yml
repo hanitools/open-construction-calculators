@@ -1,0 +1,42 @@
+name: Calculation or browser bug
+description: Report a reproducible issue with a public calculator
+title: "[Bug] "
+body:
+  - type: input
+    id: calculator
+    attributes:
+      label: Calculator
+      description: Name or public URL of the affected calculator
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Example inputs
+      description: Use synthetic values only. Do not include private projects, customer details, passwords or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and calculation method
+      description: Include formula, units, rounding and a public reference if available.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have removed personal information and confidential material from this report.
+          required: true
