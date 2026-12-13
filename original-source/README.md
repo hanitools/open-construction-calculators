@@ -48,3 +48,5 @@ Der Rechnerquellcode steht unter der [MIT-Lizenz](LICENSE). Browser-Bibliotheken
 ## Trockenbau-Erweiterung
 
 Die W111-Trennwand ist die Voreinstellung für neue Projekte. Freistehende Vorsatzschalen können ein- oder zweilagig mit nur einer beplankten Wandseite geschätzt werden. Gespeicherte W112- und andere bestehende Projekte behalten ihre Auswahl. Für Vorsatzschalen wird kein geprüfter Herstelleraufbau oder Spachtelverbrauch behauptet.
+
+WDVS: Das Plattenformat und der optionale Paketinhalt können individuell eingegeben werden. Stück- und Paketmengen werden aus der Nettofläche einschließlich Reserve berechnet, ohne eine herstellerspezifische Verpackung zu unterstellen.

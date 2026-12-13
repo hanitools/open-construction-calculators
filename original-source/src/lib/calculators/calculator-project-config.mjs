@@ -165,6 +165,9 @@ export const CALCULATOR_PROJECT_CONFIG = {
     }
   },
   "wdvs-rechner": {
+    "boardLengthMm": { "default": 1000, "type": "number", "optional": true },
+    "boardWidthMm": { "default": 500, "type": "number", "optional": true },
+    "boardsPerPack": { "default": 0, "type": "number", "optional": true },
     "openingsAreaM2": { "default": 0, "type": "number", "optional": true },
     "boardWastePercent": { "default": 5, "type": "number", "optional": true },
     "meshAllowancePercent": { "default": 15, "type": "number", "optional": true },

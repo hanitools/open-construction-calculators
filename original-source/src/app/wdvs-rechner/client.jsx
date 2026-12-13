@@ -11,7 +11,7 @@ import {quantityModel} from '@/lib/calculators/quantity-geometry.mjs';
 import Field from "@/components/calculators/CalculatorNumberField";
 import CalculatorActions, { CalculatorControls } from "@/components/calculators/CalculatorActions";
 import { within } from "@/lib/calculators/tile-layout.mjs";
-import { insulationComparison, insulationLayerEstimate, resolveFacadeArea, WDVS_MORTAR_REFERENCES } from "@/lib/calculators/wdvs.mjs";
+import { insulationComparison, insulationLayerEstimate, resolveFacadeArea, wdvsBoardOrder, WDVS_MORTAR_REFERENCES } from "@/lib/calculators/wdvs.mjs";
 import AndereRechner from "../_components/AndereRechner";
 
 const SYSTEME = [
@@ -34,6 +34,9 @@ function CalculatorBody({  headingProps }) {
   const [flaeche, setFlaeche] = useCalculatorInput('flaeche');
   const [openingsAreaM2, setOpeningsAreaM2] = useCalculatorInput('openingsAreaM2');
   const [boardWastePercent, setBoardWastePercent] = useCalculatorInput('boardWastePercent');
+  const [boardLengthMm,setBoardLengthMm]=useCalculatorInput('boardLengthMm');
+  const [boardWidthMm,setBoardWidthMm]=useCalculatorInput('boardWidthMm');
+  const [boardsPerPack,setBoardsPerPack]=useCalculatorInput('boardsPerPack');
   const [meshAllowancePercent, setMeshAllowancePercent] = useCalculatorInput('meshAllowancePercent');
   const [compareInsulation, setCompareInsulation] = useCalculatorInput('compareInsulation');
   const [comparisonThicknessMm, setComparisonThicknessMm] = useCalculatorInput('comparisonThicknessMm');
@@ -54,12 +57,14 @@ function CalculatorBody({  headingProps }) {
   const comparison = compareInsulation ? insulationComparison(layerEstimate, comparisonThicknessMm, comparisonLambda) : null;
   const area = resolveFacadeArea(flaeche, openingsAreaM2);
   const netAreaM2 = area.valid ? area.netAreaM2 : null;
+  const boardOrder=wdvsBoardOrder({netAreaM2,reservePercent:boardWastePercent,boardLengthMm,boardWidthMm,boardsPerPack});
+  const boardOrderText=boardOrder?fmt(boardOrder.boardCount)+' Platten'+(boardOrder.packCount===null?' (Paketgröße nicht eingegeben)': ' · '+fmt(boardOrder.packCount)+' Pakete à '+fmt(boardsPerPack)+' Platten · '+fmt(boardOrder.purchasedBoards)+' Stück Liefermenge'):'';
   const mortar = WDVS_MORTAR_REFERENCES[system];
   const adhesiveRate = adhesiveRateOverride === 0 ? (mortar?.adhesiveRate ?? 4.5) : adhesiveRateOverride;
   const reinforcementRate = reinforcementRateOverride === 0 ? (mortar?.reinforcementRate ?? 4) : reinforcementRateOverride;
   const adhesiveBasis = adhesiveRateOverride > 0 ? 'Eigene Verbrauchsvorgabe' : mortar ? `Referenz: ${mortar.product}` : 'Pauschaler Schätzwert';
   const reinforcementBasis = reinforcementRateOverride > 0 ? 'Eigene Verbrauchsvorgabe' : mortar ? `Referenz: ${mortar.product}` : 'Pauschaler Schätzwert';
-  const valid = Boolean(s && layerEstimate) && within(adhesiveRate,.1,50) && within(reinforcementRate,.1,50) && within(viewHeight,.1,100) && within(sockelLength,0,10000) && within(cornerLength,0,10000) && area.valid && within(boardWastePercent, 0, 30) && within(meshAllowancePercent, 0, 50) && (!compareInsulation || Boolean(comparison)) && within(duebel, 4, 14) && Number.isInteger(duebel);
+  const valid = Boolean(s && layerEstimate && boardOrder) && within(adhesiveRate,.1,50) && within(reinforcementRate,.1,50) && within(viewHeight,.1,100) && within(sockelLength,0,10000) && within(cornerLength,0,10000) && area.valid && within(boardWastePercent, 0, 30) && within(meshAllowancePercent, 0, 50) && (!compareInsulation || Boolean(comparison)) && within(duebel, 4, 14) && Number.isInteger(duebel);
   function applyExample(id) {
     const mineral = id === "mineral";
     patchProject({
@@ -67,7 +72,7 @@ function CalculatorBody({  headingProps }) {
       dicke: mineral ? 160 : 140, system: mineral ? "sto_mineral" : "weber_a200",
       duebel: 8, viewHeight: 3, sockelLength: 0, cornerLength: 0,
       lambdaOverride: 0, adhesiveRateOverride: 0, reinforcementRateOverride: 0,
-      boardWastePercent: 5, meshAllowancePercent: 15,
+      boardWastePercent: 5, meshAllowancePercent: 15, boardLengthMm:1000,boardWidthMm:500,boardsPerPack:0,
       compareInsulation: false, comparisonThicknessMm: 180, comparisonLambda: .035,
     });
   }
@@ -90,7 +95,7 @@ function CalculatorBody({  headingProps }) {
     if (!valid) return [];
     const f = netAreaM2;
     const rows = [
-      { kat: "Dämmplatten", bez: `${s.daemm.split(",")[0]} · ${dicke} mm · λ ${fmt(lambda, 3)} W/(m·K)`, menge: ceilQuantity(f * (1 + boardWastePercent / 100)), einheit: "m²", basis: `${fmt(f,2)} m² Fassade + ${fmt(boardWastePercent,1)} % Verschnitt` },
+      { kat: "Dämmplatten", bez: `${s.daemm.split(",")[0]} · ${dicke} mm · λ ${fmt(lambda, 3)} W/(m·K)`, menge: ceilQuantity(f * (1 + boardWastePercent / 100)), einheit: "m²", basis: `${fmt(f,2)} m² Fassade + ${fmt(boardWastePercent,1)} % Verschnitt · ${boardOrderText}` },
       { kat: "Kleber",      bez: s.kleber, menge: ceilQuantity(f * adhesiveRate), einheit: "kg", basis: `${fmt(adhesiveRate,2)} kg/m² · ${adhesiveBasis}` },
       { kat: "Befestigung", bez: "Systemgeeignete WDVS-Dübel – Zulassung und Untergrund prüfen",
         menge: ceilQuantity(f * duebel), einheit: "Stk", basis: `${duebel} Stk/m² aus Projektvorgabe, keine Dübelbemessung` },
@@ -103,7 +108,7 @@ function CalculatorBody({  headingProps }) {
       ...(cornerLength>0?[{kat:'Profile',bez:'Eckschutzprofile gemäß Systemvorgabe',menge:cornerLength,einheit:'lfm',basis:'Tatsächlich eingegebene Ecklängen'}]:[]),
     ];
     const plans = [
-      {net:f,reservePercent:boardWastePercent,unit:'m²',source:'Pauschaler Verschnittansatz, keine Plattenaufteilung',basis:`${fmt(f,2)} m² Nettofläche + ${fmt(boardWastePercent,1)} % Verschnitt; auf volle m² gerundet. Plattenformate und Packungsinhalt sind nicht hinterlegt.`},
+      {net:f,reservePercent:boardWastePercent,unit:'m²',source:'Pauschaler Verschnittansatz, keine Plattenaufteilung',basis:`${fmt(f,2)} m² Nettofläche + ${fmt(boardWastePercent,1)} % Verschnitt; auf volle m² gerundet. Zusätzlich: ${fmt(boardLengthMm)} × ${fmt(boardWidthMm)} mm, ${boardOrderText}; Lieferfläche ${fmt(boardOrder.purchasedAreaM2,2)} m². Keine Zuschnittoptimierung.`},
       {net:f*adhesiveRate,unit:'kg',source:adhesiveBasis,basis:`${fmt(f,2)} m² × ${fmt(adhesiveRate,2)} kg/m². Verbrauch und Eignung für den tatsächlichen Untergrund prüfen. Ohne Sackrundung.`},
       {net:f*duebel,unit:'Stk',source:'Eigene Dübelvorgabe aus dem Projekt, kein Befestigungsnachweis',basis:`${fmt(f,2)} m² × ${duebel} Stück/m². Auf ganze Dübel gerundet, keine Packungsrundung. Randbereiche, Untergrund und Systemfreigabe gesondert prüfen.`},
       {net:f*reinforcementRate,unit:'kg',source:reinforcementBasis,basis:`${fmt(f,2)} m² × ${fmt(reinforcementRate,2)} kg/m². Verbrauch zur tatsächlichen Schichtdicke im Systemblatt prüfen. Ohne Sackrundung.`},
@@ -114,7 +119,7 @@ function CalculatorBody({  headingProps }) {
       ...(cornerLength>0?[{net:cornerLength,unit:'lfm',quantityLabel:'Erfasste Planmenge',source:'Eigene Eckschutzprofillänge',basis:'Eingegebene Länge unverändert, ohne zusätzliche Reserve. Lieferlängen, Stöße und Packungsrundung fehlen; keine bestätigte Bestellstückzahl.'}]:[]),
     ];
     return rows.map((row,i)=>({...row,quantityBreakdown:quantityBreakdown({...plans[i],orderQuantity:row.menge,orderUnit:row.einheit})}));
-  }, [netAreaM2, boardWastePercent, meshAllowancePercent, dicke, duebel, s, valid, sockelLength, cornerLength, lambda, adhesiveRate, reinforcementRate, adhesiveBasis, reinforcementBasis]);
+  }, [netAreaM2, boardWastePercent, meshAllowancePercent, dicke, duebel, s, valid, sockelLength, cornerLength, lambda, adhesiveRate, reinforcementRate, adhesiveBasis, reinforcementBasis,boardLengthMm,boardWidthMm,boardsPerPack,boardOrderText,boardOrder?.purchasedAreaM2]);
 
 
   return (
@@ -139,7 +144,8 @@ function CalculatorBody({  headingProps }) {
           { label: "Bruttofläche", value: `${fmt(flaeche, 2)} m²` },
           { label: "Öffnungsabzug", value: `${fmt(openingsAreaM2, 2)} m²` },
           { label: "Nettofläche", value: `${fmt(netAreaM2, 2)} m²`, detail: "Ansatz für die Materialliste" },
-          { label: "Dämmplatten inkl. Reserve", value: `${fmt(positionen[0]?.menge ?? 0)} m²`, detail: `${fmt(boardWastePercent, 1)} % Verschnitt` },
+          { label: "Dämmplatten inkl. Reserve", value: `${fmt(boardOrder.boardCount)} Stück`, detail: `${fmt(boardOrder.targetAreaM2,2)} m² Zielbedarf inkl. Verschnitt` },
+          ...(boardOrder.packCount===null?[]:[{label:'Bestellpakete',value:fmt(boardOrder.packCount)+' Pakete',detail:fmt(boardOrder.purchasedBoards)+' Platten · '+fmt(boardOrder.purchasedAreaM2,2)+' m² Lieferfläche'}]),
         ]}
         note="Öffnungen werden als gemessene Gesamtfläche abgezogen. Laibungen, Anschlüsse und zusätzliche Befestiger am Rand müssen separat geplant werden."
       />}
@@ -152,6 +158,11 @@ function CalculatorBody({  headingProps }) {
             error={!area.valid && within(flaeche, 1, 10000) && within(openingsAreaM2, 0, 10000) ? area.error : undefined}
             min={0} max={10000} step={0.01} />
           <Field label="Verschnitt für Dämmplatten (%)" value={boardWastePercent} onChange={setBoardWastePercent} min={0} max={30} step={0.1} />
+          <Field label="Dämmplattenlänge (mm)" value={boardLengthMm} onChange={setBoardLengthMm} min={100} max={4000} step={1}/>
+          <Field label="Dämmplattenbreite (mm)" value={boardWidthMm} onChange={setBoardWidthMm} min={100} max={4000} step={1}/>
+          <Field label="Platten pro Paket (0 = unbekannt)" value={boardsPerPack} onChange={setBoardsPerPack}
+            error={!Number.isInteger(boardsPerPack) ? "Bitte eine ganze Zahl eingeben." : undefined} min={0} max={500} step={1}/>
+          <p style={{fontSize:13,color:'#475569'}}>Beispiel-Plattenformat, keine Herstellerangabe. Tatsächliche Plattenmaße und Paketinhalt aus Produktdaten übernehmen. Stück- und Paketbedarf sind Alternativen zur Flächenangabe, nicht zusätzlich zu bestellen.</p>
           <Field label="Zuschlag für Gewebeüberlappungen (%)" value={meshAllowancePercent} onChange={setMeshAllowancePercent} min={0} max={50} step={0.1} />
           <Field label="Rechenhöhe der rechteckigen Fassade (m)" value={viewHeight} onChange={setViewHeight} min={.1} max={100} step={.1}/><Field label="Sockelprofile: tatsächliche Länge (m)" value={sockelLength} onChange={setSockelLength} min={0} max={10000} step={.1}/><Field label="Eckschutzprofile: tatsächliche Länge (m)" value={cornerLength} onChange={setCornerLength} min={0} max={10000} step={.1}/>
           <Field label="Dämmplatten-Dicke (mm)" value={dicke} onChange={setDicke} min={20} max={400} step={1} />

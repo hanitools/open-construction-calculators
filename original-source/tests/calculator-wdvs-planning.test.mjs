@@ -27,3 +27,26 @@ assert.equal(restored.compareInsulation, false);
 assert.equal(restored.comparisonThicknessMm, 180);
 assert.equal(restored.comparisonLambda, .035);
 console.log('PASS: WDVS measured openings, decimal threshold, variant comparison and old-project defaults');
+
+import test from 'node:test';
+import {wdvsBoardOrder} from '../src/lib/calculators/wdvs.mjs';
+test('WDVS 100 m² + 5%, 1000 × 500 mm, 4 Platten pro Paket',()=>{
+ const r=wdvsBoardOrder({netAreaM2:100,reservePercent:5,boardLengthMm:1000,boardWidthMm:500,boardsPerPack:4});
+ assert.equal(r.boardCount,210);assert.equal(r.packCount,53);assert.equal(r.purchasedBoards,212);assert.equal(r.purchasedAreaM2,106);
+});
+test('WDVS ohne bekannte Verpackung: Stückzahl ohne fiktive Pakete',()=>{
+ const r=wdvsBoardOrder({netAreaM2:48,boardLengthMm:1000,boardWidthMm:500});
+ assert.equal(r.boardCount,101);assert.equal(r.packCount,null);assert.equal(r.purchasedBoards,101);
+});
+test('WDVS unzulässiges Format, Paketbruchteil und fehlende Nettofläche',()=>{
+ const b={netAreaM2:100,boardLengthMm:1000,boardWidthMm:500};
+ assert.equal(wdvsBoardOrder({...b,boardWidthMm:0}),null);
+ assert.equal(wdvsBoardOrder({...b,boardsPerPack:2.3}),null);
+ assert.equal(wdvsBoardOrder({...b,netAreaM2:null}),null);
+});
+test('WDVS alte Projektdateien erhalten neue optionale Standardmaße',()=>{
+ const old=calculatorDefaults('wdvs-rechner');
+ delete old.boardLengthMm;delete old.boardWidthMm;delete old.boardsPerPack;
+ const data=parseCalculatorProject(serializeCalculatorProject('wdvs-rechner',old),'wdvs-rechner');
+ assert.equal(data.boardLengthMm,1000);assert.equal(data.boardWidthMm,500);assert.equal(data.boardsPerPack,0);
+});

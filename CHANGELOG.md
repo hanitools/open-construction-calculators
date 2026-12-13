@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add WDVS board dimensions, piece and optional whole-pack estimates while retaining the original surface-based quantity.
+
 - Original drywall calculator: add single-sided freestanding lining with one or two layers, use W111 as the default for new projects, preserve older project files, and add regression and acceptance fixtures.
 - Correct a flat-roof label and permit centimetre-resolution roof dimensions.
 
