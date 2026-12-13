@@ -1,0 +1,11 @@
+{
+  "name": "open-construction-calculators",
+  "version": "0.1.0",
+  "description": "Manufacturer-independent material quantity estimation tools for construction",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "exports": "./index.js",
+  "scripts": {"test": "node --test"},
+  "engines": {"node": ">=20"}
+}

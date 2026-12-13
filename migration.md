@@ -1,0 +1,26 @@
+# Migration plan / Migrationsplan
+
+The live project at https://www.hanitools.de/bedarfsrechner provides seven free public tools. Public pages were inspected on 2026-12-13. They use Next.js compiled assets; the original source workspace is needed for a faithful standalone extraction.
+
+| Original calculator | URL | Key acceptance checks |
+| --- | --- | --- |
+| Flat-roof drainage slope | https://www.hanitools.de/gefaelleplan-rechner | slope, height distribution, plan, section, 3D, DXF, quantity range |
+| Pitched roof | https://www.hanitools.de/steildach-rechner | geometry, openings, tiles, battens, ridge, verge, clamps from project input |
+| Drywall | https://www.hanitools.de/trockenbau-rechner | wall systems, net and gross areas, openings, boards, profiles, reserves |
+| External insulation | https://www.hanitools.de/wdvs-rechner | facade net area, project consumption, thermal estimates |
+| Windows and doors | https://www.hanitools.de/fenster-rechner | multiple items, measurements, perimeter, installation quantities, CSV |
+| Tile quantity | https://www.hanitools.de/fliesen-rechner | coverage, waste, packs, adhesives and grout |
+| Tile layout | https://www.hanitools.de/fliesen-schnittplan | layout, offset, cuts, leftovers, print |
+
+## Extraction checklist
+
+1. Locate actual route files and resolve their imports in the original HaniTools checkout. Keep the original app unchanged.
+2. Copy calculator-only components, pure functions, types, data and assets into a separate project. Separate account-linked save integration from public calculation functions. Do not copy billing, auth, backend, API secrets, private customer data or internal services.
+3. Inspect dependencies and licensing. Keep proprietary standards documents, logos and manufacturer documents out of the repository unless redistribution is allowed. Link to sources and require user-provided factors where necessary.
+4. Preserve behaviour, validation, visuals, exports and examples. Refactor shared modules only after establishing regression tests.
+5. Compare outputs against the live public calculators using equivalent inputs, including default cases, openings, zero or invalid inputs, reserves, rounding, and geometry edge cases. Record actual outcomes and differences.
+6. Add German/English UI, public demo, documented functions, print/export, accessibility and offline functionality as appropriate.
+7. Run tests and secret scanning before publication. Document limitations and source attribution.
+8. Maintain legitimate releases, issues, contributions and usage evidence. Submit the application only with accurate repository and maintainer details.
+
+This project does not claim original calculators have already been migrated or that any funding has been awarded.

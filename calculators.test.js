@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {concrete,screed,masonry,paving,paint,timber,excavation,materialCosts} from './index.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+test('concrete: volume and reserve',()=>{const r=concrete({length:5,width:4,thickness:.15,reservePercent:10}); near(r.netM3,3);near(r.orderM3,3.3)});
+test('screed: thickness conversion and bags',()=>{const r=screed({area:20,thicknessMm:50,kgPerM2PerCm:20,bagKg:25,reservePercent:5});assert.equal(r.bags,84);assert.equal(r.purchasedKg,2100)});
+test('masonry: subtract openings and round up',()=>assert.equal(masonry({wallArea:20,openingArea:3,blocksPerM2:12,reservePercent:7}).orderBlocks,219));
+test('masonry: reject excessive openings',()=>assert.throws(()=>masonry({wallArea:2,openingArea:3,blocksPerM2:12}),RangeError));
+test('paving: separate volume and count',()=>{const r=paving({area:30,stonesPerM2:10,reservePercent:5,layerThicknessM:.15});assert.equal(r.orderStones,315);near(r.compactedLayerM3,4.5)});
+test('paint: coats and whole containers',()=>{const r=paint({area:100,openingArea:20,coats:2,coverageM2PerL:8,containerL:10});assert.equal(r.netL,20);assert.equal(r.containers,2)});
+test('paint: reject fractional coats',()=>assert.throws(()=>paint({area:10,coats:1.5,coverageM2PerL:8,containerL:10}),RangeError));
+test('timber: whole stock lengths',()=>{const r=timber({pieceLength:2,pieceCount:7,stockLength:5});assert.equal(r.stockCount,4);assert.equal(r.purchasedM,20)});
+test('timber: reject pieces longer than stock',()=>assert.throws(()=>timber({pieceLength:6,pieceCount:4,stockLength:5}),RangeError));
+test('excavation: loose volume is distinct',()=>{const r=excavation({length:4,width:5,depth:1.5,bulkingPercent:20});near(r.inSituM3,30);near(r.looseM3,36)});
+test('costs: round each line to cents',()=>{const r=materialCosts({items:[{name:'A',quantity:3,unitPrice:1.23},{name:'B',quantity:2,unitPrice:2.99}]});assert.equal(r.totalCents,967)});
+test('invalid and nonfinite input',()=>{for(const x of [0,-1,NaN,Infinity,'2'])assert.throws(()=>concrete({length:x,width:2,thickness:1}),RangeError)});
