@@ -1,6 +1,6 @@
 # Migration plan / Migrationsplan
 
-The live project at https://www.hanitools.de/bedarfsrechner provides seven free public tools. Public pages were inspected on 2026-12-13. They use Next.js compiled assets; the original source workspace is needed for a faithful standalone extraction.
+The live project at https://www.hanitools.de/bedarfsrechner provides seven free public tools. Public pages were inspected on 2026-12-13. They use Next.js compiled assets; the standalone original source was supplied separately and reviewed on 2026-12-13. The seven calculators are published as a static build and their full editable source archive is included. The original application remains unchanged.
 
 | Original calculator | URL | Key acceptance checks |
 | --- | --- | --- |
@@ -23,4 +23,4 @@ The live project at https://www.hanitools.de/bedarfsrechner provides seven free 
 7. Run tests and secret scanning before publication. Document limitations and source attribution.
 8. Maintain legitimate releases, issues, contributions and usage evidence. Submit the application only with accurate repository and maintainer details.
 
-This project does not claim original calculators have already been migrated or that any funding has been awarded.
+The original source tests passed locally. No funding has been awarded or claimed.

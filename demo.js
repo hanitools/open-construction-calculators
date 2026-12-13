@@ -33,7 +33,7 @@ function render(){
  $('chooserLabel').firstChild.textContent=lng?'Select calculator':'Rechner auswählen';
  $('tagline').textContent=lng?'Free construction material calculators':'Freie Materialrechner für Bau und Handwerk';
  $('calc').textContent=lng?'Calculate':'Berechnen';$('original').textContent=lng?'Seven existing HaniTools calculators':'Die sieben bestehenden HaniTools-Rechner';
- $('status').textContent=lng?'Original source migration pending. This demo contains eight new supplemental estimators.':'Originalquellen noch nicht migriert. Diese Demo enthält acht neue ergänzende Rechner.';
+ $('status').textContent=lng?'Seven original calculators are available in the linked demo. This page contains eight supplemental estimators.':'Die sieben Originalrechner sind über den Link erreichbar. Diese Seite enthält acht ergänzende Rechner.';
  renderFields();
 }
 function calculate(){

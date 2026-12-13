@@ -2,7 +2,14 @@
 
 A dependency-free, manufacturer-independent starting point for a free construction material calculator library. Designed to run locally in a browser or as JavaScript functions in other projects.
 
-**Status:** initial development. This repository is a separate new implementation of eight supplemental calculators. The seven existing [HaniTools calculators](https://www.hanitools.de/bedarfsrechner) are live on the HaniTools website and are scheduled for source migration, but are not included in this version.
+**Status:** 15 free calculators. The eight supplemental estimators and the seven original HaniTools calculator applications are available independently of the commercial software.
+
+- [Open the eight supplemental calculators](https://hanitools.github.io/open-construction-calculators/)
+- [Open the seven original calculators](https://hanitools.github.io/open-construction-calculators/original.html)
+- [Complete editable source of the seven original calculators (ZIP)](HaniTools-Bedarfsrechner-Quellcode.zip)
+- [Security review](SICHERHEIT.md), [manufacturer references](HERSTELLERDATEN.md), [dependencies](ABHAENGIGKEITEN.md), [browser licenses](BROWSER-LIZENZEN.md)
+
+The original calculators use React/Vite. Their editable source is distributed as a ZIP with all source paths, tests, license and build instructions preserved. The compiled browser files are included for GitHub Pages. The new eight estimators are in the root JavaScript library. No commercial HaniTools modules, accounts, database or backend are included.
 
 ## Included
 
@@ -42,7 +49,7 @@ The calculations are quantity estimates only. No structural, fire protection, th
 
 ## Existing HaniTools calculators
 
-See [migration plan](migration.md) for the seven original calculators and their source extraction and test requirements. Commercial HaniTools account, customer and billing data are deliberately outside the project scope.
+See [migration notes](migration.md) for the seven original calculators. The source archive includes 15 test cases. Run `npm test` in the extracted original calculator project to check them. Commercial HaniTools account, customer and billing data are deliberately outside the project scope.
 
 ## License
 
