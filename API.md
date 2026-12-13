@@ -57,3 +57,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `studio-sheet-cut.js` exports `normalizeSheetProject`, `sheetProjectFromParts`, `defaultSheetStocks`, `calculateSheetCuts`, `readSheetProject` and `sheetDrawing`. Integral tenth-mm guillotine rectangle packing, consistent area reconciliation, material/thickness isolation and grain-aware rotation. No global optimality or machine safety guarantee.
 
 `studio-joinery.js` exports `normalizeJoinery`, `calculateJoinery`, `joineryFaces`, `joineryDrawing` and `readJoinery`. Integral mm dimensions, complementary illustrative profiles and exact geometric raw/removal/remaining volumes; not a fabrication, structural or assembly-path design.
+
+`studio-projects.js` exports `STUDIO_TOOLS`, `emptyBinder`, `normalizeBinder`, `captureDraft`, `putBinderEntry`, `removeBinderEntry`, and `readBinder`. The versioned local binder validates each snapshot using the owning calculator reader and does not write to active drafts.
