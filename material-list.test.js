@@ -15,3 +15,7 @@ test('calculated quantities omit floating point display artifacts',()=>assert.eq
 
 test('skirting transfer includes stock length',()=>{const rows=estimateMaterialRows('skirting',{stockLengthM:2.5},{stockCount:7});assert.equal(rows[0].quantity,7);assert.equal(rows[0].note,'2.5 m je Einheit')});
 test('gutter transfer includes three separate positions and no reserve on fittings',()=>{const rows=estimateMaterialRows('gutter',{stockLengthM:3},{stockCount:5,connectors:3,brackets:25},'en');assert.deepEqual(rows.map(r=>r.quantity),[5,3,25]);assert.ok(rows[1].name.includes('excl. reserve'))});
+
+import {materialCountLabel,materialSourceLabel} from './material-list.js';
+test('material list singular and plural are localized',()=>{assert.equal(materialCountLabel(1),'1 Position');assert.equal(materialCountLabel(2),'2 Positionen');assert.equal(materialCountLabel(1,'en'),'1 item')});
+test('source identifiers remain stored while display labels are translated',()=>{assert.equal(materialSourceLabel('timber-cut'),'Holz-Zuschnitt');assert.equal(materialSourceLabel('timber-cut','en'),'Timber cutting plan');assert.equal(materialSourceLabel('custom-source'),'custom-source')});

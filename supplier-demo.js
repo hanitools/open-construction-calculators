@@ -1,8 +1,10 @@
 import {compareSuppliers,comparisonProject,readComparisonProject,csvCell,MAX_COMPARISON_ROWS} from './supplier-costs.js';
 import {COMPARISON_TRANSFER_KEY} from './material-list.js';
 const $=id=>document.getElementById(id);
+try{if(localStorage.getItem('hanitools-open-language')==='en')$('language').value='en'}catch{}
+$('language').addEventListener('change',()=>{try{localStorage.setItem('hanitools-open-language',$('language').value)}catch{}});
 const storageKey='hanitools-supplier-comparison:local';
-let lang='de', draft=example(),transferred=false;
+let lang=$('language').value==='en'?'en':'de', draft=example(),transferred=false;
 if(new URLSearchParams(location.search).get('from')==='materialliste'){
  try{const raw=sessionStorage.getItem(COMPARISON_TRANSFER_KEY);if(raw){draft=readComparisonProject(raw);transferred=true;sessionStorage.removeItem(COMPARISON_TRANSFER_KEY)}}catch{}
  try{history.replaceState(history.state,'',location.pathname)}catch{}
@@ -61,7 +63,7 @@ function renderResult(){
 function render(){
  document.documentElement.lang=lang;
  const texts={back:['← Alle Rechner','← All calculators'],heading:['Lieferantenvergleich','Supplier comparison'],sub:['Materialpositionen, Rabatte und Frachtkosten vergleichen. Ohne Anmeldung.','Compare material items, discounts and shipping. No sign-up.'],example:['Beispiel laden','Load example'],supplierTitle:['Lieferanten','Suppliers'],basis:['Preise beider Angebote auf derselben Netto- oder Brutto-Basis eingeben. Rabatte gelten auf den Warenwert; Fracht wird danach addiert.','Use the same net or gross basis for both offers. Discounts apply to goods; shipping is added afterward.'],itemsTitle:['Materialpositionen','Material items'],add:['+ Position hinzufügen','+ Add item'],hint:['Leere Preise gelten als fehlendes Angebot. Preis 0 ist ein gültiger, kostenloser Artikel.','Empty prices count as missing. A price of 0 is a valid free item.'],resultTitle:['Ergebnis','Results'],projectTitle:['Projekt und Export','Project and export'],save:['Lokal speichern','Save locally'],load:['Entwurf laden','Load draft'],removeDraft:['Entwurf entfernen','Remove draft'],exportJson:['Projektdatei sichern','Export project'],importJson:['Projektdatei laden','Import project'],exportCsv:['CSV herunterladen','Download CSV'],print:['Drucken / PDF','Print / PDF'],privacy:['Alle Daten bleiben in deinem Browser. Es wird kein Konto benötigt.','All data stays in your browser. No account is required.'],disclaimer:['Unverbindlicher Preisvergleich. Lieferbedingungen, Mindestmengen, Steuern und Produktgleichwertigkeit vor der Bestellung prüfen.','Estimate only. Verify delivery conditions, minimum quantities, taxes and product equivalence before ordering.']};
- for(const [id,t]of Object.entries(texts))$(id).textContent=tr(...t);
+ for(const [id,t]of Object.entries(texts))$(id).textContent=tr(...t);document.title=$('heading').textContent+' | HaniTools';
  renderFields();renderResult();
 }
 function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error)}

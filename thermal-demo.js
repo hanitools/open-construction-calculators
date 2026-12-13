@@ -1,7 +1,9 @@
 import {compareAssemblies,assemblyProject,readAssemblyProject,MAX_LAYERS} from './thermal-layers.js';
 import {csvCell} from './supplier-costs.js';
 const $=id=>document.getElementById(id);
-let lang='de',draft=example();
+try{if(localStorage.getItem('hanitools-open-language')==='en')$('lang').value='en'}catch{}
+$('lang').addEventListener('change',()=>{try{localStorage.setItem('hanitools-open-language',$('lang').value)}catch{}});
+let lang=$('lang').value==='en'?'en':'de',draft=example();
 const tr=(de,en)=>lang==='de'?de:en,storageKey='hanitools-thermal-layers:local';
 const palette=['#98b4bc','#d6a773','#a2bea5','#d4c6a1','#93a7bb','#799b9d'];
 function example(){const variant=(name,mm)=>({name,rsi:'0,13',rse:'0,04',layers:[{name:'Innenputz',thicknessMm:'15',lambda:'0,7'},{name:'Mauerwerk',thicknessMm:'240',lambda:'0,8'},{name:'Dämmung',thicknessMm:mm,lambda:'0,035'},{name:'Außenputz',thicknessMm:'10',lambda:'0,7'}]});return {a:variant('Variante A','100'),b:variant('Variante B','160')}}
@@ -30,7 +32,7 @@ function renderResult(){
  try{
  const r=compareAssemblies(draft);$('error').textContent='';$('result').replaceChildren();
  const metrics=el('div',undefined,'metrics');
- for(const a of [r.a,r.b]){const metric=el('div',undefined,'metric');metric.append(el('span',a.name+' · U (W/m²K)'),el('strong',format(a.uValue,4)),el('span','R = '+format(a.totalResistance)+' m²K/W'));metrics.append(metric)}
+ for(const a of [r.a,r.b]){const metric=el('div',undefined,'metric');metric.append(el('span',a.name+' · U (W/m²K)'),el('strong',new Intl.NumberFormat(lang==='de'?'de-DE':'en-GB',{minimumFractionDigits:4,maximumFractionDigits:4}).format(a.uValue)),el('span','R = '+format(a.totalResistance)+' m²K/W'));metrics.append(metric)}
  const diff=el('div',undefined,'metric');diff.append(el('span',tr('U-Wert-Änderung B vs. A','U-value change B vs. A')),el('strong',format(r.relativeReductionPercent===0?0:-r.relativeReductionPercent,1)+' %'),el('span',tr('bezogen auf Variante A','relative to variant A')));metrics.append(diff);$('result').append(metrics);
  // Use one length scale for both variant bars. This illustrates thickness only.
  const max=Math.max(r.a.thicknessMm,r.b.thicknessMm);
@@ -47,7 +49,7 @@ function renderResult(){
 function render(){
  document.documentElement.lang=lang;
  const labels={back:['← Alle Rechner','← All calculators'],title:['U-Wert-Schichtenvergleich','Multilayer U-value comparison'],subtitle:['Zwei homogene Bauteilaufbauten vergleichen. Ohne Anmeldung.','Compare two homogeneous assemblies. No sign-up.'],example:['Beispiel laden','Load example'],copyA:['A nach B kopieren','Copy A to B'],resultTitle:['Ergebnis','Result'],formula:['R = Dicke (m) ÷ λ, U = 1 ÷ (Rsi + ΣR + Rse).','R = thickness (m) ÷ λ, U = 1 ÷ (Rsi + ΣR + Rse).'],notice:['Vereinfachte eindimensionale Rechnung. Kein GEG-, Feuchte-, Schimmel-, Wärmebrücken- oder Ausführungsnachweis. Wärmeleitwerte und Übergangswiderstände passend zum Projekt eingeben.','Simplified one-dimensional model. No compliance, moisture, mould, thermal-bridge or design verification. Enter project-specific conductivity and surface resistances.'],projectTitle:['Projekt und Export','Project and export'],save:['Lokal speichern','Save locally'],load:['Entwurf laden','Load draft'],removeDraft:['Entwurf entfernen','Remove draft'],exportJson:['Projektdatei sichern','Export project'],importJson:['Projektdatei laden','Import project'],exportCsv:['CSV herunterladen','Download CSV'],print:['Drucken / PDF','Print / PDF'],privacy:['Alle Werte bleiben auf deinem Gerät.','All values stay on your device.']};
- for(const [id,t]of Object.entries(labels))$(id).textContent=tr(...t);renderFields();renderResult();
+ for(const [id,t]of Object.entries(labels))$(id).textContent=tr(...t);document.title=$('title').textContent+' | HaniTools';renderFields();renderResult();
 }
 function message(t,error=false){$('message').textContent=t;$('message').classList.toggle('error',error)}
 function safe(f){try{f()}catch(e){message(tr('Nicht möglich: ','Unable to complete: ')+e.message,true)}}

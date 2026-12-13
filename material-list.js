@@ -57,3 +57,9 @@ export function toSupplierComparison(list){
  if(!p.rows.length)throw new RangeError('Material list is empty');
  return {items:p.rows.map(r=>({name:r.name,unit:r.unit,quantity:String(Math.round(r.quantity*1000)/1000),priceA:'',priceB:''})),vendorA:{name:'Anbieter A',discount:'0',shipping:'0'},vendorB:{name:'Anbieter B',discount:'0',shipping:'0'}};
 }
+
+const sources={
+ concrete:['Beton','Concrete'],screed:['Estrich','Screed'],masonry:['Mauerwerk','Masonry'],paving:['Pflaster','Paving'],paint:['Farbe','Paint'],timber:['Holzbedarf','Timber'],excavation:['Aushub','Excavation'],plaster:['Putz','Plaster'],insulationBoards:['Dämmplatten','Insulation boards'],bulkAggregate:['Schüttgut','Bulk aggregate'],membraneRolls:['Abdichtungsbahnen','Membrane rolls'],floorCovering:['Bodenbelag','Flooring'],jointSealant:['Fugendichtstoff','Sealant'],wallpaper:['Tapete','Wallpaper'],decking:['Terrassendielen','Decking'],skirting:['Sockelleisten','Skirting boards'],gutter:['Dachrinnenbedarf','Gutter quantities'],fence:['Zaunelemente','Fence panels'],'timber-cut':['Holz-Zuschnitt','Timber cutting plan']
+};
+export function materialSourceLabel(source,lang='de'){return Object.hasOwn(sources,source)?sources[source][lang==='en'?1:0]:source;}
+export function materialCountLabel(count,lang='de'){return count+' '+(lang==='en'?(count===1?'item':'items'):(count===1?'Position':'Positionen'));}

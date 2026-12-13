@@ -2,6 +2,9 @@ import * as f from './index.js';
 import {estimateSketch,renderEstimateSketch} from './estimate-visuals.js';
 import {estimateMaterialRows,loadStoredMaterialList,appendMaterialRows,saveStoredMaterialList} from './material-list.js';
 const $=id=>document.getElementById(id);
+try{if(localStorage.getItem('hanitools-open-language')==='en')$('lang').value='en'}catch{}
+$('lang').addEventListener('change',()=>{try{localStorage.setItem('hanitools-open-language',$('lang').value)}catch{}});
+const numberFormat=(lang,max=4)=>new Intl.NumberFormat(lang==='de'?'de-DE':'en-GB',{maximumFractionDigits:max});
 const common=['reservePercent','Reserve (%)','Reserve (%)',5];
 const configs={
  concrete:['Beton','Concrete',[['length','Länge (m)','Length (m)',5],['width','Breite (m)','Width (m)',4],['thickness','Dicke (m)','Thickness (m)',.15],common]],
@@ -65,7 +68,7 @@ const originals=[
 let lng=0,currentSketch=null,currentMaterialRows=[];
 function renderDirectory(){
  const group=$('group').value,term=$('search').value.trim().toLocaleLowerCase(),list=$('directory');list.replaceChildren();
- const entries=[...originals.map(([route,g,de,en,descDe,descEn])=>({route,g,name:tr(de,en),desc:tr(descDe,descEn),keywords:[de,en,descDe,descEn].join(' ')})),{href:'./holz-zuschnitt.html',g:'material',name:tr('Holz-Zuschnittplan','Timber cutting plan'),desc:tr('Gemischte Stücklängen, Sägefuge und Reststücke','Mixed cut lengths, kerf and offcuts'),keywords:'Holz Zuschnitt Sägefuge Reststück Handelslängen timber stock cutting saw kerf'}, {href:'./schichten-uwert.html',g:'roof',name:tr('U-Wert-Schichtenvergleich','Multilayer U-value comparison'),desc:tr('Zwei Bauteilaufbauten mit einzelnen Schichten','Two assemblies with individual layers'),keywords:'U-Wert Schichtenvergleich Dämmstärke Wärme Widerstand thermal insulation multilayer assembly'}, {href:'./kostenvergleich.html',g:'material',name:tr('Lieferantenvergleich','Supplier comparison'),desc:tr('Mehrere Preise, Rabatte und Fracht','Multiple prices, discounts and shipping'),keywords:'Lieferantenvergleich Materialkosten Preisvergleich Angebot Rabatt Fracht supplier comparison price shipping discount'},...Object.entries(configs).map(([key,c])=>({key,g:meta[key][0],name:c[lng],desc:meta[key][lng+1],keywords:[c[0],c[1],meta[key][1],meta[key][2]].join(' ')}))];
+ const entries=[...originals.map(([route,g,de,en,descDe,descEn])=>({route,g,name:tr(de,en),desc:tr(descDe,descEn+' · German interface'),keywords:[de,en,descDe,descEn].join(' ')})),{href:'./holz-zuschnitt.html',g:'material',name:tr('Holz-Zuschnittplan','Timber cutting plan'),desc:tr('Gemischte Stücklängen, Sägefuge und Reststücke','Mixed cut lengths, kerf and offcuts'),keywords:'Holz Zuschnitt Sägefuge Reststück Handelslängen timber stock cutting saw kerf'}, {href:'./schichten-uwert.html',g:'roof',name:tr('U-Wert-Schichtenvergleich','Multilayer U-value comparison'),desc:tr('Zwei Bauteilaufbauten mit einzelnen Schichten','Two assemblies with individual layers'),keywords:'U-Wert Schichtenvergleich Dämmstärke Wärme Widerstand thermal insulation multilayer assembly'}, {href:'./kostenvergleich.html',g:'material',name:tr('Lieferantenvergleich','Supplier comparison'),desc:tr('Mehrere Preise, Rabatte und Fracht','Multiple prices, discounts and shipping'),keywords:'Lieferantenvergleich Materialkosten Preisvergleich Angebot Rabatt Fracht supplier comparison price shipping discount'},...Object.entries(configs).map(([key,c])=>({key,g:meta[key][0],name:c[lng],desc:meta[key][lng+1],keywords:[c[0],c[1],meta[key][1],meta[key][2]].join(' ')}))];
  const matches=entries.filter(e=>(!group||e.g===group)&&(!term||e.keywords.toLocaleLowerCase().includes(term)));
  for(const e of matches){
   const el=document.createElement(e.route||e.href?'a':'button');
@@ -97,8 +100,11 @@ function compute(key,data) {
  if(!Object.hasOwn(configs,key))throw new Error('Unknown calculator');const config=configs[key];
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Invalid inputs');
  const fields=config[2].map(x=>x[0]);
- if(Object.keys(data).length!==fields.length||fields.some(k=>!Object.hasOwn(data,k)||typeof data[k]!=='number'||!Number.isFinite(data[k])))throw new Error('Invalid inputs');
- return key==='materialCosts'?f.materialCosts({items:[{name:'Material',...data}]}):f[key](data);
+ if(Object.keys(data).length!==fields.length)throw new Error('Invalid inputs');
+ for(const field of fields)if(!Object.hasOwn(data,field)||typeof data[field]!=='number'||!Number.isFinite(data[field]))throw new Error(field+' must be a finite number');
+ const result=key==='materialCosts'?f.materialCosts({items:[{name:'Material',...data}]}):f[key](data);
+ if(Object.values(result).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw new RangeError('Quantity overflow');
+ return result;
 }
 function createProject(){const calculator=$('chooser').value, inputs=getData();compute(calculator,inputs);return {schema:projectSchema,version:1,calculator,inputs}}
 function parseProject(raw){if(typeof raw!=='string'||new TextEncoder().encode(raw).length>100000)throw new Error('Invalid file size');const p=JSON.parse(raw);if(!p||p.schema!==projectSchema||p.version!==1||typeof p.calculator!=='string')throw new Error('Invalid project format');compute(p.calculator,p.inputs);return {calculator:p.calculator,inputs:p.inputs}}
@@ -109,6 +115,18 @@ function renderFields(values){
   const input=document.createElement('input');input.type='number';input.step='any';input.min='0';input.required=true;input.name=name;input.value=values&&Object.hasOwn(values,name)?values[name]:value;
   label.append(input);$('fields').append(label);
  }
+ $('formatHelp').replaceChildren();
+ if(key==='masonry'||key==='paving'){
+  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=tr('Steine/m² aus Format berechnen','Calculate units/m² from dimensions');details.append(summary);
+  const grid=document.createElement('div');grid.className='fields';const inputs=[];
+  for(const [de,en,val] of [['Steinlänge (mm)','Unit length (mm)',key==='paving'?200:240],['Sichtbare Steinbreite / Höhe (mm)','Visible unit width / height (mm)',key==='paving'?100:113],['Fuge längs (mm)','Horizontal joint (mm)',key==='paving'?3:10],['Fuge quer (mm)','Vertical joint (mm)',key==='paving'?3:12]]){
+   const label=document.createElement('label'),input=document.createElement('input');label.textContent=tr(de,en);input.type='number';input.min='0';input.step='any';input.value=val;label.append(input);grid.append(label);inputs.push(input);
+  }
+  const apply=document.createElement('button'),hint=document.createElement('small');apply.type='button';apply.textContent=tr('Format übernehmen','Apply dimensions');hint.textContent=tr('Beispielmaße, keine Herstellerformate. Sichtmaß einschließlich passender Fugen berücksichtigen; Verband und Randzuschnitte separat prüfen.','Example dimensions, not manufacturer specifications. Use exposed unit dimensions and matching joints; check bond and edge cuts separately.');
+  apply.addEventListener('click',()=>{try{const dimensions=inputs.map(i=>i.value===''?NaN:Number(i.value));const quantity=f.unitsPerSquareMetre({lengthMm:dimensions[0],widthMm:dimensions[1],jointLengthMm:dimensions[2],jointWidthMm:dimensions[3]});$('fields').querySelector('[name="'+(key==='paving'?'stonesPerM2':'blocksPerM2')+'"]').value=quantity;calculate();}catch(e){hint.textContent=tr('Bitte gültige Steinmaße und Fugen eingeben.','Enter valid unit dimensions and joints.')}});
+  details.append(grid,apply,hint);$('formatHelp').append(details);
+ }
+ if(key==='thermalResistance'){const a=document.createElement('a');a.href='./schichten-uwert.html';a.textContent=tr('Schichtaufbau statt R-Wert eingeben','Enter individual layers instead of R-value');$('formatHelp').append(a)}
  const cautions={
   timber:tr('Sägeverlust, Fehlstellen und Statik separat prüfen.','Check saw kerf, defects and structural requirements separately.'),
   excavation:tr('Keine Böschung, Verbau- oder Sicherheitsplanung.','No slope, shoring or excavation safety design.'),
@@ -134,9 +152,11 @@ function render(values){
  for(const [key,v] of Object.entries(configs)){const option=document.createElement('option');option.value=key;option.textContent=v[lng];$('chooser').append(option)}
  if(old)$('chooser').value=old;
  $('chooserLabel').firstChild.textContent=tr('Rechner auswählen','Select calculator');
+ document.title=tr('HaniTools – Kostenlose Bedarfsrechner','HaniTools – Free construction calculators');
+ $('originLabel').textContent=tr('Ein Open-Source-Projekt von','An open-source project by');$('sourceLink').textContent=tr('Quellcode auf GitHub','Source on GitHub');$('licenseLink').textContent=tr('MIT-Lizenz','MIT license');
  $('tagline').textContent=tr('30 kostenlose Rechner für Bau und Handwerk – ohne Anmeldung','30 free construction calculators – no sign-up');
- $('calc').textContent=tr('Berechnen','Calculate');$('original').textContent=tr('Die sieben Originalrechner öffnen','Open the seven original calculators');
- $('status').textContent=tr('Diese Seite enthält 20 ergänzende Rechner sowie Links zu drei Spezialrechnern. Alle Berechnungen und Dateien bleiben auf deinem Gerät.','This page contains 20 supplemental calculators and links to three specialized calculators. All calculations and files stay on your device.');
+ $('calc').textContent=tr('Berechnen','Calculate');$('original').textContent=tr('Zu den sieben Originalrechnern in der Übersicht','Find the seven original calculators in the directory');
+ $('status').textContent=tr('20 Einzelrechner, 3 ergänzende Spezialrechner und 7 Originalrechner (Deutsch). Alle Berechnungen und Dateien bleiben auf deinem Gerät.','20 single-form calculators, 3 specialized supplemental tools and 7 original calculators (German). All calculations and files stay on your device.');
  $('projectTitle').textContent=tr('Projekt & Ergebnisse','Project & results');$('materialLink').textContent=tr('Materialliste öffnen','Open material list');$('transferMaterial').textContent=tr('Bestellmengen in Materialliste übernehmen','Add order quantities to material list');
  $('diagramTitle').textContent=tr('Maßstäbliche Skizze','Dimensioned sketch');$('diagramNote').textContent=tr('Schematische Geometrie aus den Eingaben. Ansichten jeweils separat skaliert.','Schematic geometry derived from the inputs. Each view is scaled independently.');$('downloadSvg').textContent=tr('Skizze als SVG sichern','Download sketch as SVG');
  $('privacy').textContent=tr('Keine Registrierung. Entwürfe bleiben in diesem Browser. Projektdateien kannst du auf anderen Geräten laden.','No sign-up. Drafts stay in this browser. Import project files on other devices.');
@@ -144,10 +164,23 @@ function render(values){
  setupDirectory();
  renderFields(values);
 }
+function friendlyError(err,key){
+ const msg=String(err.message||err);
+ if(lng)return msg;
+ const field=configs[key]?.[2].find(([name])=>msg.startsWith(name+' '));
+ if(field)return field[1]+': '+(msg.includes('positive integer')?'Bitte eine positive ganze Zahl eingeben.':msg.includes('integer')?'Bitte eine ganze Zahl eingeben.':msg.includes('non-negative')?'Bitte eine Zahl größer oder gleich null eingeben.':msg.includes('positive')?'Bitte eine Zahl größer als null eingeben.':'Bitte eine gültige Zahl eingeben.');
+ const translations={
+ 'Invalid inputs':'Bitte alle Eingabefelder vollständig ausfüllen.','Unknown calculator':'Unbekannter Rechner.','Openings exceed area':'Die Öffnungen dürfen die Gesamtfläche nicht überschreiten.','Quantity overflow':'Die berechnete Menge ist zu groß. Bitte Maße und Einheiten prüfen.','Package count exceeds safe range':'Die Anzahl der Gebinde ist zu groß. Bitte Eingaben prüfen.','Required piece exceeds available stock length':'Die Stücklänge ist größer als die Handelslänge.','Invalid pieces per stock':'Ungültige Stückzahl pro Handelslänge.','Amount exceeds safe range':'Der Betrag ist zu groß.','Total exceeds safe range':'Die Gesamtsumme ist zu groß.','Invalid thermal resistance':'Der Wärmewiderstand ist ungültig.','Loose volume factor must be at least 1':'Der Auflockerungsfaktor muss mindestens 1 betragen.','Mass overflow':'Die berechnete Masse ist zu groß.','Overlap must be smaller than roll dimensions':'Die Überdeckung muss kleiner als die Rollenmaße sein.','Cut length exceeds roll length':'Die Zuschnittlänge ist größer als die Rollenlänge.','Invalid strips per roll':'Die Anzahl der Bahnen pro Rolle ist ungültig.','Board is shorter than deck run; select longer stock':'Die Dielen sind zu kurz. Bitte eine größere Handelslänge wählen.','Gate width must be smaller than fence length':'Die Torbreite muss kleiner als die Zaunlänge sein.','Deductions exceed wall length':'Die Abzüge dürfen die Wandlänge nicht überschreiten.','Invalid file size':'Die Datei ist zu groß oder ungültig.','Invalid project format':'Ungültiges Projektformat.'
+ };
+ return translations[msg]||'Bitte die Eingaben und Einheiten prüfen.';
+}
 function calculate(){
  try{
  const key=$('chooser').value,data=getData(),result=compute(key,data);
- const format=new Intl.NumberFormat(lng?'en':'de',{maximumFractionDigits:4});
+ const format=numberFormat(langCode());
+ $('calculationHint').textContent='';
+ if(key==='wallpaper'){const base=f.wallpaper({...data,trimMm:0,reservePercent:0});$('calculationHint').textContent=tr('Vergleich ohne Zuschneidezugabe und Reserve: ','Comparison without trim allowance and reserve: ')+format.format(base.rolls)+tr(' Rollen. Mit gewählten Eingaben: ',' rolls. With current inputs: ')+format.format(result.rolls)+tr(' Rollen. Pro Rolle passen ',' rolls. Each roll yields ')+format.format(result.stripsPerRoll)+tr(' ganze Bahnen. Schon eine kleine Zugabe kann diese Anzahl reduzieren.',' full drops. Even a small trim allowance can reduce this number.')}
+ if(key==='concrete'&&Object.entries(data).some(([k,v])=>['length','width','thickness'].includes(k)&&v>100))$('calculationHint').textContent=tr('Sehr großes Maß – bitte Einheiten prüfen (Meter, nicht Zentimeter).','Very large dimension – check units (metres, not centimetres).');
  $('result').textContent=Object.entries(result).filter(([k,v])=>labels[k]&&typeof v==='number').map(([k,v])=>labels[k][lng]+': '+format.format(v)).join('\n');
  const model=estimateSketch(key,data,result);
  $('diagramPanel').hidden=!model;
@@ -155,11 +188,11 @@ function calculate(){
  try{currentMaterialRows=estimateMaterialRows(key,data,result,langCode())}catch{currentMaterialRows=[]}
  $('transferMaterial').hidden=currentMaterialRows.length===0;
  return result;
- }catch(err){$('result').textContent=tr('Ungültige Eingabe: ','Invalid input: ')+err.message;$('diagramPanel').hidden=true;currentSketch=null;currentMaterialRows=[];$('transferMaterial').hidden=true;$('diagram').replaceChildren();return null}
+ }catch(err){$('result').textContent=tr('Ungültige Eingabe: ','Invalid input: ')+friendlyError(err,$('chooser').value);$('calculationHint').textContent='';$('diagramPanel').hidden=true;currentSketch=null;currentMaterialRows=[];$('transferMaterial').hidden=true;$('diagram').replaceChildren();return null}
 }
 function langCode(){return lng?'en':'de'}
 function inform(message){$('message').textContent=message}
-function safely(action){try{action()}catch(e){inform(tr('Nicht möglich: ','Unable to complete: ')+e.message)}}
+function safely(action){try{action()}catch(e){inform(tr('Nicht möglich: ','Unable to complete: ')+friendlyError(e,$('chooser').value))}}
 function download(content,mime,name){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function restore(raw){const p=parseProject(raw);$('chooser').value=p.calculator;renderFields(p.inputs);inform(tr('Projekt geladen.','Project loaded.'))}
 $('search').addEventListener('input',renderDirectory);$('group').addEventListener('change',renderDirectory);
@@ -172,9 +205,9 @@ $('load').addEventListener('click',()=>safely(()=>{const raw=localStorage.getIte
 $('clear').addEventListener('click',()=>safely(()=>{localStorage.removeItem(storagePrefix+$('chooser').value);inform(tr('Lokaler Entwurf entfernt.','Local draft removed.'))}));
 $('exportJson').addEventListener('click',()=>safely(()=>{const p=createProject();download(JSON.stringify(p,null,2),'application/json',p.calculator+'.json');inform(tr('Projektdatei erstellt.','Project file created.'))}));
 $('importJson').addEventListener('click',()=>$('projectFile').click());
-$('projectFile').addEventListener('change',async()=>{const file=$('projectFile').files?.[0];if(!file)return;try{if(file.size>100000)throw new Error('File too large');restore(await file.text())}catch(e){inform(tr('Projektdatei ungültig: ','Invalid project file: ')+e.message)}finally{$('projectFile').value=''}});
-$('exportCsv').addEventListener('click',()=>safely(()=>{const project=createProject(),result=compute(project.calculator,project.inputs);const rows=[[tr('Position','Item'),tr('Wert','Value')],...Object.entries(result).filter(([k,v])=>labels[k]&&typeof v==='number').map(([k,v])=>[labels[k][lng],String(v)])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(lng?',':';')).join('\r\n');download('\ufeff'+csv,'text/csv;charset=utf-8',project.calculator+'.csv')}));
-$('transferMaterial').addEventListener('click',()=>safely(()=>{createProject();calculate();if(!currentMaterialRows.length)return;const list=appendMaterialRows(loadStoredMaterialList(localStorage),currentMaterialRows);saveStoredMaterialList(localStorage,list);inform(currentMaterialRows.length+' '+tr('Position(en) übernommen. Materialliste enthält jetzt ','item(s) added. Material list now contains ')+list.rows.length+' '+tr('Positionen.','items.'))}));
+$('projectFile').addEventListener('change',async()=>{const file=$('projectFile').files?.[0];if(!file)return;try{if(file.size>100000)throw new Error('File too large');restore(await file.text())}catch(e){inform(tr('Projektdatei ungültig: ','Invalid project file: ')+friendlyError(e,$('chooser').value))}finally{$('projectFile').value=''}});
+$('exportCsv').addEventListener('click',()=>safely(()=>{const project=createProject(),result=compute(project.calculator,project.inputs);const rows=[[tr('Position','Item'),tr('Wert','Value')],...Object.entries(result).filter(([k,v])=>labels[k]&&typeof v==='number').map(([k,v])=>[labels[k][lng],lng?String(v):String(v).replace('.',',')])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(lng?',':';')).join('\r\n');download('\ufeff'+csv,'text/csv;charset=utf-8',project.calculator+'.csv')}));
+$('transferMaterial').addEventListener('click',()=>safely(()=>{createProject();calculate();if(!currentMaterialRows.length)return;const list=appendMaterialRows(loadStoredMaterialList(localStorage),currentMaterialRows);saveStoredMaterialList(localStorage,list);inform(currentMaterialRows.length+' '+tr(currentMaterialRows.length===1?'Position übernommen. Materialliste enthält jetzt ':'Positionen übernommen. Materialliste enthält jetzt ',currentMaterialRows.length===1?'item added. Material list now contains ':'items added. Material list now contains ')+list.rows.length+' '+tr(list.rows.length===1?'Position.':'Positionen.',list.rows.length===1?'item.':'items.'))}));
 $('downloadSvg').addEventListener('click',()=>safely(()=>{createProject();calculate();if(currentSketch)download(new XMLSerializer().serializeToString(currentSketch),'image/svg+xml',$('chooser').value+'-skizze.svg')}));
 $('print').addEventListener('click',()=>safely(()=>{createProject();calculate();window.print()}));
 render();

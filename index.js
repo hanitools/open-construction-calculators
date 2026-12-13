@@ -178,3 +178,13 @@ export function gutter({runLengthM,stockLengthM,maxBracketSpacingM,reservePercen
   if(!Number.isSafeInteger(brackets)||!Number.isFinite(purchasedM)) throw new RangeError('Quantity overflow');
   return {netM,orderM,stockCount,purchasedM,connectors,brackets};
 }
+
+
+/** Geometric units per square metre in a regular rectangular grid. */
+export function unitsPerSquareMetre({lengthMm,widthMm,jointLengthMm=0,jointWidthMm=0}){
+ const length=pos(lengthMm,'lengthMm')+nonneg(jointLengthMm,'jointLengthMm');
+ const width=pos(widthMm,'widthMm')+nonneg(jointWidthMm,'jointWidthMm');
+ const units=1000000/(length*width);
+ if(!Number.isFinite(units)||units<=0)throw new RangeError('Quantity overflow');
+ return units;
+}

@@ -2,7 +2,9 @@ import {planTimberCuts,cutProject,readCutProject,MAX_CUT_PIECES} from './timber-
 import {csvCell} from './supplier-costs.js';
 import {loadStoredMaterialList,appendMaterialRows,saveStoredMaterialList} from './material-list.js';
 const $=id=>document.getElementById(id),key='hanitools-timber-cut:local';
-let lang='de',draft=example();
+try{if(localStorage.getItem('hanitools-open-language')==='en')$('lang').value='en'}catch{}
+$('lang').addEventListener('change',()=>{try{localStorage.setItem('hanitools-open-language',$('lang').value)}catch{}});
+let lang=$('lang').value==='en'?'en':'de',draft=example();
 const tr=(de,en)=>lang==='de'?de:en;
 function example(){return {stockMm:'3000',kerfMm:'3',trimMm:'5',pieces:[{name:'A',lengthMm:'1900',quantity:2},{name:'B',lengthMm:'1000',quantity:2},{name:'C',lengthMm:'500',quantity:3}]}}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
@@ -19,7 +21,7 @@ function fields(){
 }
 const format=(v,d=1)=>new Intl.NumberFormat(lang==='de'?'de-DE':'en-GB',{maximumFractionDigits:d}).format(v);
 const mm=v=>format(v)+' mm';
-const colors=['#c9e1d8','#e2cda9','#c0d1df','#ddd0e2','#d9e6ba','#afcbd0'];
+const cutColor='#c9e1d8';
 function renderResult(){
  try{
  const r=planTimberCuts(draft);$('error').textContent='';$('results').replaceChildren();
@@ -31,14 +33,14 @@ function renderResult(){
   const bar=el('div',undefined,'stockbar');bar.setAttribute('role','img');bar.setAttribute('aria-label',b.pieces.map(p=>p.name+' '+p.lengthMm+' mm').join(', ')+', '+tr('Reststück ','Offcut ')+b.remainingMm+' mm');
   const segment=(length,color,label)=>{if(length<=0)return;const span=el('span',length/r.stockMm>.13?label:'');span.style.flexBasis=(length/r.stockMm*100)+'%';span.style.flexShrink='0';span.style.backgroundColor=color;span.title=label;bar.append(span)};
   segment(Number(String(draft.trimMm).replace(',','.')),'#bf8e68',tr('Beschnitt','Trim'));
-  b.pieces.forEach((p,i)=>{segment(p.lengthMm,colors[i%colors.length],p.name+' '+format(p.lengthMm));segment(p.kerfAfterMm,'#bf8e68',tr('Sägefuge','Kerf'))});
+  b.pieces.forEach((p,i)=>{segment(p.lengthMm,cutColor,p.name+' '+format(p.lengthMm));segment(p.kerfAfterMm,'#bf8e68',tr('Sägefuge','Kerf'))});
   segment(b.remainingMm,'#e1e9eb',tr('Rest ','Offcut ')+format(b.remainingMm));segment(Number(String(draft.trimMm).replace(',','.')),'#bf8e68',tr('Beschnitt','Trim'));div.append(bar);
   div.append(el('p',b.pieces.map(p=>p.name+' '+mm(p.lengthMm)).join('  ·  ')+'  |  '+tr('Reststück ','Offcut ')+mm(b.remainingMm),'sequence'));$('results').append(div);
  });return r;
  }catch(e){$('results').replaceChildren();$('error').textContent=tr('Bitte Eingaben prüfen. ','Please check inputs. ')+e.message;return null}
 }
 function render(){
- document.documentElement.lang=lang;const names={back:['← Alle Rechner','← All calculators'],title:['Holz-Zuschnittplan','Timber cutting plan'],subtitle:['Unterschiedliche Stücklängen aus Handelslängen planen, Sägefugen und Reststücke berücksichtigen.','Plan mixed cut lengths from stock, including saw kerf and offcuts.'],example:['Beispiel laden','Load example'],stockTitle:['Handelslänge und Sägefuge','Stock length and saw kerf'],trimNote:['Endbeschnitt je Ende enthält bereits den dafür nötigen Sägeverlust.','End trim per end includes the associated kerf.'],pieceTitle:['Benötigte Zuschnitte','Required cuts'],add:['+ Stück hinzufügen','+ Add piece'],resultsTitle:['Zuschnittvorschlag','Cutting proposal'],notice:['Heuristisches Verfahren mit absteigenden Stücklängen. Eine optimale globale Zuschnittkombination ist nicht garantiert. Keine Statik-, Befestigungs- oder Arbeitssicherheitsplanung. Tatsächliche Maße und Sägefuge vor dem Zuschnitt prüfen.','Heuristic method with decreasing cut lengths. A globally optimal combination is not guaranteed. No structural, fixing or occupational safety design. Verify actual sizes and kerf before cutting.'],projectTitle:['Projekt und Export','Project and export'],material:['Handelslängen in Materialliste übernehmen','Add stock lengths to material list'],materialLink:['Materialliste öffnen','Open material list'],save:['Lokal speichern','Save locally'],load:['Entwurf laden','Load draft'],removeDraft:['Entwurf entfernen','Remove draft'],exportJson:['Projektdatei sichern','Export project'],importJson:['Projektdatei laden','Import project'],exportCsv:['CSV herunterladen','Download CSV'],print:['Drucken / PDF','Print / PDF']};for(const [id,v]of Object.entries(names))$(id).textContent=tr(...v);fields();renderResult()
+ document.documentElement.lang=lang;const names={back:['← Alle Rechner','← All calculators'],title:['Holz-Zuschnittplan','Timber cutting plan'],subtitle:['Unterschiedliche Stücklängen aus Handelslängen planen, Sägefugen und Reststücke berücksichtigen.','Plan mixed cut lengths from stock, including saw kerf and offcuts.'],example:['Beispiel laden','Load example'],stockTitle:['Handelslänge und Sägefuge','Stock length and saw kerf'],trimNote:['Endbeschnitt je Ende enthält bereits den dafür nötigen Sägeverlust.','End trim per end includes the associated kerf.'],pieceTitle:['Benötigte Zuschnitte','Required cuts'],add:['+ Stück hinzufügen','+ Add piece'],resultsTitle:['Zuschnittvorschlag','Cutting proposal'],notice:['Heuristisches Verfahren mit absteigenden Stücklängen. Eine optimale globale Zuschnittkombination ist nicht garantiert. Keine Statik-, Befestigungs- oder Arbeitssicherheitsplanung. Tatsächliche Maße und Sägefuge vor dem Zuschnitt prüfen.','Heuristic method with decreasing cut lengths. A globally optimal combination is not guaranteed. No structural, fixing or occupational safety design. Verify actual sizes and kerf before cutting.'],projectTitle:['Projekt und Export','Project and export'],material:['Handelslängen in Materialliste übernehmen','Add stock lengths to material list'],materialLink:['Materialliste öffnen','Open material list'],save:['Lokal speichern','Save locally'],load:['Entwurf laden','Load draft'],removeDraft:['Entwurf entfernen','Remove draft'],exportJson:['Projektdatei sichern','Export project'],importJson:['Projektdatei laden','Import project'],exportCsv:['CSV herunterladen','Download CSV'],print:['Drucken / PDF','Print / PDF']};for(const [id,v]of Object.entries(names))$(id).textContent=tr(...v);document.title=$('title').textContent+' | HaniTools';fields();renderResult()
 }
 function msg(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error)}
 function safe(f){try{f()}catch(e){msg(tr('Nicht möglich: ','Unable to complete: ')+e.message,true)}}

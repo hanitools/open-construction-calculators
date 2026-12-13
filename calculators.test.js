@@ -43,3 +43,15 @@ test('gutter: partial stock and spacing round up',()=>{const r=gutter({runLength
 test('gutter: invalid spacing rejected',()=>assert.throws(()=>gutter({runLengthM:12,stockLengthM:3,maxBracketSpacingM:0}),RangeError));
 test('timber: decimal stock ratio should not undercount',()=>assert.equal(timber({pieceLength:.1,pieceCount:3,stockLength:.3}).stockCount,1));
 test('positive sub-epsilon quantity requires one pack',()=>assert.equal(floorCovering({area:1e-20,packM2:1}).packages,1));
+
+import {unitsPerSquareMetre} from './index.js';
+test('format helper: nominal 200 × 100 mm gives 50 units per m²',()=>near(unitsPerSquareMetre({lengthMm:200,widthMm:100}),50));
+test('format helper: joints reduce quantity per square metre',()=>near(unitsPerSquareMetre({lengthMm:200,widthMm:100,jointLengthMm:3,jointWidthMm:3}),1e6/(203*103)));
+test('format helper: invalid sizes or joint dimensions rejected',()=>{assert.throws(()=>unitsPerSquareMetre({lengthMm:0,widthMm:100}),RangeError);assert.throws(()=>unitsPerSquareMetre({lengthMm:200,widthMm:100,jointWidthMm:-1}),RangeError)});
+test('acceptance: wallpaper 18m, 2.5m height, 9 rolls without and 12 with allowance',()=>{const input={wallLengthM:18,wallHeightM:2.5,rollLengthM:10.05,rollWidthM:.53};assert.equal(wallpaper(input).rolls,9);const r=wallpaper({...input,trimMm:50,reservePercent:5});assert.equal(r.rolls,12);assert.equal(r.stripsPerRoll,3)});
+test('acceptance: concrete 5 × 4 × 0.15 with 5% reserve',()=>near(concrete({length:5,width:4,thickness:.15,reservePercent:5}).orderM3,3.15));
+test('acceptance: 50m² paint, two coats, 8m²/l',()=>{const r=paint({area:50,coats:2,coverageM2PerL:8,containerL:10});near(r.netL,12.5);assert.equal(r.containers,2)});
+test('acceptance: paving 20m², 50 per m², 5% reserve',()=>assert.equal(paving({area:20,stonesPerM2:50,reservePercent:5}).orderStones,1050));
+test('acceptance: floor 20m² in 2.5m² packs plus 10%',()=>assert.equal(floorCovering({area:20,packM2:2.5,reservePercent:10}).packages,9));
+test('acceptance: masonry 10m², 12/m² plus 5%',()=>assert.equal(masonry({wallArea:10,blocksPerM2:12,reservePercent:5}).orderBlocks,126));
+test('acceptance: U value 100mm 0.035 conductivity plus 0.40 resistance',()=>near(thermalResistance({thicknessMm:100,lambdaWmK:.035,otherResistance:.4,rsi:.13,rse:.04}).uValue,1/(.1/.035+.4+.13+.04)));

@@ -19,3 +19,4 @@ export declare function decking(input:ReserveInput & {deckLengthM:number;deckWid
 export declare function fence(input:ReserveInput & {lengthM:number;maxPanelWidthM:number;gateWidthM?:number}):{netM:number;panels:number;orderPanels:number;posts:number;panelWidthM:number};
 export declare function skirting(input:ReserveInput & {wallLengthM:number;openingLengthM?:number;stockLengthM:number}):{netM:number;orderM:number;stockCount:number;purchasedM:number};
 export declare function gutter(input:ReserveInput & {runLengthM:number;stockLengthM:number;maxBracketSpacingM:number}):{netM:number;orderM:number;stockCount:number;purchasedM:number;connectors:number;brackets:number};
+export declare function unitsPerSquareMetre(input:{lengthMm:number;widthMm:number;jointLengthMm?:number;jointWidthMm?:number}):number;

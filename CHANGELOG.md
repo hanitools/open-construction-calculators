@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Clarify wallpaper roll-count changes, add rectangular format-to-units helpers for masonry and paving, and link directly to the multilayer editor.
+- Localize input errors and numeric output, retain selected language across supplemental tools, and add public project attribution.
+- Correct material list source names, singular wording, and timber plan legend.
+- Add acceptance fixtures from independent calculator testing.
+
 - Add skirting and straight gutter material estimates with bilingual descriptions and material list transfer.
 - Correct stock rounding at numerical boundaries and ensure positive material quantities require at least one package.
 
