@@ -35,3 +35,5 @@ See the declarations in `index.d.ts`, `supplier-costs.d.ts`, `thermal-layers.d.t
 `hani-plan-model.js` exports `normalizePlan`, `calculateAreas`, `readPlan`, `anonymizePlan` and a public `PLAN_STORAGE_KEY`. The version-1 model uses metres and room coordinates from a rectangular planar origin. `kategorie` is independent of `wohnart`; outdoor areas are excluded from the simplified indoor area schedule. The input geometry is retained in JSON so other planning tools can reuse it. No official measurements, legal assessment or standards verification are provided.
 
 `hani-plan-zoning.js` provides `normalizeZoning`, `calculateZoning`, `readZoning` and `anonymousZoning`. Actual ratios are compared with user-supplied limits; the schematic rectangular geometry is not a surveying or permitting tool.
+
+`hani-plan-stair.js` provides `normalizeStair`, `calculateStair`, `readStair`, `anonymousStair`, riser/tread metrics and scaled stair-section points in metres. It models a single straight stair flight without landings, not compliance or construction.

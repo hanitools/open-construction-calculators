@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Hani Plan stair geometry calculator with adjustable target rise and step length, manual riser count, available run check, dimensioned SVG section and bilingual local project exports.
+
 - Add Hani Plan GRZ/GFZ calculator with user-defined limits, regular ancillary-coverage reference, rectangular SVG site sketch, bilingual UI and local project exports.
 
 - Add Hani Plan living-area and simplified area schedule with a versioned room model, bilingual independent page, local draft, JSON and CSV, print and anonymized share links.

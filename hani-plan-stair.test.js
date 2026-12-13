@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {stairExample,calculateStair,normalizeStair,readStair,anonymousStair} from './hani-plan-stair.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+test('fixture: 2.75 m / 17.5 cm yields 16 risers, 15 treads, 17.1875 cm and 28.625 cm',()=>{const r=calculateStair(stairExample());assert.equal(r.risers,16);assert.equal(r.treads,15);near(r.riseCm,17.1875);near(r.treadCm,28.625);near(r.runM,4.29375);near(r.stepLengthCm,63)});
+test('straight profile has correct end elevation and run',()=>{const r=calculateStair(stairExample());assert.deepEqual(r.points[0],{x:0,y:0});near(r.points.at(-1).x,r.runM);near(r.points.at(-1).y,r.heightM);assert.equal(r.points.length,32);for(let i=1;i<r.points.length;i++)assert.ok(r.points[i].x===r.points[i-1].x||r.points[i].y===r.points[i-1].y)});
+test('manual risers control geometry and target is not the actual rise',()=>{const r=calculateStair({...stairExample(),manualRisers:15});assert.equal(r.risers,15);near(r.riseCm,275/15);near(r.stepLengthCm,63)});
+test('available space gives dimensional warning but does not imply compliance',()=>{const r=calculateStair({...stairExample(),availableRunM:4});assert.ok(r.warnings.includes('space'));near(r.remainingRunM,-.29375);assert.equal(calculateStair(stairExample()).remainingRunM,null)});
+test('high riser count and narrow width give warnings',()=>{const r=calculateStair({...stairExample(),heightM:4,manualRisers:23,widthM:.6});assert.ok(r.warnings.includes('landing'));assert.ok(r.warnings.includes('width'))});
+test('extreme manual rise and tread produce warnings or reject impossible geometry',()=>{const r=calculateStair({...stairExample(),manualRisers:10});assert.ok(r.warnings.includes('rise'));assert.ok(r.warnings.includes('tread'));assert.throws(()=>calculateStair({...stairExample(),manualRisers:2}),e=>e.code==='tread')});
+test('empty, negative, nonfinite and out of range values fail',()=>{for(const x of ['',-1,Infinity,7,'2e2'])assert.throws(()=>calculateStair({...stairExample(),heightM:x}));for(const x of [1,2.5,61])assert.throws(()=>calculateStair({...stairExample(),manualRisers:x}))});
+test('comma decimals and JSON roundtrip, no name in anonymous share',()=>{const p={...stairExample(),heightM:'2,75',projekt:'Private example'};assert.deepEqual(readStair(JSON.stringify(p)),normalizeStair(p));assert.equal(anonymousStair(p).projekt,'Hani Plan');assert.equal(calculateStair(p).risers,16)});
+test('comfort, safety and incline are calculated, not proof of safety',()=>{const r=calculateStair(stairExample());near(r.comfortCm,11.4375);near(r.safetyCm,45.8125);assert.ok(r.slopeDeg>30&&r.slopeDeg<32)});
+test('alternate step length keeps exact tread relationship',()=>{const r=calculateStair({...stairExample(),stepLengthCm:65});near(r.stepLengthCm,65);near(r.treadCm,30.625)});

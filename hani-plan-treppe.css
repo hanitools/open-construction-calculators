@@ -1,0 +1,2 @@
+.stair-diagram svg{display:block;width:100%;max-width:840px;height:auto;border:1px solid #d3dfe3;border-radius:10px;background:#f9fbfc;margin:auto}.stair-diagram{overflow-x:auto}#warnings[hidden]{display:none}#warnings ul{margin:.4rem 0;padding-left:1.4rem}#warnings p{margin:.3rem 0}
+@media(max-width:520px){.stair-diagram svg{min-width:540px}}@media print{.stair-diagram svg{max-height:13cm;min-width:0}}
