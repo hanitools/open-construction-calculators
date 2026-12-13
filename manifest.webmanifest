@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "HaniTools Open Construction",
+  "short_name": "HaniTools Rechner",
+  "description": "Kostenlose Bedarfsrechner für Bau und Handwerk",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f7",
+  "theme_color": "#173849",
+  "icons": [{"src":"./calculator-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

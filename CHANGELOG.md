@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-13
+
+- Add an offline cache scoped to the public project, with versioned assets, local-only storage and web app manifest.
+- Support cached original calculator query routes and separate comparison tools.
+- Add nine offline routing and cache regression tests.
+
 ## 0.2.1 — 2026-12-13
 
 - Dimensioned schematic SVG previews for concrete, excavation, decking, wallpaper and straight fence.

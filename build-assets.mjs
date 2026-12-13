@@ -19,7 +19,7 @@ async function bundle(base,file,replacements={}){
  const name=hashed(base,content);await put(name,content);return name;
 }
 async function html(file,script){
- const content=await read(file);const pattern=/<script type="module" src="\.\/[\w-]+\.js"><\/script>/g;
+ const content=await read(file);const pattern=/<script type="module" src="\.\/(?!register-offline\.js")[\w-]+\.js"><\/script>/g;
  if([...content.matchAll(pattern)].length!==1)throw new Error('Expected one module entry: '+file);
  const updated=content.replace(pattern,'<script type="module" src="./'+script+'"></script>');
  await put(file,updated);

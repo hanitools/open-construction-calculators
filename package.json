@@ -1,6 +1,6 @@
 {
   "name": "open-construction-calculators",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Manufacturer-independent material quantity estimation tools for construction",
   "type": "module",
   "private": true,
@@ -21,8 +21,8 @@
   },
   "scripts": {
     "test": "node --test *.test.js",
-    "build:public": "node build-assets.mjs",
-    "check:assets": "node build-assets.mjs --check"
+    "build:public": "node build-assets.mjs && node build-offline.mjs",
+    "check:assets": "node build-assets.mjs --check && node build-offline.mjs --check"
   },
   "engines": {
     "node": ">=20"
