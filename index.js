@@ -66,13 +66,31 @@ export function excavation({length,width,depth,bulkingPercent=0}) {
   const inSituM3=pos(length,'length')*pos(width,'width')*pos(depth,'depth');
   return {inSituM3,looseM3:reserve(inSituM3,bulkingPercent)};
 }
+// Use the decimal values callers entered, including exponent notation emitted
+// by Number.toString(), so exact half cents are not lost in binary products.
+function decimalParts(value) {
+  const [mantissa, exponent = '0'] = String(value).split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  return { digits: BigInt(whole + fraction), power: Number(exponent) - fraction.length };
+}
+
+function roundedLineCents(quantity, unitPrice) {
+  const q = decimalParts(nonneg(quantity, 'quantity'));
+  const p = decimalParts(nonneg(unitPrice, 'unitPrice'));
+  const digits = q.digits * p.digits;
+  const power = q.power + p.power + 2;
+  if (power >= 0) return digits * 10n ** BigInt(power);
+  const divisor = 10n ** BigInt(-power);
+  return (digits + divisor / 2n) / divisor;
+}
+
 export function materialCosts({items}) {
   if(!Array.isArray(items)||!items.length) throw new TypeError('items must be a non-empty array');
   const lines=items.map(({name,quantity,unitPrice})=>{
     if(typeof name!=='string'||!name.trim()) throw new TypeError('Item name is required');
-    const amount=nonneg(quantity,'quantity')*nonneg(unitPrice,'unitPrice');
-    if(!Number.isFinite(amount)||amount*100>Number.MAX_SAFE_INTEGER) throw new RangeError('Amount exceeds safe range');
-    return {name,quantity,unitPrice,amountCents:Math.round((amount+Number.EPSILON)*100)};
+    const cents=roundedLineCents(quantity,unitPrice);
+    if(cents>BigInt(Number.MAX_SAFE_INTEGER)) throw new RangeError('Amount exceeds safe range');
+    return {name,quantity,unitPrice,amountCents:Number(cents)};
   });
   const totalCents=lines.reduce((sum,line)=>sum+line.amountCents,0);
   if(!Number.isSafeInteger(totalCents)) throw new RangeError('Total exceeds safe range');

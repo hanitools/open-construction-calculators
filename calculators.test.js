@@ -55,3 +55,17 @@ test('acceptance: paving 20m², 50 per m², 5% reserve',()=>assert.equal(paving(
 test('acceptance: floor 20m² in 2.5m² packs plus 10%',()=>assert.equal(floorCovering({area:20,packM2:2.5,reservePercent:10}).packages,9));
 test('acceptance: masonry 10m², 12/m² plus 5%',()=>assert.equal(masonry({wallArea:10,blocksPerM2:12,reservePercent:5}).orderBlocks,126));
 test('acceptance: U value 100mm 0.035 conductivity plus 0.40 resistance',()=>near(thermalResistance({thicknessMm:100,lambdaWmK:.035,otherResistance:.4,rsi:.13,rse:.04}).uValue,1/(.1/.035+.4+.13+.04)));
+
+test('material costs round decimal half cents per line even for large or exponential inputs', () => {
+  const items = [
+    { name: 'Large half cent', quantity: 1, unitPrice: 100.005 },
+    { name: 'Product half cent', quantity: 0.3, unitPrice: 4.25 },
+    { name: 'Just below half', quantity: 1, unitPrice: 100.004999999999 },
+    { name: 'Exponential notation', quantity: 1e-8, unitPrice: 5e5 },
+  ];
+  const result = materialCosts({ items });
+  assert.deepEqual(result.lines.map(line => line.amountCents), [10001, 128, 10000, 1]);
+  assert.equal(result.totalCents, 20130);
+  assert.throws(() => materialCosts({ items: [{ name: 'Overflow', quantity: 1e21, unitPrice: 1 }] }),
+    /safe range/);
+});
