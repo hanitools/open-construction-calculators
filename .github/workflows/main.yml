@@ -12,3 +12,11 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run check:assets
+  public-secret-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/check-public-secrets.py
+      - run: python3 scripts/check-public-secrets.py --history

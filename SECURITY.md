@@ -14,3 +14,7 @@ Please contact support@hanitools.de with a short description, affected calculato
 - Keep calculations, drafts and exports local; do not add hidden network connections.
 - Preserve the original calculator security constraints. See SICHERHEIT.md.
 - Run automated tests after changes and verify the public calculator pages before release.
+
+## Automated credential check
+
+Run `python3 scripts/check-public-secrets.py` for the public working tree or add `--history` for reachable commits and tags. The same checks run on GitHub Actions, including ZIP members and generated browser assets. Results contain rule names and locations, never matched values. This is a preventive pattern-based check, not proof that every possible credential is absent. Do not store credentials, private configuration, customer data or commercial application code in this repository. If a credential is accidentally committed, revoke or rotate it immediately and report it privately.
