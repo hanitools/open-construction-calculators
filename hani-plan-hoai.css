@@ -1,0 +1,1 @@
+.phase{display:flex;flex-direction:row;align-items:center;gap:.65rem;padding:.7rem;border:1px solid #d5e2e4;border-radius:9px;background:#f8fbfb}.phase input{width:19px;height:19px;min-height:19px;flex:0 0 19px}.phase span{flex:1}.phase strong{font-variant-numeric:tabular-nums;color:#175b56}.total{font-weight:700;background:#e9f0f1}
